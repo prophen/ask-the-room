@@ -255,9 +255,19 @@ test("only the assigned owner can save decisions; stale packets and signed-out s
   });
   expect(page.page[0].reviewed).toBe(false);
   expect(page.page[0].reviewResponse?.decision).toBe("explain-more");
+  expect(page.page[0].reviewResponse?.note).toBe("Explain the test");
   await signedIn.mutation(api.buildLog.respond, {
     ...args,
     decision: "unresolved",
+    note: "Leave this open",
+  });
+  page = await t.query(api.buildLog.list, {
+    paginationOpts: { numItems: 10, cursor: null },
+  });
+  expect(page.page[0].reviewed).toBe(false);
+  expect(page.page[0].reviewResponse).toMatchObject({
+    decision: "unresolved",
+    note: "Leave this open",
   });
   await t.mutation(components.buildLog.entries.updateReviewPacket, {
     id,

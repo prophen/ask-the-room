@@ -1,6 +1,41 @@
 # Build log
 
-Exported 2026-12-11T05:29:25.984Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-11T05:39:13.134Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Review status after a packet revision
+
+- Entry: j97431jr099c0b4c977mv2kzdh8kwd4k
+- At: 2026-12-11T05:33:46.021Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Check owner review controls while a packet changes during a save.
+
+**First attempt:** Added a synthetic Storybook test that starts a deferred review save, receives a newer packet, acknowledges it, then completes the earlier save.
+
+### Review packet
+
+**What happened:** An old review save could display Saved as reviewed after a newer packet arrived and was acknowledged, even though that newer packet had no selected response.
+
+**Evidence:**
+
+- src/ReviewControls.stories.tsx RevisionDuringSave: initial Chromium run had 6 passing stories and this one failing.
+- The failing assertion found <p role=status>Saved as reviewed.</p> after the synthetic deferred request completed.
+- ReviewControls set success text after await respond without associating it with a packet revision.
+
+**Proposed interpretation:** The client success message was not tied to the revision that was submitted. A delayed completion could therefore describe an older packet while a newer one was displayed.
+
+**What’s uncertain:** Reproduced with a synthetic deferred callback, not a live owner session. This does not establish an unauthorized backend review; the server checks revisions. Real network timing frequency is unknown.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Revision During Save failed: expected no Saved as reviewed status, but the earlier request displayed it for the newer packet.
+
+**Resolution:** Tied success feedback to the submitted packet revision. The deferred-save/revision/acknowledgment regression now passes, as do all 49 Chromium Storybook interaction/accessibility tests and 25 unit/backend tests. No live owner review was performed; the timing reproduction remains synthetic.
 
 ## Scheduled-job test clock
 
@@ -277,10 +312,12 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Local npm run chromatic -- --ci skipped the accepted build and exited 0 before any edits.
 - Chromatic configuration reference documents exitZeroOnChanges=false as exiting 1 on detected visual changes, and true as returning 0 without accepting changes.
 - Before any configuration edits, npm run chromatic -- --ci --force-rebuild completed build 3 with exit 0, no changes, ten stories and forty snapshots.
+- Issue #9 checked original run 48713909880: attempt 1 remains failed (525d16a).
+- https://github.com/prophen/ask-the-room/actions/runs/48714776651/job/149746499146: later hosted build 4 at 803fb23 completed 10 stories/40 snapshots with no changes and exit 0; PR2 UI Tests reports 20 tests unchanged.
 
 **Proposed interpretation:** The failed job reflects change detection in build 2 under exitZeroOnChanges=false. The accepted baseline now passes a forced rebuild without code changes. The evidence supports retrying the stale job, not suppressing future change-detection failures.
 
-**What’s uncertain:** The original changes and acceptance event could not be reproduced against the now-accepted baseline. We have not established why the twenty baselines changed or who accepted them. A GitHub Actions retry is still required to validate the hosted job.
+**What’s uncertain:** The original changes and acceptance event could not be reproduced against the accepted baseline. We have not established why the twenty baselines changed or who accepted them. Original run attempt 1 remains failed; the successful hosted build 4 is a later commit/run, not a retry of that exact job. Baseline acceptance alone does not establish accessibility quality.
 
 Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
 
@@ -288,7 +325,7 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 
 > Build 2 completed with '20 changes accepted' but the CLI exited 1; the separate UI Tests check reported success.
 
-**Resolution:** No application or CI configuration fix was needed for the local rerun: forced Chromatic build 3 passed with no changes (ten stories, forty snapshots, exit 0). The earlier baseline has been accepted. Keep exitZeroOnChanges=false and retry the stale GitHub job; hosted retry validation is pending.
+**Resolution:** Observed hosted resolution in later build 4 (803fb23): GitHub Actions chromatic job passed, 10 stories/40 snapshots, no changes; UI Tests reports 20 tests unchanged. Original run 48713909880 remains failed at attempt 1, so this is later-run validation, not a retry claim. exitZeroOnChanges=false is preserved. No new baseline acceptance performed.
 
 **Evidence:** https://www.chromatic.com/build?appId=6b1b73f36de237ade34ff4b2&number=3
 

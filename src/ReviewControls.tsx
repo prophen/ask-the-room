@@ -10,6 +10,17 @@ const options = [
 type Decision = (typeof options)[number]["value"];
 export function ReviewControls({ entry }: { entry: Entry }) {
   const respond = useMutation(api.buildLog.respond);
+  return <ReviewForm entry={entry} respond={respond} />;
+}
+
+/** The production form, with a mutation boundary for isolated acceptance stories. */
+export function ReviewForm({
+  entry,
+  respond,
+}: {
+  entry: Entry;
+  respond: (args: (typeof api.buildLog.respond)["_args"]) => Promise<unknown>;
+}) {
   const [expectedRevision, setExpectedRevision] = useState(entry.revision ?? 0);
   const changed = expectedRevision !== (entry.revision ?? 0);
   const [decision, setDecision] = useState<Decision | "">(
@@ -17,7 +28,10 @@ export function ReviewControls({ entry }: { entry: Entry }) {
   );
   const [note, setNote] = useState(entry.reviewResponse?.note ?? "");
   const [pending, setPending] = useState(false);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<{
+    revision: number;
+    text: string;
+  } | null>(null);
   const [error, setError] = useState("");
   return (
     <form
@@ -27,7 +41,7 @@ export function ReviewControls({ entry }: { entry: Entry }) {
           event.preventDefault();
           if (!decision) return;
           setPending(true);
-          setMessage("");
+          setMessage(null);
           setError("");
           try {
             await respond({
@@ -36,13 +50,15 @@ export function ReviewControls({ entry }: { entry: Entry }) {
               note,
               expectedRevision,
             });
-            setMessage(
-              decision === "clear-and-fair"
-                ? "Saved as reviewed."
-                : decision === "explain-more"
-                  ? "Explanation requested. This stays unreviewed; the request is saved for the next build session."
-                  : "Saved as unresolved. This stays unreviewed.",
-            );
+            setMessage({
+              revision: expectedRevision,
+              text:
+                decision === "clear-and-fair"
+                  ? "Saved as reviewed."
+                  : decision === "explain-more"
+                    ? "Explanation requested. This stays unreviewed; the request is saved for the next build session."
+                    : "Saved as unresolved. This stays unreviewed.",
+            });
           } catch {
             setError(
               "Couldn’t save. Check your sign-in and whether the packet changed, then try again. Your note is still here.",
@@ -64,7 +80,7 @@ export function ReviewControls({ entry }: { entry: Entry }) {
             onClick={() => {
               setExpectedRevision(entry.revision ?? 0);
               setDecision("");
-              setMessage("");
+              setMessage(null);
             }}
           >
             I’ve read the updated packet
@@ -82,7 +98,7 @@ export function ReviewControls({ entry }: { entry: Entry }) {
               checked={decision === option.value}
               onChange={() => {
                 setDecision(option.value);
-                setMessage("");
+                setMessage(null);
               }}
             />
             {option.label}
@@ -98,7 +114,7 @@ export function ReviewControls({ entry }: { entry: Entry }) {
         disabled={pending}
         onChange={(e) => {
           setNote(e.target.value);
-          setMessage("");
+          setMessage(null);
         }}
       />
       <p className="soft">
@@ -111,7 +127,9 @@ export function ReviewControls({ entry }: { entry: Entry }) {
       >
         {pending ? "Saving…" : "Save review"}
       </button>
-      {message && <p role="status">{message}</p>}
+      {message?.revision === (entry.revision ?? 0) && (
+        <p role="status">{message.text}</p>
+      )}
       {error && <p role="alert">{error}</p>}
     </form>
   );

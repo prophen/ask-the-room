@@ -26,7 +26,16 @@ export default mergeConfig(
               provider: playwright({
                 contextOptions: { locale: "en-US", timezoneId: "UTC" },
               }),
-              instances: [{ browser: "chromium" }],
+              instances: [
+                {
+                  browser:
+                    process.env.TEST_BROWSER === "firefox"
+                      ? "firefox"
+                      : process.env.TEST_BROWSER === "webkit"
+                        ? "webkit"
+                        : "chromium",
+                },
+              ],
             },
           },
         },
