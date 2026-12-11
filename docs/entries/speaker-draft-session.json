@@ -1,0 +1,18 @@
+{
+  "phase": "ui",
+  "feature": "Speaker draft across session loss",
+  "whoHitIt": "agent",
+  "task": "Preserve the talk title when creation or authentication fails.",
+  "whatTried": "Kept the title inside CreateTalkForm and conditionally mounted the form only for signed-in viewers.",
+  "error": "A null viewer unmounted the form and discarded its local title state.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "other",
+  "resolution": "Not yet validated. Keep the form mounted across the authentication gate and test the transition.",
+  "reviewPacket": {
+    "whatHappened": "Independent review found that losing a session while drafting a talk would discard the title.",
+    "evidence": ["Initial src/Talks.tsx stored title in CreateTalkForm useState and rendered that component only in the truthy viewer branch.", "The existing failure story covered a rejected creation call, but not an authentication-state transition."],
+    "interpretation": "The implementation preserved input after mutation rejection but missed the separate form-unmount path. This is a UI state-lifetime oversight; there is no evidence of ignored Convex instructions.",
+    "uncertainty": "Found by code inspection, not a live expired-session reproduction. A browser story can check the mount/state transition but does not prove token expiry timing."
+  }
+}

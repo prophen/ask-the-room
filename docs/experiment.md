@@ -142,3 +142,40 @@ existing findings were exported to BUILD_LOG.md without approving them.
 No production deployment, browser test, live Q&A fixture write, or concurrent
 vote test was performed. Runtime rejection tests ran in convex-test; deployment
 metadata confirms the schema exists but is not a live invalid-write test.
+
+## Speaker creation and sharing — December 10, 2026
+
+Issue #4 reuses Auth 2.1 for speaker signup/sign-in and adds `/start`, a
+server-authorized create mutation, and `/t/:code/speaker` with a join code and
+copyable audience link. A minimal `/t/:code` landing page resolves the link;
+questions, votes, moderation and join-by-code entry remain later issues.
+Accounts still start owner=false; talk ownership does not grant log-review access.
+
+Creation trims titles to 1–120 characters, derives the speaker from the active
+session, and checks a six-character code by index before insertion in the same
+transaction. Ten collisions fail without inserting. The alphabet omits ambiguous
+characters; codes are public join identifiers, not authorization secrets. Public
+lookup returns only title, code, intake state, and whether this viewer owns it.
+
+Validation: 14 backend tests, 14 Storybook accessibility/interaction tests, lint,
+and app build passed. Dev push with component typechecking passed against
+nikema/ask-the-room dev:posh-toucan-669. A live HTTP smoke check exercised signup,
+owner=false, creation, title validation, normalized public lookup, sign-in and
+session revocation. It left synthetic talk TGT83H and its non-owner account on
+dev; random credentials were held only in memory and sessions revoked. The
+script explicitly guards the dev target. No production change was made.
+
+Independent scoped review found a title-loss path when session loss unmounted
+the form. Logged before fixing, then resolved after a browser story verified
+hide/restore preserves the title. The finding remains unreviewed. Also corrected
+invalid-username feedback to avoid asserting a narrower rule than Auth 2.1.
+The start-of-work export had no explain-more requests; it contained one existing
+clear-and-fair response from Nikema. No review decisions were written by the agent.
+
+Limits: auth/route navigation has not been exercised end to end in a browser,
+and no physical-device check or concurrent live creation test was run. Clipboard
+success/failure and mutation failure use synthetic Storybook stubs. Collision
+retry/exhaustion tests are deterministic isolated tests, not a load test. Existing
+owner authorization/review tests pass; the owner sign-in UI was left unchanged.
+Installed docs read: what-to-use-when.md, functions/mutation-functions.mdx,
+functions/validation.mdx, and auth/convex-auth/methods/username-password.mdx.
