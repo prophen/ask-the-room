@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chosen direction: Margin with a closed state</title>
+<style>
+@font-face{font-family:SourceSerif;src:FONT(sourceserif);font-weight:300 700}
+@font-face{font-family:PublicSans;src:FONT(publicsans);font-weight:300 800}
+/*SHARED_CSS*/
+.screen,.phone{--ink:#15181e;--soft:#59606c;--rule:#c9ced8;--margin:#eef0f5;--pen:#2340d6;
+ font-family:PublicSans,sans-serif;font-size:17px;line-height:1.45;color:var(--ink);background:#fff}
+.screen :focus-visible,.phone :focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:2px}
+.shut{--margin:#15181e;--mt:#fff;--ms:#c4cad6;--mp:#a9b8ff}
+.mg,.q button,.ans li span,.r>div:first-child{color:var(--mt,inherit)}
+.q button>svg{color:var(--ms,var(--soft))!important}
+.q button[aria-pressed=true],.q button[aria-pressed=true]>svg,.ans li span,.was>div:first-child{color:var(--mp,var(--pen))!important}
+.q button .ring path{stroke:var(--mp,var(--pen))}
+.shut .q button:focus-visible{outline-color:var(--mp);outline-offset:-5px}
+.stop{font-size:24px;font-weight:650;line-height:1.2}
+.bar .where{color:var(--mt);font-weight:650;text-align:center}
+.proj .mg .state{margin-top:40px;font-size:36px;font-weight:650;line-height:1.1}
+.said{font-family:SourceSerif,serif;font-optical-sizing:auto;font-weight:420;text-wrap:pretty}
+.pen{color:var(--pen)}
+.soft{color:var(--soft)}
+.b1{white-space:nowrap;background:var(--ink);color:#fff!important;border:0;border-radius:3px;min-height:48px;padding:0 18px;font-weight:600!important}
+.b2{background:#fff;border:1px solid var(--ink);border-radius:3px;min-height:44px;padding:0 14px;font-weight:600!important}
+.tx{background:none;border:0;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px;font-weight:550!important}
+/* the ring: a person marked this */
+.ring{position:relative;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
+.ring svg{position:absolute;left:50%;top:50%;width:calc(1.2em + 24px);height:calc(1em + 18px);transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
+.ring path{fill:none;stroke:var(--pen);stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+/* join */
+.join{min-height:640px;display:grid;grid-template-columns:60px 1fr;background:linear-gradient(90deg,var(--margin) 60px,#fff 60px)}
+.join>div{grid-column:2;padding:24px 22px;display:flex;flex-direction:column}
+.join h2{font-size:36px;line-height:1.1;letter-spacing:-.015em;margin:auto 0 20px!important}
+.join input{width:100%;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;height:76px;font-size:56px;font-weight:400;letter-spacing:.1em;padding:0;color:var(--pen);text-transform:uppercase}
+.join .b1{margin-top:20px;min-height:54px}
+.join p{margin-top:16px;font-size:15px}
+.join a{color:inherit;text-underline-offset:3px}
+.join .spk{margin-top:auto}
+/* room */
+.pad{padding:20px 20px 2px 82px}
+.room{background:linear-gradient(90deg,var(--margin) 62px,#fff 62px)}
+.pad .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px}
+.pad h2{font-size:27px;line-height:1.12;letter-spacing:-.01em}
+.q{display:grid;grid-template-columns:62px 1fr}
+.q+.q p{border-top:1px solid var(--rule)}
+.q button{background:none;border:0;padding:14px 0 0;font-size:20px!important;font-weight:550!important;display:grid;justify-items:center;align-content:start;gap:7px;min-height:64px;width:62px}
+.q button>svg{width:13px;height:7px;color:var(--soft)}
+.q button[aria-pressed=true]{color:var(--pen)}.q button[aria-pressed=true]>svg{color:var(--pen);margin-bottom:3px}
+.q p{font-size:20px;line-height:1.3;padding:16px 0 18px!important;margin:0 20px!important}
+.q small{display:block;font:500 14px PublicSans,sans-serif;color:var(--pen);margin-top:6px}
+.ask{padding:16px 20px 18px 82px;border-bottom:1px solid var(--ink)}
+.ask label{font-weight:600;font-size:15px}
+.ask textarea{display:block;width:100%;margin-top:8px;border:1px solid var(--ink);border-radius:3px;background:#fff;padding:10px 12px;font-family:SourceSerif,serif;font-size:19px;resize:vertical}
+.ask textarea::placeholder{color:var(--soft)}
+.askfoot{margin-top:8px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.askfoot button{background:var(--ink);color:#fff;border:0;border-radius:3px;font-weight:600;min-height:46px;padding:0 16px;font-size:16px}
+.ans{border-top:1px solid var(--rule)}
+.ans summary{padding:16px 20px 16px 82px;font-weight:550}
+.ans li{display:grid;grid-template-columns:62px 1fr;padding-bottom:12px}
+.ans li span{font-size:14px;text-align:center;color:var(--pen)}.ans li p{padding:0 20px!important;color:var(--soft)}
+/* projector */
+.proj{height:720px;display:grid;grid-template-columns:250px 1fr}
+.proj .mg{background:var(--margin);padding:56px 0 44px;display:flex;flex-direction:column;align-items:center;font-size:24px;text-align:center}
+.proj .mg b{font-size:92px;line-height:1;font-weight:500}
+.proj .mg .code{margin-top:auto;font-size:23px;line-height:1.3}
+.proj .code strong{display:block;font-size:70px;line-height:1.05;letter-spacing:.02em;font-weight:650}
+.proj .bd{padding:46px 60px 44px 52px;display:flex;flex-direction:column}
+.proj h2.said{font-weight:480;font-size:92px;line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
+.proj h2.said.l{font-size:54px;line-height:1.12}
+.proj .nx{margin-top:auto;border-top:2px solid var(--ink);padding-top:16px}
+.proj .nx p{font-size:27px;line-height:1.3;display:grid;grid-template-columns:50px minmax(0,1fr)}
+.proj .nx em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.proj .nx p+p{margin-top:6px}
+.proj .nx span{color:var(--soft);font-family:PublicSans,sans-serif;font-variant-numeric:tabular-nums}
+/* speaker */
+.spk2{background:linear-gradient(90deg,var(--margin) 176px,#fff 176px);padding-bottom:26px}
+.bar{display:grid;grid-template-columns:176px auto 1fr auto auto;align-items:center;gap:0;padding:16px 28px 16px 0;border-bottom:1px solid var(--ink);background:linear-gradient(90deg,var(--margin) 176px,#fff 176px)}
+.bar>b{margin:0 16px 0 24px}.bar .b2{margin-right:20px}
+.r{display:grid;grid-template-columns:176px 1fr 184px;align-items:baseline}
+.r>div:first-child{text-align:center;font-size:17px;line-height:1.3}
+.r>p{margin:0 24px!important;padding:13px 0!important;font-size:20px;line-height:1.3}
+.r:not(.nowr)+.r>p{border-top:1px solid var(--rule)}
+.r .s{display:flex;gap:14px}
+.was p{color:var(--soft)}
+.nowr{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:8px 0;align-items:start}
+.nowr>div:first-child{padding-top:26px}
+.nowr>div:first-child b{font-size:50px;line-height:1;font-weight:500;display:block}
+.nowr>p{font-size:43px;line-height:1.08;letter-spacing:-.018em;padding:22px 0 24px!important}
+.nowr .s{flex-direction:column;gap:4px;padding:26px 24px 0 0;align-items:stretch}
+.wait>div:first-child{font-size:20px;font-weight:550}
+/* log */
+.log{background:linear-gradient(90deg,#fff 684px,var(--margin) 684px)}
+.log .top{display:grid;grid-template-columns:684px 1fr}
+.log .top>div{padding:34px 36px 24px 40px}
+.log .top>div+div{padding:40px 28px 24px}
+.log h2{font-size:46px;line-height:1.06;letter-spacing:-.022em;margin-bottom:14px!important}
+.tally{padding:0 36px 30px 40px;width:684px}
+.tally button{display:grid;grid-template-columns:190px 1fr 30px;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--rule);min-height:38px;text-align:left;padding:0}
+.tally i{display:inline-block;width:24px;height:16px;border:1.5px solid var(--ink);margin-right:5px;vertical-align:-3px}
+.tally i.k{background:var(--pen);border-color:var(--pen)}
+.tally b{text-align:right;font-weight:600}
+.key{margin:10px 0 0!important;font-size:16px;color:var(--soft)}
+.en{display:grid;grid-template-columns:684px 1fr;border-top:1px solid var(--ink)}
+.en .ag{padding:20px 36px 26px 40px}
+.en h3{font-size:28px;line-height:1.15;letter-spacing:-.01em;margin-bottom:4px!important;font-weight:500}
+.en dl{margin-top:16px;display:grid;grid-template-columns:138px 1fr;gap:10px 16px}
+.en dt{color:var(--soft)}
+.en .hu{padding:24px 24px 24px 28px}
+.hu .blank{border-bottom:1.5px dashed #8e96a6;height:36px;margin:0 0 8px}
+.hu .sig{font-size:24px;line-height:1.2;font-weight:600;color:var(--pen)}
+.hu p+p{margin-top:10px}
+</style>
+<div class="lead"><h1>Chosen direction: Margin, with a closed state</h1><p>When the speaker closes questions, the margin turns from pale grey to ink on the projector, the speaker’s screen and every phone. Counts and rings lighten so they stay readable. It opens here in the closed state; use “Reopen questions” to compare.</p></div>
+<section class="f"><p class="cap"><b>Projector</b><span>Design sample data, 1280 × 720</span></p><div class="fit" data-w="1280" data-min=".2"><div class="screen" id="proj"></div></div></section>
+<div class="phones"><div><p class="cap"><b>In the room</b><span>Design sample data</span></p><div class="phone" id="room"></div></div><div class="notes" style="margin-top:28px"><h2>Why ink and not a new colour</h2><p>Blue already means a person marked something. A second accent would compete with it, and the dark strip is the largest change the page can make without one.</p><h2>Words still carry the state</h2><p>“Questions closed” is written on all three screens, so nobody has to know what the dark margin means.</p><h2>Upvotes stay open</h2><p>Closing questions stops new ones only, so the room can keep ranking what’s left.</p></div></div>
+<section class="f"><p class="cap"><b>Speaker controls</b><span>Design sample data, 1024 wide</span></p><div class="fit" data-w="1024"><div class="screen" id="speaker"></div></div></section>
+<script>
+/*SHARED_JS*/
+const up='<svg viewBox="0 0 14 8" aria-hidden="true"><path d="M1 7l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const ring=(t)=>`<span class="ring">${t}<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true"><path d="M40 4C22-1 3 6 3 21c0 12 14 17 29 16 15-1 26-8 25-19C56 8 42 2 24 5"/></svg></span>`;
+S.open=false;
+const VIEWS={
+"#room":()=>`<div class="room ${S.open?"":"shut"}"><div class="pad"><div class="top"><span>${S.speaker}, code ${S.code}</span><span>${S.open?"Open until "+S.closes:""}</span></div><h2 class="said">${S.talk}</h2></div>
+<div class="ask">${S.open?askBox({rows:2}):`<p class="stop">Questions are closed</p><p>You can still upvote what’s here.</p>`}</div>
+<ol>${live().map(q=>`<li class="q" data-k="${q.id}"><button ${voteAttrs(q)}>${up}${q.voted?ring(q.votes):`<span>${q.votes}</span>`}</button><p class="said">${esc(q.text)}${q.mine?"<small>You asked this</small>":""}</p></li>`).join("")}</ol>
+<details class="ans"><summary>${done().length} answered</summary><ul>${done().map(q=>`<li><span>${q.at}</span><p class="said">${esc(q.text)}</p></li>`).join("")}</ul></details></div>`,
+"#proj":()=>{const [q,...r]=live();return `<div class="proj ${S.open?"":"shut"}"><div class="mg"><b>${q?q.votes:0}</b>${q&&q.votes===1?"vote":"votes"}${S.open?"":`<div class="state">Questions<br>closed</div>`}<div class="code">${S.open?"Ask or upvote":"Upvote"}<br>${S.site}<strong>${S.code}</strong></div></div><div class="bd"><h2 class="said ${q&&q.text.length>150?"l":""}">${q?esc(q.text):"No questions waiting"}</h2><div class="nx">${r.slice(0,3).map(x=>`<p class="said"><span>${x.votes}</span><em>${esc(x.text)}</em></p>`).join("")}</div></div></div>`},
+"#speaker":()=>{const [q,...r]=live();return `<div class="spk2 ${S.open?"":"shut"}"><div class="bar"><span class="where">${S.open?"":"Closed"}</span><b>${S.open?"Questions are open":"Questions are closed"}</b><span class="soft">${S.open?`until ${S.closes}`:"Upvotes still count"}</span><button class="b2" ${act("intake")}>${S.open?"Close questions":"Reopen questions"}</button><span>Join code <b>${S.code}</b></span></div>
+${done().map(x=>`<div class="r was" data-k="s${x.id}"><div class="pen">Answered ${x.at}</div><p class="said">${esc(x.text)}</p><div class="s"><button class="tx" ${act("reopen",x.id)}>Undo</button></div></div>`).join("")}
+${q?`<div class="r nowr" data-k="s${q.id}"><div><b>${q.votes}</b>votes</div><p class="said" ${q.text.length>150?'style="font-size:27px;line-height:1.2"':""}>${esc(q.text)}</p><div class="s"><button class="b1" ${act("answer",q.id)}>Mark answered</button><button class="tx" ${act("hide",q.id)}>Hide</button></div></div>`:""}
+${r.map(x=>`<div class="r wait" data-k="s${x.id}"><div>${x.votes}</div><p class="said">${esc(x.text)}</p><div class="s"><button class="tx" ${act("answer",x.id)}>Answered</button><button class="tx" ${act("hide",x.id)}>Hide</button></div></div>`).join("")}</div>`}
+};
+</script></html>

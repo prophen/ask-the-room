@@ -1,0 +1,11 @@
+{
+ "phase":"functions", "feature":"Explicit table IDs", "whoHitIt":"agent",
+ "task":"Implement entry review and cause counters.",
+ "whatTried":"Used db.patch(id, update), a familiar older calling convention, also shown in the installed component skill.",
+ "error":"@convex-dev/explicit-table-ids: Database patch call should include an explicit table name as the first argument.",
+ "docsConsulted":["https://docs.convex.dev/components/authoring"],
+ "docsAnswered":"partly", "cause":"agent-ignored-docs",
+ "resolution":"Pending: include explicit table names and rerun lint and backend validation.",
+ "suggestedFix":"Align component skill examples with the current explicit-table-ids lint rules; agents should run the installed lint checks early.",
+ "evidence":"npm run lint rejected three patch calls after the first successful deployment and frontend build. Provisional classification; the earlier generic authoring page did not establish this calling convention."
+}

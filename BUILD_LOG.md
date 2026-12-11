@@ -1,0 +1,126 @@
+# Build log
+
+Exported 2026-12-11T01:59:05.540Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Auth test environment configuration
+
+- Entry: j97bqgr1axn8vkn5bm3s74sg1x8kwy0z
+- At: 2026-12-11T01:58:26.954Z
+- Phase: tests
+- Cause: tooling-or-env
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Test signed-in owner permissions using the real Convex Auth components in convex-test.
+
+**First attempt:** Registered the auth, password, and username test helpers and ran a sign-up without configuring the test issuer URL.
+
+### Review packet
+
+**What happened:** The local auth test stopped before it could test owner permissions because it lacked a URL the deployed backend normally supplies.
+
+**Evidence:**
+
+- The first full auth test failed with the missing CONVEX_CLOUD_URL error. The six existing component tests passed.
+- After supplying the issuer URL, the test failed loading password-hash-wasm/rust/pkg/argon2id/argon2id_bg.wasm. The deployed auth components had already installed successfully.
+- The final seven-test run passed using real auth-core session lookup, owner assignment, decision persistence, revision checks, and sign-out revocation. Password hashing is outside that final local test.
+- The owner-provisioning command successfully exercised real sign-up, password sign-in, owner lookup, and sign-out revocation on the dev backend. No finding was marked reviewed. Browser form interaction and reload persistence have not been verified.
+
+**Proposed interpretation:** A test-environment setup omission, not evidence of a deployed sign-in failure.
+
+**What’s uncertain:** The local WASM import issue is unresolved; custom loader attempts did not fix it and were removed. This test proves review authorization with auth-core sessions, not the password hashing path. We have not established whether testing docs cover these requirements.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> The CONVEX_CLOUD_URL environment variable is not set. Convex Auth needs it to check the issuer of a token. After setting a test issuer, Node also failed to load the password-hash-wasm module: Cannot find package wbg.
+
+**Resolution:** Configured a test-only issuer and used real auth-core sessions for local permission tests; all seven tests pass. The local WASM import problem remains unresolved, so full password sign-up is not covered by that unit test. Separately verified real sign-up, password sign-in, owner lookup, and sign-out session revocation against the dev deployment using privately supplied credentials, without logging them.
+
+## Explicit table IDs
+
+- Entry: j971qwvszejfcccgyktstved2d8kw7v7
+- At: 2026-12-11T01:13:28.529Z
+- Phase: functions
+- Cause: other
+- Reviewed: false
+- Docs answered: partly
+
+**Task:** Implement entry review and cause counters.
+
+**First attempt:** Used db.patch(id, update), a familiar older calling convention, also shown in the installed component skill.
+
+### Review packet
+
+**What happened:** I wrote database updates without naming the table explicitly. Convex accepted the deployment, but the project’s lint check rejected three calls. Adding the table names made lint pass. No data-loss or runtime failure was observed.
+
+**Evidence:**
+
+- The first lint run reported: “Database patch call should include an explicit table name as the first argument.” The rule was @convex-dev/explicit-table-ids. It flagged three patch calls after deployment and frontend build had passed.
+- The calls changed from db.patch(id, update) to db.patch("entries", id, update), with "causeCounts" used for counter updates. Current code is in convex/components/buildLog/entries.ts.
+- After the correction, npm run lint and npx convex dev --once --typecheck-components passed. The sequence is recorded in docs/experiment.md and the original snag input in docs/entries/002-explicit-table-ids.json.
+- During review-packet preparation, we checked .agents/skills/convex-create-component/references/advanced-patterns.md:94 and found await ctx.db.patch(existing._id, args), which omits the table name. This confirms that the installed skill includes that style, but not that the agent read that example before writing the original code.
+
+**Proposed interpretation:** This was my implementation mistake against the project’s lint convention. “Other” replaces “Agent ignored docs,” because we have not shown that I read and disregarded a clear instruction about this convention. The original category overstated what the evidence proved.
+
+**What’s uncertain:** We have not established why I chose the older calling style or whether the skill example influenced it. The example was confirmed during review preparation, not documented as consulted before the original implementation. Passing deployment does not mean the code met all project conventions.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> @convex-dev/explicit-table-ids: Database patch call should include an explicit table name as the first argument.
+
+**Resolution:** Added explicit table names to all three patch calls. npm run lint and backend deployment with component typechecking passed.
+
+**Suggested fix:** Align component skill examples with the current explicit-table-ids lint rules; agents should run the installed lint checks early.
+
+**Evidence:** npm run lint rejected three patch calls after the first successful deployment and frontend build. Provisional classification; the earlier generic authoring page did not establish this calling convention.
+
+**Docs consulted:**
+
+- https://docs.convex.dev/components/authoring
+
+## Component pagination guidance
+
+- Entry: j974hx5df06mkz072swf05jcth8kxq9m
+- At: 2026-12-11T01:13:27.083Z
+- Phase: setup
+- Cause: docs-outdated
+- Reviewed: false
+- Docs answered: yes
+
+**Task:** Choose pagination for the reusable build-log component.
+
+**First attempt:** Read the installed convex-create-component skill after the version-matched component docs.
+
+### Review packet
+
+**What happened:** We needed the build log to load a few entries at a time. Two instructions disagreed about whether that could work through a reusable component. We followed the installed version’s documentation, and the backend checks passed.
+
+**Evidence:**
+
+- The installed convex-create-component skill says: “use paginator from convex-helpers instead of built-in .paginate(), because .paginate() does not work across the component boundary.” Source: .agents/skills/convex-create-component/SKILL.md, Critical Rules.
+- The Convex 1.51.2 bundled authoring docs say: “The built-in .paginate() works in components and supports reactive pagination with usePaginatedQuery from convex/react.” Source: node_modules/convex/docs/components/authoring.mdx, Pagination.
+- The first-slice dev-backend check returned two distinct pages through the app’s wrapper and received a live update after a component mutation. The automated pagination test also passed. Recorded in docs/experiment.md; repeatable test in convex/buildLog.test.ts.
+
+**Proposed interpretation:** “Outdated docs” is a reasonable provisional category for the installed skill’s pagination instruction. The version-matched documentation agreed with the behavior we tested. This finding is about that specific instruction, not the quality of all Convex documentation.
+
+**What’s uncertain:** We have not established which release changed the behavior or whether the upstream skill has since been corrected. The live check is recorded in session notes rather than a committed raw transcript. These backend checks do not prove every browser pagination scenario works.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> The skill says built-in paginate does not work across component boundaries; Convex 1.51.2 bundled docs explicitly say it works with usePaginatedQuery.
+
+**Resolution:** Verified on the Convex 1.51.2 dev deployment: app-wrapper pagination returned distinct cursor pages, cause filtering worked, and the component-boundary unit tests passed. Used built-in paginate with usePaginatedQuery. Browser rendering remains unverified.
+
+**Suggested fix:** Update convex-create-component pagination guidance to match the current runtime and document the one-paginated-call limit.
+
+**Evidence:** Compare .agents/skills/convex-create-component/SKILL.md Critical Rules with node_modules/convex/docs/components/authoring.mdx Pagination in convex 1.51.2. Cause classification awaits human review.
+
+**Docs consulted:**
+
+- https://docs.convex.dev/components/authoring

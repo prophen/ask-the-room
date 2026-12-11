@@ -1,0 +1,14 @@
+{
+  "phase": "setup",
+  "feature": "Component pagination guidance",
+  "whoHitIt": "agent",
+  "task": "Choose pagination for the reusable build-log component.",
+  "whatTried": "Read the installed convex-create-component skill after the version-matched component docs.",
+  "error": "The skill says built-in paginate does not work across component boundaries; Convex 1.51.2 bundled docs explicitly say it works with usePaginatedQuery.",
+  "docsConsulted": ["https://docs.convex.dev/components/authoring"],
+  "docsAnswered": "yes",
+  "cause": "docs-outdated",
+  "resolution": "Pending: implement the version-matched built-in pagination path and verify it against the dev backend.",
+  "suggestedFix": "Update convex-create-component pagination guidance to match the current runtime and document the one-paginated-call limit.",
+  "evidence": "Compare .agents/skills/convex-create-component/SKILL.md Critical Rules with node_modules/convex/docs/components/authoring.mdx Pagination in convex 1.51.2. Cause classification awaits human review."
+}

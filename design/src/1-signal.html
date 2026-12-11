@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Concept 1: Signal</title>
+<style>
+@font-face{font-family:Archivo;src:FONT(archivo);font-weight:100 900;font-stretch:62% 125%}
+/*SHARED_CSS*/
+.screen,.phone{--ink:#0c1210;--open:#43cf78;--shut:#bfc4c6;--rule:#d6dad8;--soft:#56605b;--field:var(--open);
+ font-family:Archivo,sans-serif;font-size:16px;line-height:1.35;color:var(--ink);background:#fff}
+.shut{--field:var(--shut)}
+.screen :focus-visible,.phone :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sign{font-stretch:75%;font-weight:700;line-height:.98;letter-spacing:-.012em;text-wrap:balance}
+.solid{background:var(--ink);color:#fff!important;border:0;border-radius:4px;font-weight:650!important;padding:0 18px;min-height:48px}
+/* join */
+.join{background:var(--open);min-height:640px;padding:24px;display:flex;flex-direction:column}
+.join .brand{font-weight:700}
+.join .sign{font-size:54px;margin:auto 0 20px}
+.join input{width:100%;border:0;border-radius:4px;background:#fff;height:96px;font-size:68px;font-weight:700;font-stretch:88%;letter-spacing:.14em;padding:0 16px;text-transform:uppercase}
+.join .solid{width:100%;margin-top:12px;min-height:56px;font-size:18px}
+.join p{margin-top:14px;font-size:15px}
+.join .spk{margin-top:auto;padding-top:24px;font-size:15px}
+.join a{color:inherit;font-weight:650;text-underline-offset:3px}
+/* room */
+.head{background:var(--field);padding:20px 20px 18px;transition:background .2s}
+.head .top{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.head h2{font-size:30px;margin:14px 0 18px!important}
+.head label{font-weight:650;font-size:15px}
+.head textarea{display:block;width:100%;margin-top:6px;border:0;border-radius:4px;background:#fff;padding:12px;font-size:17px;resize:vertical}
+.head textarea::placeholder{color:#626b67}
+.askfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px}
+.askfoot button{background:var(--ink);color:#fff;border:0;border-radius:4px;font-weight:650;min-height:48px;padding:0 18px;font-size:16px}
+.closed{font-size:17px;font-weight:550}
+.row{display:grid;grid-template-columns:1fr 60px;gap:16px;padding:16px 20px;border-bottom:1px solid var(--rule);background:#fff}
+.row p{font-size:17px;font-weight:550;line-height:1.32}
+.row small{display:block;margin-top:5px;font-size:14px;color:var(--soft);font-weight:450}
+.v{width:60px;height:60px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;font-weight:700!important;font-size:21px!important;font-stretch:88%;line-height:1;padding:0;display:grid;place-content:center;justify-items:center;gap:5px;font-variant-numeric:tabular-nums}
+.v svg{width:14px;height:8px}
+.v[aria-pressed=true]{background:var(--ink);color:#fff}
+.ans summary{padding:16px 20px;font-weight:650}
+.ans li{padding:10px 20px;color:var(--soft);display:flex;justify-content:space-between;gap:16px;font-size:15px}
+/* projector */
+.proj{background:var(--field);height:720px;display:grid;grid-template-rows:1fr auto;transition:background .2s}
+.proj .q{padding:40px 56px 0;display:flex;flex-direction:column}
+.proj .sign{font-size:112px}
+.proj .sign.m{font-size:88px}.proj .sign.l{font-size:68px;line-height:1.02}
+.proj .n{font-size:32px;font-weight:600;margin-bottom:16px}
+.band{background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr auto;align-items:center;padding:20px 56px;gap:40px}
+.band div{font-size:34px;font-weight:550;line-height:1.2}
+.band strong{font-size:104px;line-height:.9;font-weight:750;letter-spacing:.06em;font-stretch:88%}
+/* speaker */
+.spk2{display:grid;grid-template-columns:400px 1fr;min-height:700px}
+.now{background:var(--field);padding:28px;display:flex;flex-direction:column;transition:background .2s}
+.now .sign{font-size:46px;margin:12px 0 24px!important}.now .sign.l{font-size:31px;line-height:1.08}
+.now .acts{display:flex;gap:10px}
+.line{background:transparent;border:1.5px solid var(--ink);border-radius:4px;min-height:48px;padding:0 16px;font-weight:650!important}
+.intake{margin-top:auto;border-top:1.5px solid var(--ink);padding-top:18px}
+.intake b{display:block;font-size:22px;font-weight:700}
+.intake .line{margin-top:14px;width:100%}
+.screen{font-size:17px}
+.lab{font-size:17px;font-weight:600}
+.queue{padding:28px 28px 20px}
+.queue header{display:flex;justify-content:space-between;margin-bottom:8px}
+.queue header strong{font-stretch:88%;letter-spacing:.06em}
+.qr{display:grid;grid-template-columns:52px 1fr auto;gap:14px;padding:15px 0;border-top:1px solid var(--rule);align-items:start;background:#fff}
+.qr>b{font-size:28px;line-height:1;font-stretch:80%;font-variant-numeric:tabular-nums}
+.qr p{font-size:18px;font-weight:550}
+.qr .s{display:flex;gap:4px}
+.qr .s button{background:none;border:0;min-height:36px;padding:0 8px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.gone{border-top:1px solid var(--rule);padding-top:14px;color:var(--soft);font-size:16px}
+.gone li{display:flex;justify-content:space-between;padding:4px 0}
+/* log */
+.log .lh{padding:30px 36px 26px;display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:end}
+.log .lh h2{font-size:72px}
+.log .lh p{font-size:17px}
+.board{background:var(--ink);color:#fff;padding:22px 36px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px}
+.board button{background:none;border:0;border-top:1px solid #4b5450;color:#fff;text-align:left;padding:12px 0 14px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.board b{font-size:54px;line-height:.9;font-stretch:75%;font-weight:700;min-width:30px}
+.board span{font-size:17px;font-weight:550;line-height:1.15}
+.board :focus-visible{outline-color:#fff}
+.board .none{grid-column:1/-1;font-size:16px;color:#c9d0cc;padding-top:10px;border-top:1px solid #4b5450}
+.en{display:grid;grid-template-columns:176px 1fr}
+.en+.en{border-top:3px solid #fff}
+.st{background:var(--shut);padding:20px 18px 20px 36px;font-weight:650;line-height:1.2}
+.st small{display:block;font-weight:450;margin-top:6px;font-size:16px}
+.ok .st{background:var(--open)}
+.bd{padding:18px 36px 22px 24px}
+.bd h3{font-size:27px;font-weight:700;font-stretch:88%;line-height:1.1}
+.bd .m{font-size:16px;color:var(--soft);margin:5px 0 8px!important}
+.bd dl{display:grid;grid-template-columns:130px 1fr;gap:8px 16px;margin-top:14px;font-size:17px}
+.bd dt{font-weight:650}
+</style>
+<div class="lead"><h1>1. Signal</h1><p>The colour of the whole surface tells the room whether it can still ask. Green means questions are open, grey means closed, on the wall and on every phone at once. Type is set like a wayfinding sign: condensed, heavy and readable from the back row.</p></div>
+<section class="f"><p class="cap"><b>Projector</b><span>Design sample data, 1280 × 720</span></p><div class="fit" data-w="1280" data-min=".2"><div class="screen" id="proj"></div></div></section>
+<div class="phones"><div><p class="cap"><b>Join on a phone</b><span>Design sample data</span></p><div class="phone" id="join"></div>
+<div class="notes"><h2>What it gets right</h2><p>One glance from anywhere answers “can I still ask?” It would also read clearly in a small side-by-side demo video.</p><h2>What it costs</h2><p>The projector shows one question at a time, so the room can’t see what is close behind. Large areas of green dominate whatever slides come before it. State is always written out too, since colour alone would fail some viewers.</p><h2>Try it</h2><p>Use “Close questions” in the speaker view below and watch every surface change.</p></div></div>
+<div><p class="cap"><b>In the room</b><span>Design sample data</span></p><div class="phone" id="room"></div></div></div>
+<section class="f"><p class="cap"><b>Speaker controls</b><span>Design sample data, 1024 wide</span></p><div class="fit" data-w="1024"><div class="screen" id="speaker"></div></div></section>
+<section class="f"><p class="cap"><b>Build log</b><span>Design sample data. Two entries come from the real log; counts and the reviewed entry are invented.</span></p><div class="fit" data-w="1024"><div class="screen" id="log"></div></div></section>
+<script>
+/*SHARED_JS*/
+const up='<svg viewBox="0 0 14 8" aria-hidden="true"><path d="M1 7l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const len=(t)=>t.length>150?"l":t.length>95?"m":"";
+const wrap=(h)=>`<div class="${S.open?"":"shut"}">${h}</div>`;
+const VIEWS={
+"#join":()=>`<div class="join"><span class="brand">Ask the Room</span><h2 class="sign">Enter the code on the screen</h2><label class="sr" for="c">Talk code</label><input id="c" value="${S.code}" maxlength="4" autocomplete="off"><button class="solid">Join the talk</button><p>No account needed. Your questions and votes are tied to this browser.</p><p class="spk">Giving a talk? <a href="#join">Sign in to start one</a></p></div>`,
+"#room":()=>wrap(`<div class="head"><div class="top"><span>${S.code}</span><span>${S.open?"Open until "+S.closes:"Questions closed"}</span></div><h2 class="sign">${S.talk}</h2>${S.open?askBox({rows:2}):`<p class="closed">${S.speaker} has stopped taking new questions. You can still upvote.</p>`}</div>
+<ol>${live().map(q=>`<li class="row" data-k="${q.id}"><p>${esc(q.text)}${q.mine?"<small>You asked this</small>":""}</p><button class="v" ${voteAttrs(q)}>${up}${q.votes}</button></li>`).join("")}</ol>
+<details class="ans"><summary>${done().length} answered</summary><ul>${done().map(q=>`<li><span>${esc(q.text)}</span><span>${q.at}</span></li>`).join("")}</ul></details>`),
+"#proj":()=>{const q=live()[0];return wrap(`<div class="proj"><div class="q">${q?`<span class="n">${plural(q.votes,"vote")}</span><h2 class="sign ${len(q.text)}">${esc(q.text)}</h2>`:`<h2 class="sign">No questions waiting</h2>`}</div><div class="band"><div>${S.open?`Ask or upvote at<br>${S.site}`:`Questions are closed.<br>Upvote at ${S.site}`}</div><strong>${S.code}</strong></div></div>`)},
+"#speaker":()=>{const [q,...r]=live();return wrap(`<div class="spk2"><div class="now"><span class="lab">On the screen, ${plural(q?.votes||0,"vote")}</span><h2 class="sign ${q&&q.text.length>150?"l":""}">${q?esc(q.text):"No questions waiting"}</h2>${q?`<div class="acts"><button class="solid" ${act("answer",q.id)}>Mark answered</button><button class="line" ${act("hide",q.id)}>Hide</button></div>`:""}<div class="intake"><b>${S.open?"Questions are open":"Questions are closed"}</b>${S.open?`They close by themselves at ${S.closes}.`:"Upvotes still count."}<button class="line" ${act("intake")}>${S.open?"Close questions":"Reopen questions"}</button></div></div>
+<div class="queue"><header><span class="lab">Next by votes</span><span>Join code <strong>${S.code}</strong></span></header>${r.map(q=>`<div class="qr" data-k="s${q.id}"><b>${q.votes}</b><p>${esc(q.text)}</p><span class="s"><button ${act("answer",q.id)}>Answered</button><button ${act("hide",q.id)}>Hide</button></span></div>`).join("")}<ul class="gone">${done().map(q=>`<li><span>${esc(q.text)}</span><span>Answered ${q.at}</span></li>`).join("")}</ul></div></div>`)},
+"#log":()=>`<div class="log"><div class="lh"><h2 class="sign">Where the agent got stuck</h2><p>${TOTAL} snags from building this app on Convex with a coding agent. ${REVIEWED} have a cause Nikema has checked. New entries appear here as they are logged.</p></div>
+<div class="board">${CAUSES.filter(c=>c[1]).map(c=>`<button><b>${c[1]}</b><span>${c[0]}</span></button>`).join("")}<span class="none">Counts include causes that are still waiting for review.</span></div>
+${LOG.map(e=>`<article class="en ${e.reviewed?"ok":""}"><div class="st">${e.reviewed?"Reviewed by Nikema":"Waiting for review"}<small>${e.when}</small></div><div class="bd"><h3>${e.title}</h3><p class="m">${e.cause}${e.reviewed?"":", says the agent"}. ${e.phase} phase. Docs answered it: ${e.docs.toLowerCase()}.</p><p>${e.task}</p>${e.open?`<dl><dt>First attempt</dt><dd>${e.tried}</dd><dt>What happened</dt><dd>${e.error}</dd><dt>What worked</dt><dd>${e.fix}</dd><dt>Suggested fix</dt><dd>${e.suggest}</dd></dl>`:""}</div></article>`).join("")}</div>`
+};
+</script></html>

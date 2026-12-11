@@ -1,0 +1,14 @@
+{
+  "id": "j97bqgr1axn8vkn5bm3s74sg1x8kwy0z",
+  "reviewPacket": {
+    "whatHappened": "The local auth test stopped before it could test owner permissions because it lacked a URL the deployed backend normally supplies.",
+    "evidence": [
+      "The first full auth test failed with the missing CONVEX_CLOUD_URL error. The six existing component tests passed.",
+      "After supplying the issuer URL, the test failed loading password-hash-wasm/rust/pkg/argon2id/argon2id_bg.wasm. The deployed auth components had already installed successfully.",
+      "The final seven-test run passed using real auth-core session lookup, owner assignment, decision persistence, revision checks, and sign-out revocation. Password hashing is outside that final local test.",
+      "The owner-provisioning command successfully exercised real sign-up, password sign-in, owner lookup, and sign-out revocation on the dev backend. No finding was marked reviewed. Browser form interaction and reload persistence have not been verified."
+    ],
+    "interpretation": "A test-environment setup omission, not evidence of a deployed sign-in failure.",
+    "uncertainty": "The local WASM import issue is unresolved; custom loader attempts did not fix it and were removed. This test proves review authorization with auth-core sessions, not the password hashing path. We have not established whether testing docs cover these requirements."
+  }
+}

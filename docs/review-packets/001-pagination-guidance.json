@@ -1,0 +1,14 @@
+{
+  "id": "j974hx5df06mkz072swf05jcth8kxq9m",
+  "cause": "docs-outdated",
+  "reviewPacket": {
+    "whatHappened": "We needed the build log to load a few entries at a time. Two instructions disagreed about whether that could work through a reusable component. We followed the installed version\u2019s documentation, and the backend checks passed.",
+    "evidence": [
+      "The installed convex-create-component skill says: \u201cuse paginator from convex-helpers instead of built-in .paginate(), because .paginate() does not work across the component boundary.\u201d Source: .agents/skills/convex-create-component/SKILL.md, Critical Rules.",
+      "The Convex 1.51.2 bundled authoring docs say: \u201cThe built-in .paginate() works in components and supports reactive pagination with usePaginatedQuery from convex/react.\u201d Source: node_modules/convex/docs/components/authoring.mdx, Pagination.",
+      "The first-slice dev-backend check returned two distinct pages through the app\u2019s wrapper and received a live update after a component mutation. The automated pagination test also passed. Recorded in docs/experiment.md; repeatable test in convex/buildLog.test.ts."
+    ],
+    "interpretation": "\u201cOutdated docs\u201d is a reasonable provisional category for the installed skill\u2019s pagination instruction. The version-matched documentation agreed with the behavior we tested. This finding is about that specific instruction, not the quality of all Convex documentation.",
+    "uncertainty": "We have not established which release changed the behavior or whether the upstream skill has since been corrected. The live check is recorded in session notes rather than a committed raw transcript. These backend checks do not prove every browser pagination scenario works."
+  }
+}

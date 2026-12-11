@@ -1,0 +1,95 @@
+# Experiment record
+
+Started December 10, 2026 (America/Los_Angeles).
+
+- Agent: Codex harness in T3 Code, gpt-6-astra, medium reasoning effort.
+- Scaffold: create-convex 0.0.50, React + Vite, no auth for the log-first milestone.
+- Convex: 1.51.2. Exact dependencies are recorded in package-lock.json.
+- Original prompt: baseline-prompt.md; supplied plan: demo-plan.md (edited for publication; the agent read the original).
+- AI context: `npx convex ai-files install` completed. Managed AGENTS.md read, followed by version-matched what-to-use-when, components/authoring, and database/pagination docs. Installed component skill also consulted.
+- MCP: registered `npx -y convex@latest mcp start` through T3's MCP configuration tool. Tool availability/use in this session is not yet verified.
+- Baseline limitation: this is not a controlled AI-files-and-MCP-only run. The agent read the supplied plan and fetched the official AI overview and component authoring pages before implementing. No claim of an uncontaminated baseline should be made.
+- Setup observation: create-convex offered to remove files when run in this nonempty repository. Declined and scaffolded in a temporary child folder, then moved the scaffold while preserving README and Git history.
+
+Milestone scope: setup and the live build-log component. Talk schema, audience flows, speaker authentication, scheduling, production deployment, and case study remain subsequent work.
+
+## First-slice validation
+
+Completed December 10, 2026:
+
+- Created the `ask-the-room` Convex project and development deployment using the existing CLI login. No production deployment or frontend hosting was created.
+- `npx convex dev --once --typecheck-components`: passed; local buildLog component installed.
+- `npm run build`: passed.
+- `npm run lint`: passed after correcting the explicit-table patch calls.
+- `npm test`: three passing tests for cross-component pagination/filtering/counts, review reset on resolution change, and rejected writes leaving counters untouched.
+- Actual dev backend: two distinct cursor pages returned through the public app wrapper; cause filtering returned the expected entry.
+- Actual dev backend: a ConvexClient subscription received the updated resolution after a CLI component mutation; no polling.
+- An unauthenticated HTTP attempt to call `components/buildLog/entries:add` was rejected as not a public function. The app exports no write wrappers. This is a smoke check, not a security audit.
+- Two real snag entries inserted, both unreviewed, then exported to BUILD_LOG.md.
+- Frontend dev server started at http://127.0.0.1:5173. Browser rendering and phone layout have not been visually verified.
+- MCP server configuration succeeded, but the new tools did not appear in this turn's tool inventory. Backend work used the Convex CLI; MCP execution is not claimed.
+- `npm audit` reports five moderate findings in the dev-only ESLint dependency chain through minimatch, with no automatic fix available. Review before the production milestone; no production dependency findings were reported.
+
+The first two milestones are implemented, with browser acceptance checks outstanding. Next: indexed talks/questions/votes and the live audience flow. The remaining multi-day plan has not been completed.
+
+## Design direction
+
+December 10, 2026: Nikema chose the Margin direction with Signal's closed state from three studies made by Claude Opus 5.5 in a separate T3 Code thread. Decision, rules and studies: `design/README.md`.
+
+- Applied to `/` and `/build-log` only. That change touched no Convex function, schema or data. Audience, projector and speaker screens are design studies.
+- Rendered both routes in headless Chrome against the dev deployment: the log at 375, 800, 1280 and 1800px, the home page at 375 and 1280px. No horizontal overflow or console errors; cause filtering and expanding an entry worked. This covers the browser check listed as outstanding above, but not a physical phone, Safari or Firefox.
+- The reviewed-entry layout was checked with temporary page content only. Both real entries remain unreviewed.
+- Follow-up the same day, at Nikema's request: `buildLog.counts` now returns a reviewed count per cause, so the tally fills reviewed entries in blue. The new counter field is optional; rows written earlier read as zero, which was correct because no entry had been reviewed. Pushed to the dev deployment; five component tests pass, including repeated reviews, un-reviewing, review reset by `resolve`, and older counter rows. No real entry was marked reviewed.
+- Decision: upvotes stay open after the speaker closes questions.
+
+## Review packet update — December 10, 2026
+
+Added plain-language review packets to both existing dev entries: what happened,
+evidence, proposed interpretation, and uncertainty. Corrected Explicit table IDs
+from agent-ignored-docs to other, since evidence does not establish that an
+instruction was read and ignored. During packet preparation, confirmed the older
+patch example in the installed skill's references/advanced-patterns.md:94; this
+supports the presence of the example, not a claim it caused the original choice.
+Original snag inputs remain unchanged as history; docs/review-packets and the
+export contain the correction. Both entries remain unreviewed.
+
+The UI now explains review as finding an account clear and fair to publish,
+with chat responses for agreement, more explanation, or leaving it unresolved.
+Public access remains read-only. A component mutation updates packets and moves
+cause counts atomically, clearing review if the packet or interpretation changes.
+
+Validation: dev deploy with component typechecking, six automated tests, lint,
+and frontend build passed. Public dev queries returned both packets with
+reviewed=false and consistent corrected cause counters. No browser visual check
+was performed for this update. Preserved the Margin design and reviewed counters
+from the parallel design thread.
+
+## Owner review controls — December 10, 2026
+
+Implemented owner sign-in with Convex Auth 2.1.0 and username/password, as requested
+in the original plan. Accounts start with owner=false. An administrator-only
+internal mutation assigns the owner role; the public review mutation checks an
+active auth-core session and the stored role on every write.
+
+Each packet has three responses and an optional public note (2,000 characters).
+Only clear-and-fair sets reviewed=true; explain-more and unresolved clear it.
+Explain-more is a persisted request for the next build session, not an automatic
+agent invocation. Saved responses are visible publicly and included in exports.
+Packet/resolution changes increment a revision, clear previous responses and
+review state, and cause stale submissions to fail. The UI preserves a draft note
+when a packet revision changes and requires acknowledgement of the new packet.
+
+Validation: seven automated tests, frontend build, and lint passed. Tests cover
+anonymous and non-owner rejection, role assignment, review decisions and notes,
+long-note rejection, stale packet rejection, and sign-out revocation. The auth
+permission test uses actual auth-core sessions seeded in the isolated test DB;
+password hashing is not covered locally due to the recorded WASM loader issue.
+A deployed smoke check confirmed public reads and anonymous review rejection.
+
+The owner's credentials were supplied through T3's private credential card and
+used without printing credentials or tokens. The owner account was created and
+assigned its role on the dev deployment. Deployed sign-up, password sign-in, owner
+lookup, and session revocation were verified by the provisioning script. The
+browser sign-in form and reload persistence still need a real-browser check.
+No findings were marked reviewed. Three findings remain unreviewed, including
+the auth test-environment snag added during this work.

@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Concept 2: Volume</title>
+<style>
+@font-face{font-family:Commissioner;src:FONT(commissioner);font-weight:100 900}
+/*SHARED_CSS*/
+.screen,.phone{--bg:#310a16;--text:#ffece6;--soft:#dba9a7;--line:#6b3540;--you:#ffc233;
+ font-family:Commissioner,sans-serif;font-size:17px;line-height:1.4;color:var(--text);background:var(--bg)}
+.screen :focus-visible,.phone :focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:4px}
+/* --t is 0 (quiet) to 1 (most votes in the room) */
+.say{font-weight:calc(330 + 520*var(--t));font-variation-settings:"FLAR" calc(100*var(--t)),"VOLM" calc(100*var(--t));text-wrap:pretty}
+.loud{font-weight:850;font-variation-settings:"FLAR" 100,"VOLM" 100}
+.mine{color:var(--you)}
+.soft{color:var(--soft)}
+.btn{white-space:nowrap;background:none;border:1.5px solid var(--soft);border-radius:999px;min-height:44px;padding:0 16px;font-weight:600!important}
+.btn[aria-pressed=true]{background:var(--you);border-color:var(--you);color:var(--bg)!important}
+.full{background:var(--text);border-color:var(--text);color:var(--bg)!important}
+/* join */
+.join{min-height:640px;padding:24px;display:flex;flex-direction:column}
+.join h2{font-size:30px;line-height:1.15;margin:auto 0 8px!important;font-weight:400}
+.join input{width:100%;background:none;border:0;border-bottom:3px solid var(--text);border-radius:0;height:112px;font-size:92px;font-weight:850;font-variation-settings:"FLAR" 100,"VOLM" 100;letter-spacing:.02em;padding:0;text-transform:uppercase}
+.join .btn{margin-top:22px;min-height:56px;font-size:18px}
+.join p{margin-top:16px;font-size:16px}
+.join a{color:inherit;text-underline-offset:4px}
+.join .spk{margin-top:auto}
+/* room */
+.room{padding:22px 20px 24px}
+.room .top{display:flex;justify-content:space-between;gap:16px;font-size:15px;margin-bottom:26px}
+.room li.q{padding:0 0 26px}
+.room .q p{line-height:1.16;letter-spacing:-.006em}
+.room .q div{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:15px}
+.room .btn{display:inline-flex;align-items:center;gap:9px;font-variant-numeric:tabular-nums}
+.ask{border-bottom:1px solid var(--line);margin:-8px -20px 26px;padding:0 20px 20px}
+.ask label{font-weight:600}
+.ask textarea{display:block;width:100%;margin-top:8px;background:#481722;border:1.5px solid var(--soft);border-radius:8px;padding:12px;font-size:17px;resize:vertical}
+.ask textarea::placeholder{color:var(--soft)}
+.askfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--soft)}
+.askfoot button{background:var(--text);border:0;border-radius:999px;color:var(--bg);font-weight:650;min-height:48px;padding:0 20px;font-size:16px}
+.ans{border-top:1px solid var(--line);margin:20px -20px 0;padding:16px 20px 0}
+.ans li{padding:10px 0;display:flex;justify-content:space-between;gap:16px;font-weight:330;color:var(--soft)}
+/* projector */
+.proj{height:720px;padding:38px 56px 36px;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.proj li{display:grid;grid-template-columns:112px 1fr;align-items:baseline;gap:20px}
+.proj li+li{margin-top:20px}
+.proj li>span{font-variant-numeric:tabular-nums;color:var(--soft);font-size:30px;text-align:right;font-weight:500}
+.proj p{line-height:1.04;letter-spacing:-.015em}
+.proj .ft{display:flex;justify-content:space-between;align-items:baseline;font-size:30px;padding-top:22px}
+.proj .ft b{font-size:64px;line-height:1;margin-left:18px;letter-spacing:.03em}
+/* speaker */
+.spk2{padding:28px 32px 30px}
+.bar{display:flex;align-items:center;gap:18px;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.bar b{font-weight:650}.bar .btn{margin-left:auto}
+.spk2 li.r{display:grid;grid-template-columns:54px 1fr 190px;gap:20px;align-items:start;padding-bottom:22px}
+.spk2 .r>span{font-size:21px;color:var(--soft);font-variant-numeric:tabular-nums;font-weight:550}
+.spk2 .r p{line-height:1.16}
+.spk2 .s{display:flex;justify-content:flex-end;gap:6px}
+.spk2 .s button:not(.btn){background:none;border:0;min-height:40px;padding:0 8px;text-decoration:underline;text-underline-offset:4px;font-weight:550}
+.gone{border-top:1px solid var(--line);padding-top:16px;font-weight:330}
+.gone li{display:flex;justify-content:space-between;padding:3px 0;color:var(--soft)}
+/* log */
+.log{padding:34px 40px 40px}
+.log .in{font-size:21px;max-width:46ch;line-height:1.4;margin-bottom:26px!important}
+.causes{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 30px;margin-bottom:10px}
+.causes button.say{font-weight:calc(330 + 520*var(--t));background:none;border:0;padding:0;line-height:1.06;text-align:left;letter-spacing:-.012em}
+.causes sup{font-size:19px;font-weight:550;color:var(--soft);font-variation-settings:normal;margin-left:6px;letter-spacing:0;vertical-align:baseline;position:relative;top:-.7em}
+.en{border-top:1px solid var(--line);padding:22px 0 24px;display:grid;grid-template-columns:1fr 250px;gap:32px}
+.en h3{font-size:31px;line-height:1.12;font-weight:330}
+.en.ok h3{font-weight:850;font-variation-settings:"FLAR" 100,"VOLM" 100}
+.en h3+p{margin-top:6px}
+.en aside{font-size:16px;line-height:1.45}
+.en dl{margin-top:18px;display:grid;gap:12px}
+.en dt{color:var(--soft);font-size:16px}
+</style>
+<div class="lead"><h1>2. Volume</h1><p>Votes make a question louder. The list has no rows or cards: each question’s size and weight come from its share of the room’s votes, and upvoting one visibly swells it. The dark ground keeps a hall full of phones from glowing. Yellow marks only what is yours.</p></div>
+<section class="f"><p class="cap"><b>Projector</b><span>Design sample data, 1280 × 720</span></p><div class="fit" data-w="1280" data-min=".2"><div class="screen" id="proj"></div></div></section>
+<div class="phones"><div><p class="cap"><b>Join on a phone</b><span>Design sample data</span></p><div class="phone" id="join"></div>
+<div class="notes"><h2>What it gets right</h2><p>You can read the room’s priorities before reading a single number, and a vote has a physical effect. It is the most memorable of the three on video.</p><h2>What it costs</h2><p>Popularity compounds: quiet questions get visibly quieter, which may put people off asking a niche one. A long, popular question takes over a phone screen, so size has to be damped by length. Text reflows when votes land, so lists need to hold still while someone is reading.</p><h2>Try it</h2><p>Upvote the quieter questions and watch the type change on the phone, the wall and the speaker’s view.</p></div></div>
+<div><p class="cap"><b>In the room</b><span>Design sample data</span></p><div class="phone" id="room"></div></div></div>
+<section class="f"><p class="cap"><b>Speaker controls</b><span>Design sample data, 1024 wide</span></p><div class="fit" data-w="1024"><div class="screen" id="speaker"></div></div></section>
+<section class="f"><p class="cap"><b>Build log</b><span>Design sample data. Two entries come from the real log; counts and the reviewed entry are invented.</span></p><div class="fit" data-w="1024"><div class="screen" id="log"></div></div></section>
+<script>
+/*SHARED_JS*/
+const up='<svg width="13" height="12" viewBox="0 0 13 12" aria-hidden="true"><path d="M6.5 0L13 12H0z" fill="currentColor"/></svg>';
+const T=(q)=>{const m=Math.max(...live().map(x=>x.votes),1);return Math.pow(q.votes/m,1.15)*(q.text.length>150?.62:1)};
+const say=(q,min,max)=>{const t=T(q);return `style="--t:${t.toFixed(3)};font-size:${(min+(max-min)*t).toFixed(1)}px"`};
+const VIEWS={
+"#join":()=>`<div class="join"><span>Ask the Room</span><h2>Enter the code on the screen</h2><label class="sr" for="c">Talk code</label><input id="c" value="${S.code}" maxlength="4" autocomplete="off"><button class="btn full">Join the talk</button><p class="soft">No account needed. Your questions and votes are tied to this browser.</p><p class="spk soft">Giving a talk? <a href="#join">Sign in to start one</a></p></div>`,
+"#room":()=>`<div class="room"><div class="top"><span>${S.talk}</span><b>${S.code}</b></div>
+<div class="ask">${S.open?askBox({rows:2}):`<p><b>Questions are closed.</b> You can still upvote.</p>`}</div>
+<ol>${live().map(q=>`<li class="q" data-k="${q.id}"><p class="say ${q.mine?"mine":""}" ${say(q,18,35)}>${esc(q.text)}</p><div><button class="btn" ${voteAttrs(q)}>${up}${q.votes}</button>${q.mine?'<span class="mine">You asked this</span>':q.voted?'<span class="mine">You upvoted this</span>':""}</div></li>`).join("")}</ol>
+<details class="ans"><summary>${done().length} answered</summary><ul>${done().map(q=>`<li><span>${esc(q.text)}</span><span>${q.at}</span></li>`).join("")}</ul></details></div>`,
+"#proj":()=>`<div class="proj"><ol>${live().slice(0,4).map((q,i)=>`<li data-k="p${q.id}"><span>${q.votes}</span><p class="say" style="--t:${T(q).toFixed(3)};font-size:${i===0?(q.text.length>150?48:76):q.text.length>150?28:Math.round(26+26*T(q))}px">${esc(q.text)}</p></li>`).join("")}</ol><div class="ft"><span class="soft">${S.open?`Questions are open until ${S.closes}`:"Questions are closed, upvotes still count"}</span><span>${S.site}<b class="loud">${S.code}</b></span></div></div>`,
+"#speaker":()=>`<div class="spk2"><div class="bar"><b>${S.open?"Questions are open":"Questions are closed"}</b><span class="soft">${S.open?`Closing by themselves at ${S.closes}`:"Upvotes still count"}</span><button class="btn" ${act("intake")}>${S.open?"Close questions":"Reopen questions"}</button><span>Join code <b class="loud">${S.code}</b></span></div>
+<ol>${live().map((q,i)=>`<li class="r" data-k="s${q.id}"><span>${q.votes}</span><p class="say" ${say(q,18,46)}>${esc(q.text)}</p><div class="s"><button class="${i?"":"btn full"}" ${act("answer",q.id)}>${i?"Answered":"Mark answered"}</button><button ${act("hide",q.id)}>Hide</button></div></li>`).join("")}</ol><ul class="gone">${done().map(q=>`<li><span>${esc(q.text)}</span><span>Answered ${q.at}</span></li>`).join("")}</ul></div>`,
+"#log":()=>`<div class="log"><p class="in">${TOTAL} times a coding agent got stuck while building this app on Convex, sized by how often each cause came up.</p>
+<div class="causes">${CAUSES.filter(c=>c[1]).map(c=>{const t=(c[1]-1)/4;return `<button class="say" style="--t:${t};font-size:${26+46*t}px">${c[0]}<sup>${c[1]}</sup></button>`}).join("")}</div>
+<p class="soft" style="margin:18px 0 24px">Entries are set light until Nikema has checked the cause. ${REVIEWED} of ${TOTAL} are confirmed so far, and the counts include the rest.</p>
+${LOG.map(e=>`<article class="en ${e.reviewed?"ok":""}"><div><h3>${e.title}</h3><p>${e.task}</p>${e.open?`<dl><div><dt>First attempt</dt><dd>${e.tried}</dd></div><div><dt>What happened</dt><dd>${e.error}</dd></div><div><dt>What worked</dt><dd>${e.fix}</dd></div><div><dt>Suggested fix</dt><dd>${e.suggest}</dd></div></dl>`:""}</div><aside><b>${e.cause}</b><br>${e.reviewed?"Confirmed by Nikema":"The agent’s guess, not reviewed"}<br><span class="soft">Docs answered it: ${e.docs.toLowerCase()}<br>${e.phase}, ${e.when}</span></aside></article>`).join("")}</div>`
+};
+</script></html>
