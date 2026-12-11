@@ -49,3 +49,19 @@ No production changes. Browser IDs remain spoofable demo identity.
 Installed docs read: what-to-use-when.md, functions/mutation-functions.mdx and
 functions/validation.mdx under node_modules/convex/docs. Preserved Auth 2.1,
 owner review controls, buildLog, Margin styling, and Storybook/Chromatic.
+
+## Denied closed-state snapshots — December 11 follow-up
+
+Nikema denied the two 1280px build 13 closed-state snapshots. Both fixtures nested
+page rows inside their decorators' content columns, creating an inset dark block
+and squeezed controls. The earlier label correction did not fix that structure.
+The audience fix existed on the predecessor branch but had not reached this one.
+
+Merged the updated predecessor, including its audience layout correction and
+stable share-story URLs. The speaker closed story now owns a single page row.
+A global Storybook afterEach assertion rejects any `.record .row` nesting, covering
+new stories as well as these two. All 36 stories, lint and build passed. Playwright
+rendered each closed story at 375 and 1280px: one page row, zero nested rows, no
+horizontal overflow. Inspected desktop captures showed one continuous margin.
+Hosted rerun and visual acceptance remain pending. Logged before fixing as entry
+j9702acbkhahqwmh1ye0rjxakh8kxyzr; resolved after local validation, unreviewed.

@@ -65,3 +65,20 @@ races, owner credential use or human visual acceptance. Predecessor PR20's
 Chromatic build13 published/tested 36 stories and 144 snapshots; accessibility
 passed, while UI Tests reported 54 baseline changes requiring review. No baseline
 was accepted or bypassed. Issue #8 PR CI status is reported in the handoff.
+
+## Propagated visual correction — December 11, 2026
+
+Merged predecessor PR20 commit c2466ed after Nikema denied the recurring nested
+closed-state layouts. This includes issue6 fixes through 745ffe2: the corrected
+audience closed story and deterministic ShareTalk story origin, plus the speaker
+closed/reopened story fix and global Storybook afterEach assertion rejecting
+`.record .row`. Scheduling controls and backend code were preserved.
+
+The only merge conflict was the portable log snapshot; a fresh read-only export
+resolved it with all 17 current entries. No explain-more responses were queued.
+All 25 unit/backend tests, 42 Storybook accessibility/interaction tests (including
+the global nesting guard), lint and app build passed after integration. No new
+physical-device or visual acceptance is claimed; predecessor viewport evidence
+is recorded in docs/issue-7-speaker.md. No Chromatic baseline was accepted, and
+no PR was merged through GitHub. Propagate this corrected predecessor to existing
+successor branches so the denied layout cannot recur from an outdated base.
