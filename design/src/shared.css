@@ -1,0 +1,24 @@
+/* Page furniture around the studies. Not part of any concept. */
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1320px;color:var(--foreground,#1b1b1b);font:15px/1.55 var(--font-sans,system-ui,sans-serif)}
+.lead{max-width:66ch;margin:4px 0 28px}
+.lead h1{font-size:22px;line-height:1.25;margin:0 0 8px;font-weight:650;letter-spacing:-.01em}
+.lead p{margin:0 0 8px}
+.cap{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;margin:0 0 8px;font-size:13px;color:var(--muted-foreground,#666)}
+.cap b{color:var(--foreground,#1b1b1b);font-weight:600}
+section.f{margin:0 0 36px}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 24px;align-items:start;margin:0 0 36px}
+.phones>div{max-width:400px;width:100%;justify-self:center}
+.notes{margin-top:24px;font-size:14px}
+.notes h2{font-size:14px;margin:0 0 4px;font-weight:650}
+.notes p{margin:0 0 14px}
+.fit{overflow-x:auto;overflow-y:hidden;border-radius:var(--radius,8px)}
+.screen{overflow:hidden}
+.fit,.phone{box-shadow:0 0 0 1px var(--border,#ddd)}
+.phone{border-radius:22px;overflow:hidden}
+.screen button,.phone button,.screen textarea,.phone textarea,.phone input{font:inherit;color:inherit;letter-spacing:inherit}
+.screen button,.phone button{cursor:pointer}
+.screen p,.phone p,.screen h1,.screen h2,.screen h3,.phone h1,.phone h2,.phone h3,.screen ul,.phone ul,.screen dl,.screen dd,.screen ol,.phone ol{margin:0;padding:0}
+.screen ul,.phone ul,.screen ol,.phone ol{list-style:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+details summary{cursor:pointer}

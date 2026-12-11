@@ -1,0 +1,15 @@
+{
+  "id": "j971qwvszejfcccgyktstved2d8kw7v7",
+  "cause": "other",
+  "reviewPacket": {
+    "whatHappened": "I wrote database updates without naming the table explicitly. Convex accepted the deployment, but the project\u2019s lint check rejected three calls. Adding the table names made lint pass. No data-loss or runtime failure was observed.",
+    "evidence": [
+      "The first lint run reported: \u201cDatabase patch call should include an explicit table name as the first argument.\u201d The rule was @convex-dev/explicit-table-ids. It flagged three patch calls after deployment and frontend build had passed.",
+      "The calls changed from db.patch(id, update) to db.patch(\"entries\", id, update), with \"causeCounts\" used for counter updates. Current code is in convex/components/buildLog/entries.ts.",
+      "After the correction, npm run lint and npx convex dev --once --typecheck-components passed. The sequence is recorded in docs/experiment.md and the original snag input in docs/entries/002-explicit-table-ids.json.",
+      "During review-packet preparation, we checked .agents/skills/convex-create-component/references/advanced-patterns.md:94 and found await ctx.db.patch(existing._id, args), which omits the table name. This confirms that the installed skill includes that style, but not that the agent read that example before writing the original code."
+    ],
+    "interpretation": "This was my implementation mistake against the project\u2019s lint convention. \u201cOther\u201d replaces \u201cAgent ignored docs,\u201d because we have not shown that I read and disregarded a clear instruction about this convention. The original category overstated what the evidence proved.",
+    "uncertainty": "We have not established why I chose the older calling style or whether the skill example influenced it. The example was confirmed during review preparation, not documented as consulted before the original implementation. Passing deployment does not mean the code met all project conventions."
+  }
+}

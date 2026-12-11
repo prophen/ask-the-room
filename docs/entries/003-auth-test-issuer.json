@@ -1,0 +1,23 @@
+{
+  "phase": "tests",
+  "feature": "Auth test environment configuration",
+  "whoHitIt": "agent",
+  "task": "Test signed-in owner permissions using the real Convex Auth components in convex-test.",
+  "whatTried": "Registered the auth, password, and username test helpers and ran a sign-up without configuring the test issuer URL.",
+  "error": "The CONVEX_CLOUD_URL environment variable is not set. Convex Auth needs it to check the issuer of a token. After setting a test issuer, Node also failed to load the password-hash-wasm module: Cannot find package wbg.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "tooling-or-env",
+  "resolution": "Configured a test-only issuer and used real auth-core sessions for local permission tests; all seven tests pass. The local WASM import problem remains unresolved, so full password sign-up is not covered by that unit test. Separately verified real sign-up, password sign-in, owner lookup, and sign-out session revocation against the dev deployment using privately supplied credentials, without logging them.",
+  "reviewPacket": {
+    "whatHappened": "The local auth test stopped before it could test owner permissions because it lacked a URL the deployed backend normally supplies.",
+    "evidence": [
+      "The first full auth test failed with the missing CONVEX_CLOUD_URL error. The six existing component tests passed.",
+      "After supplying the issuer URL, the test failed loading password-hash-wasm/rust/pkg/argon2id/argon2id_bg.wasm. The deployed auth components had already installed successfully.",
+      "The final seven-test run passed using real auth-core session lookup, owner assignment, decision persistence, revision checks, and sign-out revocation. Password hashing is outside that final local test.",
+      "The owner-provisioning command successfully exercised real sign-up, password sign-in, owner lookup, and sign-out revocation on the dev backend. No finding was marked reviewed. Browser form interaction and reload persistence have not been verified."
+    ],
+    "interpretation": "A test-environment setup omission, not evidence of a deployed sign-in failure.",
+    "uncertainty": "The local WASM import issue is unresolved; custom loader attempts did not fix it and were removed. This test proves review authorization with auth-core sessions, not the password hashing path. We have not established whether testing docs cover these requirements."
+  }
+}
