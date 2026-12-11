@@ -3,6 +3,7 @@ import { useMutation, useQuery } from "convex/react";
 import { useAuthActions } from "@convex-dev/auth/react";
 import { ConvexError } from "convex/values";
 import { api } from "../convex/_generated/api";
+import { Audience } from "./Audience";
 import { SpeakerSignIn } from "./SpeakerSignIn";
 
 export function CreateTalkForm({
@@ -194,12 +195,7 @@ export function TalkPage({
             </>
           )
         ) : (
-          <>
-            <p>You’ve joined the talk.</p>
-            <p>
-              Asking and upvoting questions are coming in the next build steps.
-            </p>
-          </>
+          <Audience code={talk.code} open={talk.intakeOpen} />
         )}
       </div>
       <aside className="margin">

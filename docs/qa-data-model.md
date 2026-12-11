@@ -63,3 +63,19 @@ null for invalid/missing codes, and redacts document IDs/ownership fields. Its
 isSpeaker flag is presentation data; future moderation mutations must still
 perform their own server-side ownership checks. The speaker and audience routes
 currently provide creation/sharing and a landing page, not question operations.
+
+## Issue #5 public audience boundary
+
+`questions:ask` accepts a normalized code, browser authorId (16–128 ASCII letters,
+numbers, underscores or hyphens), and a nonblank body of at most 280 UTF-16 code
+units before trimming. It checks talk existence and intake within its write
+transaction and initializes unanswered/zero votes. `questions:list` accepts only
+unanswered/answered and paginates the existing ranking index, returning only ID,
+body, status and vote count. Hidden rows and browser identities are never public.
+
+The browser stores one random UUID at `ask-the-room:audience-id`. Tabs on the same
+origin/profile share it; private windows or other profiles have separate storage.
+Web Locks serialize first initialization where available; submissions reread storage.
+Storage errors block asking with an explanation while questions remain readable.
+Clearing storage changes the ID. These are spoofable demo identities, not accounts.
+A browser without Web Locks has no strict simultaneous-initialization guarantee.

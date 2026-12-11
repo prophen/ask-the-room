@@ -179,3 +179,43 @@ retry/exhaustion tests are deterministic isolated tests, not a load test. Existi
 owner authorization/review tests pass; the owner sign-in UI was left unchanged.
 Installed docs read: what-to-use-when.md, functions/mutation-functions.mdx,
 functions/validation.mdx, and auth/convex-auth/methods/username-password.mdx.
+
+## Audience joining and live questions — December 10, 2026
+
+Issue #5 adds normalized code entry, anonymous per-browser identity, a 280-character
+ask form, and paginated reactive unanswered/answered lists. Public queries restrict
+status to unanswered/answered and redact author IDs. Server mutations enforce body
+and browser-ID boundaries, talk existence, and open intake in one transaction.
+Closing intake keeps the draft visible and turns the continuous margin to ink;
+voting is a separate issue and is not disabled by closure.
+
+Validation: 16 backend tests, 24 Storybook accessibility/interaction tests, lint,
+app build, and dev push with component typechecking passed. Target was verified as
+nikema/ask-the-room dev:posh-toucan-669. A headless Chromium check at 375px used two
+tabs in one context and a separate browser context: IDs matched within the first
+context and differed in the second. A submitted question appeared in the second
+context in 193 ms, then 188 ms on a repeat run (submission initiation to visible
+text). Keyboard submission, focus return, cleared successful draft, collapsed
+Answered, normalized home join, not-found state, and no horizontal overflow or
+page errors passed. Synthetic questions remain in dev talk TGT83H.
+
+Independent scoped review passed backend boundaries but found a first-open identity
+race by code analysis. Logged before fixing; initialization now uses Web Locks
+when supported and submissions reread the stored ID. A regression story verifies
+that a changed identity is used; the live check concurrently opened the two tabs.
+The finding was resolved after validation and remains unreviewed. No explain-more
+responses were queued at the start. No owner review decisions were written.
+
+Limits: no physical phone, Safari, Firefox, screen-reader audit, or exhaustive race
+test. Separate Chromium contexts simulate profile separation, not a manually opened
+private window. Browsers without Web Locks use a read/create fallback, so concurrent
+initialization is not guaranteed there. Submission refresh avoids retaining a stale
+mount-time ID. Storage-denied, mutation-failure, closure/draft and loading/empty
+states use synthetic stories; closed/nonexistent/invalid writes and hidden-query
+rejection use isolated backend tests, not live speaker controls. Browser IDs can be
+replaced or forged and provide no authentication. No voting, production change,
+formal human approval, or hosted Chromatic acceptance is claimed.
+
+Installed docs read: what-to-use-when.md, functions/mutation-functions.mdx,
+functions/validation.mdx, database/pagination.mdx. Preserved Auth 2.1, buildLog,
+owner review controls, Margin rules and Storybook/Chromatic setup.

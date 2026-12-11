@@ -425,3 +425,38 @@ dd ul {
 .talk-form[hidden] {
   display: none;
 }
+
+.talk-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.questions {
+  list-style: none;
+  padding: 0;
+}
+.questions li {
+  padding-block: 20px;
+  border-top: 1px solid var(--rule);
+}
+.question-body {
+  font-family: var(--serif);
+  font-size: 25px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.shell:has(.talk-closed)::before {
+  background: var(--ink);
+}
+.shell:has(.talk-closed) header .margin {
+  background: var(--ink);
+  color: white;
+}
+.talk-closed {
+  min-height: calc(100vh - 80px);
+}

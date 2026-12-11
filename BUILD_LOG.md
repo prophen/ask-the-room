@@ -1,6 +1,39 @@
 # Build log
 
-Exported 2026-12-11T04:59:52.916Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-11T05:06:45.136Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Audience identity across tabs
+
+- Entry: j977yb1es4d9ntgd16wnv26k158kwfwj
+- At: 2026-12-11T05:04:30.573Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Keep anonymous audience identity consistent across tabs in one browser profile.
+
+**First attempt:** Read/create localStorage identity on mount and retain it in component state.
+
+### Review packet
+
+**What happened:** Scoped code review found that concurrent first-open tabs could retain different generated IDs.
+
+**Evidence:**
+
+- src/audienceIdentity.ts read/create/write sequence had no coordination.
+- src/Audience.tsx retained the initial ID in useState for every submission.
+- Independent reviewer identified the interleaving; no concurrent browser reproduction was performed before the fix.
+
+**Proposed interpretation:** Client initialization and cached identity could diverge from the final shared storage value. This is an application-level race, not an established Convex problem.
+
+**What’s uncertain:** Frequency and actual concurrent first-open behavior have not been measured. Browser IDs are not authenticated identities.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Resolution:** Initialization uses Web Locks where supported; every submission rereads the current stored identity. A browser story verifies changed storage identity is used rather than the mount-time value. A live Chromium check opened same-context tabs concurrently and observed matching IDs, with a distinct ID in a separate context.
+
+**Evidence:** 24 Storybook tests pass, including RefreshIdentityBeforeSubmit. scripts/smoke-audience.mjs passed twice (193 ms and 188 ms live appearance). This is not proof across all browsers or every race interleaving; browsers without Web Locks use read/create fallback.
 
 ## Speaker draft across session loss
 
