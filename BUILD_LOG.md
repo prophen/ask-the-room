@@ -281,3 +281,71 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 **Resolution:** Issue #6 previously validated the async wait in hosted build 12. PR #18 now has the same focused findByRole wait: its unchanged static build reproduced the missing-alert interaction error at 375px and 1280px; rebuilt static stories finish without errors at both widths after the change. All 24 local Storybook tests, lint and static build pass. New hosted confirmation for PR #18 remains pending; no visual baselines accepted.
 
 **Evidence:** PR18 local static Storybook before/after check, 375px and 1280px; npm run test:a11y (24 passing), npm run lint, npm run build-storybook. Original hosted failure: https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209
+
+## Closed audience story layout
+
+- Entry: j97fhyj0n25xramcwm48hc33eh8kwrqg
+- At: 2026-12-11T06:16:14.998Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Show the closed audience state accurately in Storybook.
+
+**First attempt:** Rendered a row/record/margin layout inside the shared decorator that already provided that layout.
+
+### Review packet
+
+**What happened:** Nikema’s Chromatic screenshot showed a squeezed ask form and two dark margins in Questions/Closed at 1280px.
+
+**Evidence:**
+
+- User-provided screenshot of Chromatic build 17, Questions/Closed, 1280px.
+- src/Audience.stories.tsx meta decorator renders row, record and margin; Closed.render nests another row, record and margin inside it.
+
+**Proposed interpretation:** The fixture duplicated the page layout. This is a Storybook composition error; the real TalkPage uses one layout.
+
+**What’s uncertain:** The separate Home/Default instability is still being investigated and is not established as related.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Resolution:** The shared decorator now owns the single row and margin and derives its closed styling from open=false. Closed uses the normal AskForm instead of nesting a page layout. A story asserts one row, one margin and disabled submission. All 24 Storybook tests, lint and static build pass; desktop visual inspection and 375px DOM checks confirm one margin, a 335px textarea and no horizontal overflow.
+
+**Evidence:** src/Audience.stories.tsx Closed and meta decorator; local static Storybook at 1280px and 375px. Hosted result pending.
+
+## Home mobile snapshot instability
+
+- Entry: j972pzs78at0nehzv0xt22j9tx8kw5t6
+- At: 2026-12-11T06:17:44.894Z
+- Phase: tests
+- Cause: other
+- Reviewed: false
+- Docs answered: partly
+
+**Task:** Investigate Chromatic’s unstable-test warning on PR18.
+
+**First attempt:** The previous check summary relied on CI logs, which reported successful interactions and baseline changes but did not identify the unstable capture.
+
+### Review packet
+
+**What happened:** Build 17 auto-ignored Home/Default at 375px as unstable. This is separate from the fixed storage-error interaction and Closed-story nesting.
+
+**Evidence:**
+
+- https://www.chromatic.com/test?appId=6b1b73f36de237ade34ff4b2&id=6b1b93c2307019443d2d7411: unstable, 375px, auto-ignored.
+- Build17 linked Playwright trace: first screenshot clip height 1195 at 1.4s; final measurement height 1194 at 1.9s.
+- Local static Home story at 375px after document.fonts.ready: three reloads each returned body/shell height 1194.0625 and scrollHeight 1194.
+- Storybook loads Public Sans and Source Serif 4 from Google Fonts. The hosted trace shows a font request and later stylesheet request; timing alone does not establish causation.
+
+**Proposed interpretation:** The capture dimensions differ by one pixel. Fractional layout rounding or resource timing are possible explanations, not established causes. The prior claim that only baseline review remained was incomplete.
+
+**What’s uncertain:** No repeated local variation was observed. Exact differing pixels and the cause of the hosted change have not been established. Do not treat the warning as fixed.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Resolution:** Unresolved: no speculative CSS change or baseline acceptance. Recheck next hosted build.
+
+**Docs consulted:**
+
+- https://www.chromatic.com/docs/unstable-tests/

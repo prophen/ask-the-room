@@ -1,0 +1,20 @@
+{
+  "phase": "ui",
+  "feature": "Closed audience story layout",
+  "whoHitIt": "agent",
+  "task": "Show the closed audience state accurately in Storybook.",
+  "whatTried": "Rendered a row/record/margin layout inside the shared decorator that already provided that layout.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "other",
+  "resolution": "Pending validation.",
+  "reviewPacket": {
+    "whatHappened": "Nikema\u2019s Chromatic screenshot showed a squeezed ask form and two dark margins in Questions/Closed at 1280px.",
+    "evidence": [
+      "User-provided screenshot of Chromatic build 17, Questions/Closed, 1280px.",
+      "src/Audience.stories.tsx meta decorator renders row, record and margin; Closed.render nests another row, record and margin inside it."
+    ],
+    "interpretation": "The fixture duplicated the page layout. This is a Storybook composition error; the real TalkPage uses one layout.",
+    "uncertainty": "The separate Home/Default instability is still being investigated and is not established as related."
+  }
+}
