@@ -71,8 +71,23 @@ Inspected the existing accepted-baseline account before changing CI:
   toggled and no baseline was accepted. The public read-only view does not provide
   a detailed per-rule accessibility audit; local axe and GitHub's accessibility
   job are separately verified. Human visual acceptance remains outstanding.
-- This branch's hosted run will be recorded after publication; local success is
-  not presented as a hosted result.
+- This branch at `ff699e8` completed
+  [build 15](https://www.chromatic.com/build?appId=6b1b73f36de237ade34ff4b2&number=15):
+  49 stories, 196 captures and 98 viewport tests. The initial GitHub description
+  explicitly reported visual and accessibility checks running. The
+  [accessibility/validation job](https://github.com/prophen/ask-the-room/actions/runs/48722557510/job/149772261309)
+  passed. The [Chromatic job](https://github.com/prophen/ask-the-room/actions/runs/48722551448/job/149772241397)
+  completed with exit 1 for **82 baseline changes awaiting acceptance**, with no
+  reported failed interactions. These results predate the closed-story correction.
+- Subsequent user feedback explicitly denied build 12's Questions:Closed at
+  1280px. The upstream issue #6 thread identified nested story layout wrappers.
+  Its correction `bd3f063` was cherry-picked here as `51419ab`: the shared
+  decorator owns closed-state styling and the Closed story passes `open=false`,
+  with no nested row/margin. The build-log export conflict was resolved by a fresh
+  dev export (15 entries; no queued explain-more requests). This acceptance thread
+  preserves the denial; no later build's completion is visual approval.
+  After integration, all 49 Chromium stories, lint/typecheck and the static
+  Storybook build passed. No backend code or deployment changed.
 
 Scoped independent review found no blocking code/safety issue and independently
 passed all 25 unit tests, the seven owner-review stories, lint/typecheck and diff
