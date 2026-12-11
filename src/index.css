@@ -391,3 +391,37 @@ dd ul {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.talk-form {
+  display: grid;
+  gap: 12px;
+  margin-block: 24px;
+}
+.talk-form input,
+.talk-share input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--rule);
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+.talk-share {
+  overflow-wrap: anywhere;
+}
+.join-code {
+  font-size: clamp(28px, 6vw, 48px);
+  letter-spacing: 0.12em;
+  font-weight: 650;
+}
+.talk-closed > .margin {
+  background: var(--ink);
+  color: white;
+}
+.talk-closed > .margin .soft {
+  color: inherit;
+}
+.talk-form[hidden] {
+  display: none;
+}

@@ -3,6 +3,7 @@ import { usePaginatedQuery, useQuery } from "convex/react";
 import { api } from "../convex/_generated/api";
 import { causes } from "../convex/components/buildLog/validators";
 
+import { StartTalk, TalkPage } from "./Talks";
 import { OwnerSignIn } from "./OwnerSignIn";
 import { ReviewControls } from "./ReviewControls";
 
@@ -58,7 +59,13 @@ type Counts = (typeof api.buildLog.counts)["_returnType"];
 type Entry = (typeof api.buildLog.list)["_returnType"]["page"][number];
 
 /** The record sits on the page; a person's decision about it sits in the margin. */
-export function LogEntry({ entry, isOwner }: { entry: Entry; isOwner: boolean }) {
+export function LogEntry({
+  entry,
+  isOwner,
+}: {
+  entry: Entry;
+  isOwner: boolean;
+}) {
   const fromAgent = entry.whoHitIt === "agent";
   return (
     <article className="row entry">
@@ -399,7 +406,9 @@ export function Home() {
           </p>
         </div>
         <div className="margin">
-          <p className="soft">Not built yet</p>
+          <a className="action" href="/start">
+            Start a talk
+          </a>
         </div>
       </section>
     </>
@@ -408,6 +417,7 @@ export function Home() {
 
 export default function App() {
   const path = window.location.pathname.replace(/\/$/, "") || "/";
+  const talkRoute = /^\/t\/([^/]+)(\/speaker)?$/.exec(path);
   return (
     <div className="shell">
       <header className="row">
@@ -430,6 +440,10 @@ export default function App() {
           <LogBoundary>
             <BuildLog />
           </LogBoundary>
+        ) : path === "/start" ? (
+          <StartTalk />
+        ) : talkRoute ? (
+          <TalkPage code={talkRoute[1]} speaker={Boolean(talkRoute[2])} />
         ) : path === "/" ? (
           <Home />
         ) : (

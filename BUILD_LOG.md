@@ -1,6 +1,40 @@
 # Build log
 
-Exported 2026-12-11T04:53:29.429Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-11T04:59:52.916Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Speaker draft across session loss
+
+- Entry: j97avhe5r6c1bbzb0mw7eh0f0h8kxebp
+- At: 2026-12-11T04:58:25.536Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Preserve the talk title when creation or authentication fails.
+
+**First attempt:** Kept the title inside CreateTalkForm and conditionally mounted the form only for signed-in viewers.
+
+### Review packet
+
+**What happened:** Independent review found that losing a session while drafting a talk would discard the title.
+
+**Evidence:**
+
+- Initial src/Talks.tsx stored title in CreateTalkForm useState and rendered that component only in the truthy viewer branch.
+- The existing failure story covered a rejected creation call, but not an authentication-state transition.
+
+**Proposed interpretation:** The implementation preserved input after mutation rejection but missed the separate form-unmount path. This is a UI state-lifetime oversight; there is no evidence of ignored Convex instructions.
+
+**What’s uncertain:** Found by code inspection, not a live expired-session reproduction. A browser story can check the mount/state transition but does not prove token expiry timing.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> A null viewer unmounted the form and discarded its local title state.
+
+**Resolution:** Kept CreateTalkForm mounted and inactive while the authentication gate is shown. A passing Storybook browser interaction test hides and restores the form and confirms the title remains. All 14 story checks, lint, and frontend build passed. This validates UI state retention, not real token expiry timing.
 
 ## Chromatic CI exit status after accepted changes
 

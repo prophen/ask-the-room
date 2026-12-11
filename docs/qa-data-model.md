@@ -52,3 +52,14 @@ Focused convex-test coverage checks canonical and invalid code boundaries, missi
 lookups, duplicate-code detection, talk/status isolation across ranked pages,
 question/voter pair isolation, invalid states, and missing speaker/author/voter
 fields. These are isolated database tests, not browser or concurrency evidence.
+
+## Issue #4 creation boundary
+
+`talks:create` now accepts only a title and derives speakerId from an active Auth
+2.1 session. `lib/createTalk.ts` retries up to ten random six-character codes,
+checking `by_code` and inserting within the same mutation transaction. Title
+length is 1–120 after trimming. `talks:getByCode` normalizes valid codes, returns
+null for invalid/missing codes, and redacts document IDs/ownership fields. Its
+isSpeaker flag is presentation data; future moderation mutations must still
+perform their own server-side ownership checks. The speaker and audience routes
+currently provide creation/sharing and a landing page, not question operations.
