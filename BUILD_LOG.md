@@ -1,6 +1,85 @@
 # Build log
 
-Exported 2026-12-11T06:39:50.789Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-11T14:22:53.611Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Repeated nested closed-state story layout
+
+- Entry: j9702acbkhahqwmh1ye0rjxakh8kxyzr
+- At: 2026-12-11T14:19:53.191Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: partly
+
+**Task:** Correct the two closed-state snapshots denied by Nikema on Chromatic build 13.
+
+**First attempt:** Closed stories added their own row/record/margin inside a decorator that already supplied a row/record/margin. The previous speaker follow-up changed the margin label but left the nested structure.
+
+### Review packet
+
+**What happened:** Nikema denied two build 13 closed-state snapshots showing the same nested page layout defect.
+
+**Evidence:**
+
+- User-provided IMG_2139.png: Questions Closed at 1280px; IMG_2140.png: Speaker Closed And Reopened at 1280px.
+- src/Audience.stories.tsx Closed and src/Speaker.stories.tsx Intake each insert a row inside the decorator record.
+- origin/feat/issue-6-audience-votes has closed-story fixes cdcfd77 and bd3f063 absent from this branch.
+- Prior local run passed 36 stories; it did not assert page layout nesting.
+
+**Proposed interpretation:** Duplicate page-layout ownership in the story fixtures causes the inset margin and squeezed controls. The stale stacked branch retained the prior audience defect, and the new speaker fixture repeated it.
+
+**What’s uncertain:** These observations establish the fixture defect, not a defect in the live TalkPage. The existing tests were insufficient to catch this visual layout problem.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Both desktop snapshots show a narrow inner record and detached dark margin block. Automated accessibility and interaction tests passed without detecting this layout defect.
+
+**Resolution:** Merged predecessor audience fix; speaker closed story now owns its single page row instead of nesting it inside the decorator. Added global Storybook afterEach assertion rejecting .record .row. All 36 story tests, lint and build pass. Both closed stories rendered at 375 and 1280px: exactly one row, no nested rows or horizontal overflow; inspected desktop captures confirm one continuous margin. Hosted rerun and Nikema visual acceptance still pending.
+
+**Evidence:** src/Speaker.stories.tsx; src/Audience.stories.tsx; .storybook/preview.ts; local Playwright geometry checks at 375/1280px on December 11, 2026.
+
+**Docs consulted:**
+
+- design/README.md
+
+## Share story depends on build hostname
+
+- Entry: j97413qgkha3qhyzdtb4vgysws8kxm83
+- At: 2026-12-11T14:06:22.857Z
+- Phase: tests
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Investigate PR19 failing Chromatic check and make its sharing fixture deterministic.
+
+**First attempt:** The Share story rendered ShareTalk without a fixed origin; the URL input and clipboard payload used window.location.origin.
+
+### Review packet
+
+**What happened:** PR19 has no unresolved review threads. Its Chromatic job completed tests but requires review of Share at both widths. The story renders a URL containing the host serving that build.
+
+**Evidence:**
+
+- Build22 CI log: 56/56, 2 changes need review, Create > Share at1280px and375px, exit1.
+- src/Talks.tsx ShareTalk constructs the visible URL and clipboard text from window.location.origin; src/Talks.stories.tsx provides only code ABC234.
+- Published Storybook hosts differ: build20 uses 6b1b73f36de237ade34ff4b2-mjpsreggwp.chromatic.com; build22 uses 6b1b73f36de237ade34ff4b2-qesofchhch.chromatic.com.
+
+**Proposed interpretation:** The story's displayed URL varies with its host, which can create irrelevant visual differences. A fixed synthetic origin makes the fixture deterministic without changing normal app links.
+
+**What’s uncertain:** The CI log does not expose screenshot pixels. The hostname dependency is established by code, but it is not proven to be the only difference in the two pending snapshots. Human visual acceptance remains required.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Build22 completed all 56 captures but exited1 for Create/Share changes at 1280px and375px. Published build URLs contain different hostnames.
+
+**Resolution:** ShareTalk accepts an optional origin, defaulting to window.location.origin. The Share story supplies https://ask-the-room.example and verifies both displayed URL and clipboard payload. All28 Chromium stories, lint/typecheck, app build and static Storybook build passed. Hosted review remains pending; this does not establish every snapshot difference or visual acceptance.
+
+**Evidence:** src/Talks.tsx; src/Talks.stories.tsx; npm run test:a11y, npm run lint, npm run build, npm run build-storybook.
 
 ## Closed audience story layout
 

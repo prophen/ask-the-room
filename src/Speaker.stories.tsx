@@ -20,20 +20,24 @@ const meta = {
     (Story, context) => (
       <div className="shell">
         <main>
-          <section className="row entry">
-            <div className="record">
-              <h1>
-                {context.name === "Long Question"
-                  ? "A long title for a conversation about how to include everyone and keep questions readable across phone and projector views".padEnd(
-                      120,
-                      "x",
-                    )
-                  : "Running a conversation with the whole room"}
-              </h1>
-              <Story />
-            </div>
-            <aside className="margin">Speaker view · ABC234</aside>
-          </section>
+          {context.name === "Closed And Reopened" ? (
+            <Story />
+          ) : (
+            <section className="row entry">
+              <div className="record">
+                <h1>
+                  {context.name === "Long Question"
+                    ? "A long title for a conversation about how to include everyone and keep questions readable across phone and projector views".padEnd(
+                        120,
+                        "x",
+                      )
+                    : "Running a conversation with the whole room"}
+                </h1>
+                <Story />
+              </div>
+              <aside className="margin">Speaker view · ABC234</aside>
+            </section>
+          )}
         </main>
       </div>
     ),
@@ -121,6 +125,7 @@ function Intake() {
   return (
     <div className={`row entry${open ? "" : " talk-closed"}`}>
       <div className="record">
+        <h1>Running a conversation with the whole room</h1>
         <IntakeControl open={open} setIntake={async (next) => setOpen(next)} />
       </div>
       <aside className="margin">

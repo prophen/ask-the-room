@@ -107,3 +107,23 @@ live decisions; keep real finding review under Nikema's explicit control. Physic
 phone, real screen reader, branded Safari and human visual baseline acceptance
 remain open. Issue #9 is not fully accepted, and the sequential issue chain must
 pause for the required owner input rather than claiming completion.
+
+## Propagated layout corrections — December 11, 2026
+
+Merged predecessor `origin/feat/issue-8-scheduled-intake` at `f3794a4`, including
+#7's `c2466ed` integration of the user-denied layout corrections. Preserved the
+#9 review-status fix and all seven owner-review stories. Audience Closed retains
+one shared layout and its new explicit row/margin assertions. Speaker
+ClosedAndReopened now owns its page row without an outer duplicate. ShareTalk's
+story uses a deterministic example origin; production defaults to the real origin.
+The global Storybook afterEach assertion rejects `.record .row` in every story.
+
+Merge conflicts were limited to the audience story's added assertions (kept) and
+BUILD_LOG.md (fresh verified dev export: 17 entries, no explain-more requests).
+Validation after integration: all 25 unit/backend tests, all 49 Chromium
+interaction/accessibility stories including the global nesting guard, lint,
+app build and static Storybook build passed. The existing Storybook bundle-size
+advisory remains. No backend deployment, review decision, visual acceptance or
+GitHub PR merge was performed. Existing denials remain pending human re-review;
+passing structural checks is not visual approval. No successor thread exists
+from #9; none was created for this correction.
