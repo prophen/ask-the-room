@@ -408,7 +408,17 @@ dd ul {
   font: inherit;
 }
 .talk-share {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  margin-block: 20px;
   overflow-wrap: anywhere;
+}
+.talk-share > p {
+  margin: 0;
+}
+.talk-share > [role="status"]:empty {
+  position: absolute;
 }
 .join-code {
   font-size: clamp(28px, 6vw, 48px);
@@ -459,4 +469,8 @@ dd ul {
 }
 .talk-closed {
   min-height: calc(100vh - 80px);
+}
+
+.speaker-session > form + .action {
+  margin-top: 16px;
 }
