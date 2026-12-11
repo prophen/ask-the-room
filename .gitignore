@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Storybook and browser test output
+storybook-static
+.chromatic
+**/__screenshots__

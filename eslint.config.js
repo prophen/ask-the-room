@@ -10,6 +10,7 @@ export default defineConfig([
   {
     ignores: [
       "dist",
+      "storybook-static",
       "eslint.config.js",
       "**/_generated/**",
       "postcss.config.js",
