@@ -3,7 +3,8 @@ import { useMutation, usePaginatedQuery } from "convex/react";
 import { ConvexError } from "convex/values";
 import { api } from "../convex/_generated/api";
 import { normalizeJoinCode } from "../convex/lib/qa";
-import { audienceIdentity } from "./audienceIdentity";
+import { optimisticVote } from "./optimisticVote";
+import { audienceIdentity, audienceStorageKey } from "./audienceIdentity";
 
 export function JoinForm({
   navigate = (path) => window.location.assign(path),
@@ -198,7 +199,9 @@ export function QuestionList({
   status,
   loadMore,
   answered = false,
+  vote,
 }: {
+  vote?: (id: Question["_id"]) => Promise<unknown>;
   questions: Question[];
   status: string;
   loadMore: () => void;
@@ -216,15 +219,28 @@ export function QuestionList({
         </p>
       ) : (
         <ol className="questions">
-          {questions.map((question) => (
-            <li key={question._id}>
-              <p className="question-body">{question.body}</p>
-              <p className={answered ? "mark" : "soft"}>
-                {answered ? "Answered · " : ""}
-                {question.voteCount} votes
-              </p>
-            </li>
-          ))}
+          {[...questions]
+            .sort(
+              (a, b) =>
+                b.voteCount - a.voteCount ||
+                b._creationTime - a._creationTime ||
+                b._id.localeCompare(a._id),
+            )
+            .map((question) => (
+              <li key={question._id}>
+                <p className="question-body">{question.body}</p>
+                {vote && (
+                  <VoteButton
+                    question={question}
+                    vote={() => vote(question._id)}
+                  />
+                )}
+                <p className={answered ? "mark" : "soft"}>
+                  {answered ? "Answered · " : ""}
+                  {question.voteCount} votes
+                </p>
+              </li>
+            ))}
         </ol>
       )}
       {(status === "CanLoadMore" || status === "LoadingMore") && (
@@ -239,6 +255,50 @@ export function QuestionList({
     </>
   );
 }
+export function VoteButton({
+  question,
+  vote,
+}: {
+  question: Question;
+  vote: () => Promise<unknown>;
+}) {
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const busy = useRef(false);
+  return (
+    <div className="vote-control">
+      <button
+        className={`action ${question.hasVoted ? "voted" : ""}`}
+        aria-label={`Upvote: ${question.body}`}
+        aria-pressed={question.hasVoted}
+        aria-disabled={pending}
+        onClick={() => {
+          if (busy.current) return;
+          busy.current = true;
+          setPending(true);
+          setError("");
+          void Promise.resolve()
+            .then(vote)
+            .catch((err: unknown) => {
+              setError(
+                err instanceof ConvexError
+                  ? String(err.data)
+                  : "Couldn’t save your vote. Check your connection or browser storage and try again.",
+              );
+            })
+            .finally(() => {
+              busy.current = false;
+              setPending(false);
+            });
+        }}
+      >
+        ↑ Upvote
+      </button>
+      {pending && <span role="status">Saving vote…</span>}
+      {error && <p role="alert">{error}</p>}
+    </div>
+  );
+}
 function LiveQuestions({
   code,
   answered = false,
@@ -246,13 +306,48 @@ function LiveQuestions({
   code: string;
   answered?: boolean;
 }) {
+  const [voterId, setVoterId] = useState<string>();
+  useEffect(() => {
+    let active = true;
+    const refresh = () => {
+      void audienceIdentity().then(
+        (id) => {
+          if (active) setVoterId(id);
+        },
+        () => {
+          if (active) setVoterId(undefined);
+        },
+      );
+    };
+    const storage = (e: StorageEvent) => {
+      if (!e.key || e.key === audienceStorageKey) refresh();
+    };
+    refresh();
+    window.addEventListener("storage", storage);
+    return () => {
+      active = false;
+      window.removeEventListener("storage", storage);
+    };
+  }, []);
+  const toggleVote = useMutation(api.questions.toggleVote).withOptimisticUpdate(
+    optimisticVote,
+  );
   const { results, status, loadMore } = usePaginatedQuery(
     api.questions.list,
-    { code, status: answered ? "answered" : "unanswered" },
+    {
+      code,
+      status: answered ? "answered" : "unanswered",
+      ...(voterId ? { voterId } : {}),
+    },
     { initialNumItems: 20 },
   );
   return (
     <QuestionList
+      vote={async (questionId) => {
+        const current = await audienceIdentity();
+        setVoterId(current);
+        await toggleVote({ code, questionId, voterId: current });
+      }}
       questions={results}
       status={status}
       loadMore={() => loadMore(20)}

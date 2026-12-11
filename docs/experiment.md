@@ -219,3 +219,27 @@ formal human approval, or hosted Chromatic acceptance is claimed.
 Installed docs read: what-to-use-when.md, functions/mutation-functions.mdx,
 functions/validation.mdx, database/pagination.mdx. Preserved Auth 2.1, buildLog,
 owner review controls, Margin rules and Storybook/Chromatic setup.
+
+## Transactional audience voting — December 10, 2026
+
+Issue #6 adds indexed atomic vote toggles, personal vote state, and optimistic
+counts/ranking with server reconciliation. Answered questions accept votes and
+intake closure does not disable voting. Hidden, missing and cross-talk questions
+reject writes. Browser IDs remain spoofable demo identity.
+
+Validation: 20 unit/backend tests, 28 Storybook interaction/accessibility tests,
+lint, build, and verified dev push with component typechecking. Three separate
+Chromium contexts changed ranking in two subscribed views. Real Convex client
+rollback after deliberate validation rejection produced 3 → 4 → 3. Twelve-way
+bursts using distinct IDs then one shared ID both succeeded (655/749 ms); final
+count 12 matched 12 unique stored vote rows. Internal retries are not exposed and
+remain unknown. This is not a production load test. Full evidence, scripts and
+limits are in docs/issue-6-voting.md and docs/issue-6-vote-results.json.
+
+Scoped review found a selected-button accessible-label mismatch; local axe found
+contrast failure. Both logged before fixes, corrected and validated, unreviewed.
+Also logged predecessor Chromatic Storage Unavailable interaction failures with
+an uncertain timing interpretation; added an async alert wait, with hosted
+resolution still unconfirmed. No queued explain-more responses at start, owner
+review decisions, production changes, physical-device evidence or human visual
+acceptance. Preserved Auth 2.1, buildLog, owner controls and the Margin design.

@@ -4,11 +4,17 @@ import {
 } from "convex/server";
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
-import { findTalkByCode, listQuestionsByStatus } from "./lib/qa";
+import {
+  findTalkByCode,
+  findVoteByQuestionAndVoter,
+  listQuestionsByStatus,
+} from "./lib/qa";
 
 const publicQuestion = v.object({
   _id: v.id("questions"),
   body: v.string(),
+  _creationTime: v.number(),
+  hasVoted: v.boolean(),
   voteCount: v.number(),
   status: v.union(v.literal("unanswered"), v.literal("answered")),
 });
@@ -17,9 +23,11 @@ export const list = query({
     code: v.string(),
     status: v.union(v.literal("unanswered"), v.literal("answered")),
     paginationOpts: paginationOptsValidator,
+    voterId: v.optional(v.string()),
   },
   returns: paginationResultValidator(publicQuestion),
   handler: async (ctx, args) => {
+    if (args.voterId !== undefined) validateVoter(args.voterId);
     const talk = /^[a-zA-Z0-9]{6}$/.test(args.code.trim())
       ? await findTalkByCode(ctx, args.code)
       : null;
@@ -32,12 +40,18 @@ export const list = query({
     );
     return {
       ...result,
-      page: result.page.map(({ _id, body, voteCount }) => ({
-        _id,
-        body,
-        voteCount,
-        status: args.status,
-      })),
+      page: await Promise.all(
+        result.page.map(async ({ _id, _creationTime, body, voteCount }) => ({
+          _creationTime,
+          hasVoted: args.voterId
+            ? !!(await findVoteByQuestionAndVoter(ctx, _id, args.voterId))
+            : false,
+          _id,
+          body,
+          voteCount,
+          status: args.status,
+        })),
+      ),
     };
   },
 });
@@ -68,5 +82,59 @@ export const ask = mutation({
       createdAt: now,
       updatedAt: now,
     });
+  },
+});
+
+function validateVoter(voterId: string) {
+  if (!/^[a-zA-Z0-9_-]{16,128}$/.test(voterId))
+    throw new ConvexError(
+      "Your browser identity is unavailable. Enable browser storage and reload.",
+    );
+}
+
+// Anonymous demo identity is deliberately not authorization or proof of a person.
+export const toggleVote = mutation({
+  args: {
+    code: v.string(),
+    questionId: v.id("questions"),
+    voterId: v.string(),
+  },
+  returns: v.object({ hasVoted: v.boolean(), voteCount: v.number() }),
+  handler: async (ctx, { code, questionId, voterId }) => {
+    validateVoter(voterId);
+    const talk = /^[a-zA-Z0-9]{6}$/.test(code.trim())
+      ? await findTalkByCode(ctx, code)
+      : null;
+    const question = await ctx.db.get("questions", questionId);
+    if (
+      !talk ||
+      !question ||
+      question.talkId !== talk._id ||
+      question.status === "hidden"
+    )
+      throw new ConvexError("Question is unavailable for voting.");
+    const vote = await findVoteByQuestionAndVoter(ctx, questionId, voterId);
+    const voteCount = question.voteCount + (vote ? -1 : 1);
+    if (
+      !Number.isSafeInteger(question.voteCount) ||
+      !Number.isSafeInteger(voteCount) ||
+      question.voteCount < 0 ||
+      voteCount < 0
+    )
+      throw new ConvexError(
+        "Vote count needs repair. Please contact the speaker.",
+      );
+    if (vote) await ctx.db.delete("votes", vote._id);
+    else
+      await ctx.db.insert("votes", {
+        questionId,
+        voterId,
+        createdAt: Date.now(),
+      });
+    await ctx.db.patch("questions", questionId, {
+      voteCount,
+      updatedAt: Date.now(),
+    });
+    return { hasVoted: !vote, voteCount };
   },
 });

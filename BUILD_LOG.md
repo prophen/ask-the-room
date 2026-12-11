@@ -1,6 +1,113 @@
 # Build log
 
-Exported 2026-12-11T05:06:45.136Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-11T05:15:59.201Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Hosted storage-error story timing
+
+- Entry: j97dkt0e5da9d95jm4f9r5hb1s8kwmsz
+- At: 2026-12-11T05:14:51.980Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Preserve working Storybook/Chromatic checks while adding voting.
+
+**First attempt:** Inherited StorageUnavailable used getByRole immediately, although AskForm resolves browser identity in a promise chain.
+
+### Review packet
+
+**What happened:** The predecessor PR failed two hosted interaction captures of Storage Unavailable while the local suite passed.
+
+**Evidence:**
+
+- https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209: Failed interaction tests Questions > Storage Unavailable at both widths.
+- src/Audience.stories.tsx uses getByRole(alert) immediately; src/Audience.tsx resolves getIdentity asynchronously.
+- Local npm run test:a11y passed all 28 stories during issue #6.
+
+**Proposed interpretation:** An immediate lookup can run before the asynchronous error appears. Waiting for the alert addresses that race; the CI log does not include the underlying assertion error, so this is a proposed cause.
+
+**What’s uncertain:** Hosted rerun has not yet confirmed the cause or resolution. Visual changes also need human review; they are separate from interaction errors.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> PR18 Chromatic build 11 reported failed Storage Unavailable interactions at 375px and 1280px; local suite passed.
+
+**Resolution:** Unresolved; wait for the asynchronous alert before asserting its text.
+
+## Selected vote contrast
+
+- Entry: j97b6xkx2yjjcrc43y0jpph9058kwas3
+- At: 2026-12-11T05:12:10.028Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Show the selected vote using the Margin blue accent.
+
+**First attempt:** Applied blue text and border to the inherited dark action button.
+
+### Review packet
+
+**What happened:** The selected vote story failed the automated contrast check.
+
+**Evidence:**
+
+- npm run test:a11y: 27 passed, Selected failed with 2.34:1 contrast.
+- src/index.css initially set only color and border-color on .vote-control .voted.
+
+**Proposed interpretation:** The new selected style inherited the dark action background, producing insufficient text contrast. This is a CSS implementation error.
+
+**What’s uncertain:** The automated check covers this rendered state in Chromium; it is not a full visual or assistive-technology audit.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Storybook axe Selected failed color-contrast: #2340d6 on #15181e measured 2.34:1, below 4.5:1.
+
+**Resolution:** Changed selected button to white text on the blue background. The Selected story passed axe in the 28-story Chromium accessibility/interaction rerun. No full assistive-technology audit performed.
+
+**Evidence:** src/Votes.stories.tsx; npm run test:a11y: 28 passed.
+
+## Vote button accessible name
+
+- Entry: j973ervs4ya5ata9b481xcqhh18kxxhc
+- At: 2026-12-11T05:11:08.598Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Make the vote toggle accessible while showing its selected state.
+
+**First attempt:** Changed the visible button text from Upvote to Voted while keeping an aria-label beginning Upvote.
+
+### Review packet
+
+**What happened:** Scoped review found that the selected vote button displayed Voted but was announced as Upvote followed by the question.
+
+**Evidence:**
+
+- src/Audience.tsx VoteButton before correction: aria-label Upvote: question.body; visible text selected between Voted and Upvote.
+- Independent scoped agent review identified the mismatch by reading the implementation.
+
+**Proposed interpretation:** The implementation used two different labels for the same control, which could make speech input harder to use. This is an implementation choice, not evidence of a Convex defect.
+
+**What’s uncertain:** No speech-input user test was performed. The review establishes the label mismatch, not its measured impact on users.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> The selected button's visible word Voted was absent from its accessible name.
+
+**Resolution:** Kept visible Upvote text stable and used aria-pressed for selected state. Selected Storybook interaction verifies the accessible name contains Upvote and aria-pressed=true; the 28-story Chromium accessibility/interaction suite passed. No speech-input audit performed.
+
+**Evidence:** src/Votes.stories.tsx; npm run test:a11y: 28 passed.
 
 ## Audience identity across tabs
 

@@ -72,7 +72,7 @@ export const StorageUnavailable: Story = {
     },
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("alert")).toHaveTextContent(
+    await expect(await canvas.findByRole("alert")).toHaveTextContent(
       "Browser storage is unavailable",
     );
     await expect(
