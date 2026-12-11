@@ -5,7 +5,7 @@ Started December 10, 2026 (America/Los_Angeles).
 - Agent: Codex harness in T3 Code, gpt-6-astra, medium reasoning effort.
 - Scaffold: create-convex 0.0.50, React + Vite, no auth for the log-first milestone.
 - Convex: 1.51.2. Exact dependencies are recorded in package-lock.json.
-- Original prompt: baseline-prompt.md; supplied plan: demo-plan.md.
+- Original prompt: baseline-prompt.md; supplied plan: demo-plan.md (edited for publication; the agent read the original).
 - AI context: `npx convex ai-files install` completed. Managed AGENTS.md read, followed by version-matched what-to-use-when, components/authoring, and database/pagination docs. Installed component skill also consulted.
 - MCP: registered `npx -y convex@latest mcp start` through T3's MCP configuration tool. Tool availability/use in this session is not yet verified.
 - Baseline limitation: this is not a controlled AI-files-and-MCP-only run. The agent read the supplied plan and fetched the official AI overview and component authoring pages before implementing. No claim of an uncontaminated baseline should be made.

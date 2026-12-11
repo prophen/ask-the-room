@@ -48,7 +48,7 @@ The component has no auth or environment dependencies. Keep write wrappers priva
 - `convex/buildLog.ts`: public read-only wrappers.
 - `src/App.tsx`: home and build-log UI.
 - `convex/buildLog.test.ts`: component-boundary pagination, counts, and review behavior tests.
-- [Supplied plan](docs/demo-plan.md), [original prompt](docs/baseline-prompt.md), [experiment record](docs/experiment.md).
+- [Supplied plan, edited for publication](docs/demo-plan.md), [original prompt](docs/baseline-prompt.md), [experiment record](docs/experiment.md).
 - [Build log snapshot](BUILD_LOG.md). Original snag inputs are in `docs/entries/`; do not blindly re-import them.
 
 ```sh
@@ -81,7 +81,6 @@ component CLI; changing a packet or cause clears review and updates counters.
 The original snag inputs are preserved in `docs/entries/`; subsequent review
 packets and classification corrections are in `docs/review-packets/`. The live
 log and exported BUILD_LOG.md show the current interpretation.
-
 
 Owner authentication uses Convex Auth 2.1 username/password. Accounts start with
 owner=false; registration never grants review privileges. A deployment administrator
