@@ -1,0 +1,54 @@
+# Q&A data model
+
+Issue #3 establishes the schema and server-only query helpers. It adds no public
+Q&A endpoint, creation mutation, or UI. Existing auth and build-log ownership stay
+unchanged.
+
+- `talks.speakerId` references an app user. This is talk ownership, independent of
+  `users.owner`, which grants build-log review access only. Talks require a title,
+  code, intake flag, and creation/update timestamps (milliseconds since epoch).
+- Codes are six ASCII letters or digits, stored uppercase. `normalizeJoinCode`
+  trims outer whitespace, validates before uppercasing, and rejects internal
+  spaces, punctuation, and Unicode lookalikes. Future creation mutations must use
+  this same helper and check `by_code` in the insertion transaction. The string
+  schema alone cannot enforce canonical formatting, and indexes are not unique
+  constraints. `.unique()` deliberately exposes existing duplicate-code corruption.
+- Questions require a talk, browser `authorId`, body, literal status (`unanswered`,
+  `answered`, `hidden`), numeric `voteCount`, and creation/update timestamps. Votes
+  require a question, browser `voterId`, and creation timestamp. Browser IDs are
+  demo identities, not authenticated people or proof of ownership.
+- Code lookup uses `talks.by_code`; question pages use the full talk/status prefix
+  of `questions.by_talk_and_status_and_votes`, descending; voter lookup uses both
+  fields of `votes.by_question_and_voter`. Equal counts sort by descending system
+  creation time. No additional speculative indexes are added.
+- Helpers are ordinary server-side functions, not client-callable endpoints.
+  Future public wrappers must enforce visibility, redact browser IDs, and check
+  speaker authorization before exposing hidden rows or changing talk state. Creation
+  must derive speakerId from the authenticated session, never trust a client claim.
+
+## Why store voteCount?
+
+The ranking index needs the count on each question. Updating it in the same
+transaction as inserting/deleting a vote makes indexed ranking cheap and reactive,
+instead of reading all votes to sort every question. The tradeoff is contention:
+many voters updating one question write the same document and may trigger
+transaction retries. A sharded counter would spread writes but would not directly
+supply this ranking index. Keep the simple counter for this small demo and measure
+it in the upvote milestone; no burst or load test has been performed here.
+
+Schema validation enforces field types and required fields, not business rules.
+Future mutations must enforce nonnegative integral counts, body limits, nonempty
+browser IDs, referenced-document existence, code uniqueness, and synchronized
+vote writes. The vote index itself does not prevent duplicate votes. Closed intake
+will block new questions only; voting remains open per the design decision.
+
+## Evidence and limits
+
+Read from installed Convex 1.51.2: `docs/what-to-use-when.md`,
+`docs/database/schemas.mdx`, `docs/database/reading-data/indexes/indexes.mdx`, and
+`docs/functions/validation.mdx` under `node_modules/convex/`.
+
+Focused convex-test coverage checks canonical and invalid code boundaries, missing
+lookups, duplicate-code detection, talk/status isolation across ranked pages,
+question/voter pair isolation, invalid states, and missing speaker/author/voter
+fields. These are isolated database tests, not browser or concurrency evidence.
