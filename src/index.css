@@ -425,3 +425,7 @@ dd ul {
 .talk-form[hidden] {
   display: none;
 }
+
+.speaker-session > form + .action {
+  margin-top: 16px;
+}

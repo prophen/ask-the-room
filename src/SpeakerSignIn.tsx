@@ -52,7 +52,7 @@ export function SpeakerSignIn() {
   const [error, setError] = useState("");
   const pending = login.pending || signup.pending;
   return (
-    <div className="owner-session">
+    <div className="owner-session speaker-session">
       <h2>{creating ? "Create a speaker account" : "Speaker sign-in"}</h2>
       <form
         onSubmit={(event) => {
