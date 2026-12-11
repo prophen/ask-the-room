@@ -242,3 +242,42 @@ Note: (none)
 **Docs consulted:**
 
 - https://docs.convex.dev/components/authoring
+
+## Hosted storage-error story timing
+
+- Entry: j97dkt0e5da9d95jm4f9r5hb1s8kwmsz
+- At: 2026-12-11T05:14:51.980Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Preserve working Storybook/Chromatic checks while adding voting.
+
+**First attempt:** Inherited StorageUnavailable used getByRole immediately, although AskForm resolves browser identity in a promise chain.
+
+### Review packet
+
+**What happened:** The predecessor PR failed two hosted interaction captures of Storage Unavailable while the local suite passed.
+
+**Evidence:**
+
+- https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209: Failed interaction tests Questions > Storage Unavailable at both widths.
+- src/Audience.stories.tsx uses getByRole(alert) immediately; src/Audience.tsx resolves getIdentity asynchronously.
+- Local npm run test:a11y passed all 28 stories during issue #6.
+- https://github.com/prophen/ask-the-room/actions/runs/48719422152/job/149761871034: Chromatic build 12 completed 28 stories/112 snapshots; only 38 baseline changes need review, no failed interaction tests reported.
+- PR18 branch 0c3fc7f local npm run test:a11y passed 10 audience stories. Serving npm run build-storybook output and opening StorageUnavailable in Playwright at 375px and 1280px reproduced TestingLibraryElementError: Unable to find an accessible element with the role alert; captured DOM still showed Preparing your browser identity. The alert appeared afterward.
+
+**Proposed interpretation:** The built story immediately queries an alert before asynchronous browser identity initialization has rejected and rendered the error state. This timing race is now reproduced locally in the static build at both hosted widths; awaiting the alert addresses it.
+
+**What’s uncertain:** The hosted job log omits the assertion stack. Local static reproduction matches the failing story and widths; it does not prove every hosted failure had the identical cause. Visual baselines still require Nikema’s review.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> PR18 Chromatic build 11 reported failed Storage Unavailable interactions at 375px and 1280px; local suite passed.
+
+**Resolution:** Issue #6 previously validated the async wait in hosted build 12. PR #18 now has the same focused findByRole wait: its unchanged static build reproduced the missing-alert interaction error at 375px and 1280px; rebuilt static stories finish without errors at both widths after the change. All 24 local Storybook tests, lint and static build pass. New hosted confirmation for PR #18 remains pending; no visual baselines accepted.
+
+**Evidence:** PR18 local static Storybook before/after check, 375px and 1280px; npm run test:a11y (24 passing), npm run lint, npm run build-storybook. Original hosted failure: https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209
