@@ -109,8 +109,10 @@ test("public pages rank by votes, isolate talks/status, redact identities and re
   });
   expect(first.page.map((q) => q.body)).toEqual(["High"]);
   expect(Object.keys(first.page[0]).sort()).toEqual([
+    "_creationTime",
     "_id",
     "body",
+    "hasVoted",
     "status",
     "voteCount",
   ]);
@@ -145,4 +147,123 @@ test("public pages rank by votes, isolate talks/status, redact identities and re
       })
     ).page,
   ).toEqual([]);
+});
+
+test("vote toggles are atomic, unique per browser and preserve counts across repeated and parallel requests", async () => {
+  const { t } = await setup();
+  const questionId = await t.mutation(api.questions.ask, {
+    code: "ABC234",
+    authorId,
+    body: "Vote?",
+  });
+  const toggle = (voterId: string) =>
+    t.mutation(api.questions.toggleVote, {
+      code: " abc234 ",
+      questionId,
+      voterId,
+    });
+  const check = async (count: number) => {
+    const rows = await t.run((ctx) =>
+      ctx.db
+        .query("votes")
+        .withIndex("by_question_and_voter", (q) =>
+          q.eq("questionId", questionId),
+        )
+        .take(100),
+    );
+    const question = await t.run((ctx) => ctx.db.get("questions", questionId));
+    expect(rows).toHaveLength(count);
+    expect(new Set(rows.map((v) => v.voterId)).size).toBe(count);
+    expect(question?.voteCount).toBe(count);
+  };
+  for (let i = 0; i < 6; i++) {
+    await toggle(authorId);
+    await check((i + 1) % 2);
+  }
+  await Promise.all(
+    Array.from({ length: 10 }, (_, i) =>
+      toggle(`parallel-voter-${i.toString().padStart(3, "0")}`),
+    ),
+  );
+  await check(10);
+  await Promise.all(Array.from({ length: 6 }, () => toggle(authorId)));
+  await check(10);
+  const page = await t.query(api.questions.list, {
+    code: "ABC234",
+    status: "unanswered",
+    voterId: "parallel-voter-000",
+    paginationOpts,
+  });
+  expect(page.page[0].hasVoted).toBe(true);
+  expect(JSON.stringify(page)).not.toContain("parallel-voter-000");
+});
+
+test("voting allows answered and closed intake but rejects hidden, missing, cross-talk and invalid identities", async () => {
+  const { t, talkId } = await setup();
+  const questionId = await t.mutation(api.questions.ask, {
+    code: "ABC234",
+    authorId,
+    body: "Vote?",
+  });
+  const args = { code: "ABC234", questionId, voterId: authorId };
+  await t.run(async (ctx) => {
+    await ctx.db.patch("talks", talkId, { intakeOpen: false });
+    await ctx.db.patch("questions", questionId, { status: "answered" });
+    const talk = (await ctx.db.get("talks", talkId))!;
+    await ctx.db.insert("talks", {
+      speakerId: talk.speakerId,
+      code: "DEF567",
+      title: "Other",
+      intakeOpen: true,
+      createdAt: 1,
+      updatedAt: 1,
+    });
+  });
+  expect(await t.mutation(api.questions.toggleVote, args)).toEqual({
+    hasVoted: true,
+    voteCount: 1,
+  });
+  for (const voterId of [
+    "",
+    "short",
+    "x".repeat(129),
+    "é".repeat(16),
+    "a b".repeat(10),
+  ])
+    await expect(
+      t.mutation(api.questions.toggleVote, { ...args, voterId }),
+    ).rejects.toThrow("identity");
+  for (const code of ["DEF567", "ZZZZZZ", "!"])
+    await expect(
+      t.mutation(api.questions.toggleVote, { ...args, code }),
+    ).rejects.toThrow("unavailable");
+  await t.run((ctx) =>
+    ctx.db.patch("questions", questionId, { status: "hidden" }),
+  );
+  await expect(t.mutation(api.questions.toggleVote, args)).rejects.toThrow(
+    "unavailable",
+  );
+  expect(
+    (await t.run((ctx) => ctx.db.get("questions", questionId)))?.voteCount,
+  ).toBe(1);
+  await t.run((ctx) => ctx.db.delete("questions", questionId));
+  await expect(t.mutation(api.questions.toggleVote, args)).rejects.toThrow(
+    "unavailable",
+  );
+});
+
+test("invalid persisted count fails atomically instead of removing the vote and going negative", async () => {
+  const { t } = await setup();
+  const questionId = await t.mutation(api.questions.ask, {
+    code: "ABC234",
+    authorId,
+    body: "Vote?",
+  });
+  const args = { code: "ABC234", questionId, voterId: authorId };
+  await t.mutation(api.questions.toggleVote, args);
+  await t.run((ctx) => ctx.db.patch("questions", questionId, { voteCount: 0 }));
+  await expect(t.mutation(api.questions.toggleVote, args)).rejects.toThrow(
+    "repair",
+  );
+  expect(await t.run((ctx) => ctx.db.query("votes").take(10))).toHaveLength(1);
 });

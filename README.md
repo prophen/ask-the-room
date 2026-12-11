@@ -4,7 +4,7 @@ A live talk Q&A built on Convex with a coding agent, with meaningful snags logge
 
 ## Current milestone
 
-The first slice is implemented: React + Vite, a local `buildLog` component, public read-only `/build-log`, cause counters, indexed filtering, reactive pagination, and a portable Markdown export. `/` describes the build in progress. The audience and speaker features are not implemented yet.
+Implemented through issue #6: the reusable build log and owner review controls, Auth 2.1 speaker sign-in and talk creation/sharing, anonymous audience questions, and transactional vote toggles with optimistic ranking. Speaker moderation is next.
 
 Start locally (Node 22+):
 
@@ -15,7 +15,7 @@ npm run dev
 
 Convex configures a development deployment and starts Vite. In an already configured checkout, `npm run dev:web` starts just the frontend. `.env.local` is ignored by Git; never commit deployment credentials. A new checkout can create its own dev deployment with `npx convex dev`.
 
-Routes: `/` and `/build-log`. The frontend has not been published to production.
+Routes: `/`, `/build-log`, `/start`, `/t/:code`, and `/t/:code/speaker`. The frontend has not been published to production.
 
 ## Storybook, accessibility, and Chromatic
 
@@ -26,8 +26,7 @@ npx playwright install chromium
 npm run test:a11y        # Chromium story interactions and axe accessibility checks
 ```
 
-Storybook uses the app's CSS and ten stories for the home content, public build-log
-entry states (including expanded evidence), and cause filters. Fixtures are
+Storybook uses the app's CSS and 28 stories for home, public build-log states, talk creation/sharing, audience questions, and vote pending/error/selected states. Fixtures are
 synthetic and require no Convex deployment or credentials. Owner sign-in, owner
 review controls, and live pagination are not covered by these stories.
 
@@ -99,7 +98,7 @@ npx convex dev --once --typecheck-components
 
 ## Next
 
-Implement talk/question/vote schemas and indexed audience queries, then per-browser vote toggles and optimistic updates. Add Convex Auth 2.x for speakers and server-side authorization before exposing talk creation and moderation. Scheduled close, production hosting, phone/browser verification, recording, and the evidence-based case study follow.
+Add server-authorized speaker moderation and intake controls. Scheduled close, production hosting, phone/browser verification, recording, and the evidence-based case study follow.
 
 The baseline is not a controlled AI-files-only experiment; see the experiment record. No docs issue or product bug is confirmed until human review. No external reports have been filed.
 
@@ -128,3 +127,25 @@ Do not assign the first registrant or trust a client-supplied role. Reviews are
 checked against the active session and role on every write. Backend tests cover
 anonymous/non-owner rejection, revoked sessions, all review decisions, and stale
 packet rejection. Notes are public, capped at 2,000 characters, and rendered as text.
+
+## Voting and browser identity
+
+Each browser profile stores a random ID in localStorage. Tabs share that ID;
+separate profiles normally differ. Clearing or forging the ID permits more votes,
+so this is demo identity, not proof of a person or an authorization boundary.
+One toggle inserts or removes the indexed question/voter row and updates the
+question's count in the same transaction. Two separate toggles cancel; this is
+not an idempotent set-vote API, so do not add automatic application-level retries.
+
+Unanswered and answered questions both accept votes, even after intake closes.
+Hidden/nonexistent questions and cross-talk question IDs reject votes. Optimistic
+counts and ordering affect loaded questions only; server subscriptions reconcile
+ranking and roll back failed writes. The button holds focus while saving, blocks
+repeat clicks in that control, and offers a retry after errors.
+
+The small dev burst used 12 concurrent requests, not production load. Three
+browser identities changed ranking in two subscribed views. A real-client
+validation failure rolled the count back from 4 to 3. See
+[results and limits](docs/issue-6-voting.md). Reproduce against the guarded dev
+fixture with Vite on port 5175 and
+`node --env-file=.env.local scripts/smoke-votes.mjs`; it writes synthetic data.

@@ -1,0 +1,18 @@
+{
+  "phase": "ui",
+  "feature": "Closed audience story layout",
+  "whoHitIt": "me",
+  "task": "Review the closed audience state in Chromatic.",
+  "whatTried": "Rendered a Closed story with its own row, record and margin inside the shared story decorator's row, record and margin.",
+  "error": "Nikema denied Questions:Closed at 1280px in Chromatic build 12. The screenshot shows a squeezed form and a second dark margin inside the record.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "other",
+  "resolution": "Unresolved; remove the nested layout and apply closed styling to the shared wrapper.",
+  "reviewPacket": {
+    "whatHappened": "Nikema denied the closed audience story. Its form was compressed into a nested column with a separate dark Questions closed block beside it and another large dark margin outside.",
+    "evidence": ["User-provided IMG_2138.png shows Questions:Closed, build 12, 1280px.", "src/Audience.stories.tsx: the shared decorator creates row/record/margin; Closed creates another row/record/margin inside that record.", "PR19 UI Tests reports one visual and accessibility change denied."],
+    "interpretation": "The story duplicated the page layout. The nested grid narrowed the form and duplicated the margin. The inspected production audience wrapper is not part of this story composition.",
+    "uncertainty": "The user stated the denial without describing every concern. Fixing the demonstrated nesting does not establish their visual acceptance or validate all production layouts."
+  }
+}

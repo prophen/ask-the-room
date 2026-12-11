@@ -79,3 +79,20 @@ Web Locks serialize first initialization where available; submissions reread sto
 Storage errors block asking with an explanation while questions remain readable.
 Clearing storage changes the ID. These are spoofable demo identities, not accounts.
 A browser without Web Locks has no strict simultaneous-initialization guarantee.
+
+## Issue #6 vote boundary
+
+`questions:toggleVote` validates the browser ID, talk and question association,
+and public status, then reads the question/voter index and inserts/deletes the
+vote with the count update in one transaction. Answered questions are eligible;
+intake closure does not stop voting. Hidden/missing/cross-talk questions fail.
+The mutation rejects invalid persisted counts rather than writing negative or
+unsafe counts. It preserves consistent data; it does not repair arbitrary admin
+edits. Repeated separate toggles intentionally cancel, so callers must not add
+blind automatic retries.
+
+Public pages optionally accept voterId and return hasVoted plus creation time for
+optimistic tie ordering, without returning identities. Per-question indexed reads
+are bounded to the loaded page. Optimistic updates alter loaded cached rows only;
+rendering sorts the combined loaded set, and subscriptions settle final ordering.
+See issue-6-voting.md for the measured small burst, rollback evidence and limits.

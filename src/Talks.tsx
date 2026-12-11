@@ -103,7 +103,13 @@ export function StartTalk() {
     </section>
   );
 }
-export function ShareTalk({ code }: { code: string }) {
+export function ShareTalk({
+  code,
+  origin = window.location.origin,
+}: {
+  code: string;
+  origin?: string;
+}) {
   const [feedback, setFeedback] = useState("");
   const audiencePath = `/t/${code}`;
   return (
@@ -116,7 +122,7 @@ export function ShareTalk({ code }: { code: string }) {
       <input
         aria-label="Audience URL"
         readOnly
-        value={new URL(audiencePath, window.location.origin).href}
+        value={new URL(audiencePath, origin).href}
         onFocus={(e) => e.currentTarget.select()}
       />
       <button
@@ -126,7 +132,7 @@ export function ShareTalk({ code }: { code: string }) {
           void (async () => {
             try {
               await navigator.clipboard.writeText(
-                new URL(audiencePath, window.location.origin).href,
+                new URL(audiencePath, origin).href,
               );
               setFeedback("Audience link copied.");
             } catch {

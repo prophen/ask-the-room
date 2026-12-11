@@ -1,0 +1,21 @@
+{
+  "phase": "ui",
+  "feature": "Selected vote contrast",
+  "whoHitIt": "agent",
+  "task": "Show the selected vote using the Margin blue accent.",
+  "whatTried": "Applied blue text and border to the inherited dark action button.",
+  "error": "Storybook axe Selected failed color-contrast: #2340d6 on #15181e measured 2.34:1, below 4.5:1.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "other",
+  "resolution": "Unresolved; change selected background to blue with white text and rerun axe.",
+  "reviewPacket": {
+    "whatHappened": "The selected vote story failed the automated contrast check.",
+    "evidence": [
+      "npm run test:a11y: 27 passed, Selected failed with 2.34:1 contrast.",
+      "src/index.css initially set only color and border-color on .vote-control .voted."
+    ],
+    "interpretation": "The new selected style inherited the dark action background, producing insufficient text contrast. This is a CSS implementation error.",
+    "uncertainty": "The automated check covers this rendered state in Chromium; it is not a full visual or assistive-technology audit."
+  }
+}
