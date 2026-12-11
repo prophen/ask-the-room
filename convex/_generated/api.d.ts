@@ -13,6 +13,7 @@ import type * as buildLog from "../buildLog.js";
 import type * as lib_createTalk from "../lib/createTalk.js";
 import type * as lib_qa from "../lib/qa.js";
 import type * as lib_qaValidators from "../lib/qaValidators.js";
+import type * as lib_speaker from "../lib/speaker.js";
 import type * as questions from "../questions.js";
 import type * as talks from "../talks.js";
 import type * as users from "../users.js";
@@ -29,6 +30,7 @@ declare const fullApi: ApiFromModules<{
   "lib/createTalk": typeof lib_createTalk;
   "lib/qa": typeof lib_qa;
   "lib/qaValidators": typeof lib_qaValidators;
+  "lib/speaker": typeof lib_speaker;
   questions: typeof questions;
   talks: typeof talks;
   users: typeof users;

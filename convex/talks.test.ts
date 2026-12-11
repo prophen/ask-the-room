@@ -107,3 +107,158 @@ test("code collisions retry inside the transaction and exhaustion writes nothing
     ),
   ).toEqual(["First", "Second"]);
 });
+
+test("moderation and intake enforce active session and specific talk ownership", async () => {
+  const { t, speaker, tokens } = await setup();
+  const code = await speaker.mutation(api.talks.create, { title: "Owned" });
+  const questionId = await t.mutation(api.questions.ask, {
+    code,
+    authorId: "browser_identity_123",
+    body: "Question",
+  });
+  const otherId = await t.run((ctx) => ctx.db.insert("users", { owner: true }));
+  const otherTokens = await t.mutation(
+    components.auth.public._internal_dangerous_signIn,
+    {
+      userId: otherId,
+      claims: { method: "usernamePassword", profile: {} },
+      componentPath: "authPassword",
+      accessTokenTtlSeconds: 60,
+      refreshInactivityTimeoutSeconds: 3600,
+      sessionMaxLifetimeSeconds: 3600,
+    },
+  );
+  const other = t.withIdentity(sessionIdentity(otherTokens));
+  const otherCode = await other.mutation(api.talks.create, { title: "Other" });
+  const otherQuestion = await t.mutation(api.questions.ask, {
+    code: otherCode,
+    authorId: "browser_identity_123",
+    body: "Other question",
+  });
+  for (const denied of [
+    t,
+    other,
+    t.withIdentity({ subject: "browser_identity_123" }),
+  ]) {
+    await expect(
+      denied.mutation(api.talks.setIntake, { code, open: false }),
+    ).rejects.toThrow();
+    for (const status of ["answered", "hidden"] as const)
+      await expect(
+        denied.mutation(api.questions.setStatus, { code, questionId, status }),
+      ).rejects.toThrow();
+  }
+  await expect(
+    speaker.mutation(api.questions.setStatus, {
+      code,
+      questionId: otherQuestion,
+      status: "hidden",
+    }),
+  ).rejects.toThrow("unavailable");
+  await expect(
+    speaker.mutation(api.questions.setStatus, {
+      code: otherCode,
+      questionId: otherQuestion,
+      status: "answered",
+    }),
+  ).rejects.toThrow("Only");
+  await expect(
+    speaker.mutation(api.talks.setIntake, {
+      code,
+      open: false,
+      speakerId: otherId,
+    } as never),
+  ).rejects.toThrow();
+  expect((await t.query(api.talks.getByCode, { code }))?.intakeOpen).toBe(true);
+  await speaker.mutation(api.auth.signOut, {
+    refreshToken: tokens.refreshToken,
+  });
+  await expect(
+    speaker.mutation(api.talks.setIntake, { code, open: false }),
+  ).rejects.toThrow("Sign in");
+  await expect(
+    speaker.mutation(api.questions.setStatus, {
+      code,
+      questionId,
+      status: "hidden",
+    }),
+  ).rejects.toThrow("Sign in");
+  expect(
+    (await t.run((ctx) => ctx.db.get("questions", questionId)))?.status,
+  ).toBe("unanswered");
+});
+
+test("answer/hide update public lists, preserve votes, and closure blocks only asking", async () => {
+  const { t, speaker } = await setup();
+  const code = await speaker.mutation(api.talks.create, { title: "Moderate" });
+  const voterId = "browser_identity_123";
+  const questionId = await t.mutation(api.questions.ask, {
+    code,
+    authorId: voterId,
+    body: "Question",
+  });
+  const list = (status: "unanswered" | "answered") =>
+    t.query(api.questions.list, {
+      code,
+      status,
+      paginationOpts: { numItems: 10, cursor: null },
+    });
+  await speaker.mutation(api.talks.setIntake, {
+    code: ` ${code.toLowerCase()} `,
+    open: false,
+  });
+  await expect(
+    t.mutation(api.questions.ask, { code, authorId: voterId, body: "Closed" }),
+  ).rejects.toThrow("closed");
+  await t.mutation(api.questions.toggleVote, { code, questionId, voterId });
+  await speaker.mutation(api.questions.setStatus, {
+    code,
+    questionId,
+    status: "answered",
+  });
+  await speaker.mutation(api.questions.setStatus, {
+    code,
+    questionId,
+    status: "answered",
+  });
+  expect((await list("unanswered")).page).toHaveLength(0);
+  expect((await list("answered")).page[0].voteCount).toBe(1);
+  await t.mutation(api.questions.toggleVote, { code, questionId, voterId });
+  await speaker.mutation(api.questions.setStatus, {
+    code,
+    questionId,
+    status: "hidden",
+  });
+  expect((await list("answered")).page).toHaveLength(0);
+  await expect(
+    t.mutation(api.questions.toggleVote, { code, questionId, voterId }),
+  ).rejects.toThrow("unavailable");
+  await expect(
+    speaker.mutation(api.questions.setStatus, {
+      code,
+      questionId,
+      status: "answered",
+    }),
+  ).rejects.toThrow("hidden");
+  await speaker.mutation(api.questions.setStatus, {
+    code,
+    questionId,
+    status: "hidden",
+  });
+  await speaker.mutation(api.talks.setIntake, { code, open: true });
+  await expect(
+    t.mutation(api.questions.ask, {
+      code,
+      authorId: voterId,
+      body: "Reopened",
+    }),
+  ).resolves.toBeTruthy();
+  await t.run((ctx) => ctx.db.delete("questions", questionId));
+  await expect(
+    speaker.mutation(api.questions.setStatus, {
+      code,
+      questionId,
+      status: "hidden",
+    }),
+  ).rejects.toThrow("unavailable");
+});

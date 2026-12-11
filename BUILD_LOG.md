@@ -1,6 +1,6 @@
 # Build log
 
-Exported 2026-12-11T05:15:59.201Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-11T05:23:15.756Z. Cause classifications are provisional until reviewed by Nikema.
 
 ## Hosted storage-error story timing
 
@@ -24,10 +24,11 @@ Exported 2026-12-11T05:15:59.201Z. Cause classifications are provisional until r
 - https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209: Failed interaction tests Questions > Storage Unavailable at both widths.
 - src/Audience.stories.tsx uses getByRole(alert) immediately; src/Audience.tsx resolves getIdentity asynchronously.
 - Local npm run test:a11y passed all 28 stories during issue #6.
+- https://github.com/prophen/ask-the-room/actions/runs/48719422152/job/149761871034: Chromatic build 12 completed 28 stories/112 snapshots; only 38 baseline changes need review, no failed interaction tests reported.
 
 **Proposed interpretation:** An immediate lookup can run before the asynchronous error appears. Waiting for the alert addresses that race; the CI log does not include the underlying assertion error, so this is a proposed cause.
 
-**What’s uncertain:** Hosted rerun has not yet confirmed the cause or resolution. Visual changes also need human review; they are separate from interaction errors.
+**What’s uncertain:** Build 12 no longer reports the interaction failure after the async wait. This supports the fix but does not establish the exact original assertion failure or prove timing was the sole cause. Visual baselines still require Nikema’s review.
 
 Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
 
@@ -35,7 +36,9 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 
 > PR18 Chromatic build 11 reported failed Storage Unavailable interactions at 375px and 1280px; local suite passed.
 
-**Resolution:** Unresolved; wait for the asynchronous alert before asserting its text.
+**Resolution:** Observed resolved in Chromatic build 12: async alert wait included, all 28 stories captured and no interaction failure reported. Job exit 1 now reports only unreviewed baseline changes. Timing cause remains provisional; no visual baselines accepted.
+
+**Evidence:** https://github.com/prophen/ask-the-room/actions/runs/48719422152/job/149761871034
 
 ## Selected vote contrast
 

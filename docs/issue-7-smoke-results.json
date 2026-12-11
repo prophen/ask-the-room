@@ -1,0 +1,17 @@
+{
+  "code": "27L5DV",
+  "closedMs": 205,
+  "answeredMs": 227,
+  "closeReopenLive": true,
+  "answerHideLive": true,
+  "votingWhileClosed": true,
+  "draftPreserved": true,
+  "anonymousAndOtherSpeakerRejected": true,
+  "browserSignInOut": true,
+  "noOverflowWidths": [
+    375,
+    1280,
+    1920
+  ],
+  "pageErrors": 0
+}

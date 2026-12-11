@@ -243,3 +243,22 @@ an uncertain timing interpretation; added an async alert wait, with hosted
 resolution still unconfirmed. No queued explain-more responses at start, owner
 review decisions, production changes, physical-device evidence or human visual
 acceptance. Preserved Auth 2.1, buildLog, owner controls and the Margin design.
+
+## Speaker moderation and intake — December 10, 2026
+
+Issue #7 adds the live ranked speaker view, projector-scale top question,
+answer/hide controls and close/reopen intake. Active-session and specific-talk
+ownership checks run on every mutation. A stale answer cannot republish a hidden
+question. Closure preserves reading/voting and audience drafts.
+
+Validation: 22 backend/unit tests, 36 Storybook interaction/accessibility tests,
+lint, build and verified dev push passed. Scoped review found no blocker.
+Live headless Chromium sign-in/out, direct denied mutations, answer/hide,
+close/reopen and voting while closed passed. No overflow at 375/1280/1920px.
+Full evidence and limits: docs/issue-7-speaker.md and issue-7-smoke-results.json.
+No physical-device, screen-reader or production verification is claimed.
+
+The start queue had no explain-more responses. Inherited Chromatic build 12
+completed without the prior Storage Unavailable interaction failure; its log
+entry is resolved but remains unreviewed and its timing cause provisional.
+Visual baseline acceptance remains Nikema's decision. No owner decisions written.
