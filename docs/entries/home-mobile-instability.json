@@ -1,0 +1,24 @@
+{
+  "phase": "tests",
+  "feature": "Home mobile snapshot instability",
+  "whoHitIt": "agent",
+  "task": "Investigate Chromatic\u2019s unstable-test warning on PR18.",
+  "whatTried": "The previous check summary relied on CI logs, which reported successful interactions and baseline changes but did not identify the unstable capture.",
+  "docsConsulted": [
+    "https://www.chromatic.com/docs/unstable-tests/"
+  ],
+  "docsAnswered": "partly",
+  "cause": "other",
+  "resolution": "Unresolved: no speculative CSS change or baseline acceptance. Recheck next hosted build.",
+  "reviewPacket": {
+    "whatHappened": "Build 17 auto-ignored Home/Default at 375px as unstable. This is separate from the fixed storage-error interaction and Closed-story nesting.",
+    "evidence": [
+      "https://www.chromatic.com/test?appId=6b1b73f36de237ade34ff4b2&id=6b1b93c2307019443d2d7411: unstable, 375px, auto-ignored.",
+      "Build17 linked Playwright trace: first screenshot clip height 1195 at 1.4s; final measurement height 1194 at 1.9s.",
+      "Local static Home story at 375px after document.fonts.ready: three reloads each returned body/shell height 1194.0625 and scrollHeight 1194.",
+      "Storybook loads Public Sans and Source Serif 4 from Google Fonts. The hosted trace shows a font request and later stylesheet request; timing alone does not establish causation."
+    ],
+    "interpretation": "The capture dimensions differ by one pixel. Fractional layout rounding or resource timing are possible explanations, not established causes. The prior claim that only baseline review remained was incomplete.",
+    "uncertainty": "No repeated local variation was observed. Exact differing pixels and the cause of the hosted change have not been established. Do not treat the warning as fixed."
+  }
+}

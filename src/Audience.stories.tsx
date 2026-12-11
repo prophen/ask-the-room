@@ -146,6 +146,16 @@ export const Empty: Story = {
 };
 export const Closed: Story = {
   args: { open: false },
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvasElement.querySelectorAll(".row.entry")).toHaveLength(1);
+    await expect(canvasElement.querySelectorAll(".margin")).toHaveLength(1);
+    await expect(
+      canvas.getByRole("button", { name: "Ask question" }),
+    ).toBeDisabled();
+    await expect(
+      canvas.getByText("Questions closed", { exact: true }),
+    ).toBeVisible();
+  },
 };
 
 export const RefreshIdentityBeforeSubmit: Story = {
