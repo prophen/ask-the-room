@@ -1,6 +1,48 @@
 # Build log
 
-Exported 2026-12-11T14:07:04.445Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-11T14:21:02.276Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Repeated nested closed-state story layout
+
+- Entry: j9702acbkhahqwmh1ye0rjxakh8kxyzr
+- At: 2026-12-11T14:19:53.191Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: partly
+
+**Task:** Correct the two closed-state snapshots denied by Nikema on Chromatic build 13.
+
+**First attempt:** Closed stories added their own row/record/margin inside a decorator that already supplied a row/record/margin. The previous speaker follow-up changed the margin label but left the nested structure.
+
+### Review packet
+
+**What happened:** Nikema denied two build 13 closed-state snapshots showing the same nested page layout defect.
+
+**Evidence:**
+
+- User-provided IMG_2139.png: Questions Closed at 1280px; IMG_2140.png: Speaker Closed And Reopened at 1280px.
+- src/Audience.stories.tsx Closed and src/Speaker.stories.tsx Intake each insert a row inside the decorator record.
+- origin/feat/issue-6-audience-votes has closed-story fixes cdcfd77 and bd3f063 absent from this branch.
+- Prior local run passed 36 stories; it did not assert page layout nesting.
+
+**Proposed interpretation:** Duplicate page-layout ownership in the story fixtures causes the inset margin and squeezed controls. The stale stacked branch retained the prior audience defect, and the new speaker fixture repeated it.
+
+**What’s uncertain:** These observations establish the fixture defect, not a defect in the live TalkPage. The existing tests were insufficient to catch this visual layout problem.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Both desktop snapshots show a narrow inner record and detached dark margin block. Automated accessibility and interaction tests passed without detecting this layout defect.
+
+**Resolution:** Merged predecessor audience fix; speaker closed story now owns its single page row instead of nesting it inside the decorator. Added global Storybook afterEach assertion rejecting .record .row. All 36 story tests, lint and build pass. Both closed stories rendered at 375 and 1280px: exactly one row, no nested rows or horizontal overflow; inspected desktop captures confirm one continuous margin. Hosted rerun and Nikema visual acceptance still pending.
+
+**Evidence:** src/Speaker.stories.tsx; src/Audience.stories.tsx; .storybook/preview.ts; local Playwright geometry checks at 375/1280px on December 11, 2026.
+
+**Docs consulted:**
+
+- design/README.md
 
 ## Share story depends on build hostname
 

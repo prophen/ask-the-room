@@ -4,6 +4,7 @@ import { useAuthActions } from "@convex-dev/auth/react";
 import { ConvexError } from "convex/values";
 import { api } from "../convex/_generated/api";
 import { Audience } from "./Audience";
+import { Speaker } from "./Speaker";
 import { SpeakerSignIn } from "./SpeakerSignIn";
 
 export function CreateTalkForm({
@@ -191,12 +192,11 @@ export function TalkPage({
             </p>
           ) : (
             <>
-              <h2>Your talk is ready to share</h2>
-              <ShareTalk code={talk.code} />
-              <p className="soft">
-                Question intake and moderation are coming in the next build
-                steps.
-              </p>
+              <Speaker code={talk.code} open={talk.intakeOpen} />
+              <details>
+                <summary>Share this talk</summary>
+                <ShareTalk code={talk.code} />
+              </details>
               <SignOut />
             </>
           )

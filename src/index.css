@@ -493,3 +493,44 @@ dd ul {
 .vote-control [role="alert"] {
   flex-basis: 100%;
 }
+
+/* The first ranked question doubles as the projector display. */
+.speaker-ranked > li:first-child .question-body {
+  font-size: clamp(28px, 3.6vw, 56px);
+  line-height: 1.25;
+}
+.speaker-ranked > li:first-child {
+  padding-block: 24px;
+}
+.speaker-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.speaker-action {
+  max-width: 100%;
+}
+.speaker-action [role="status"] {
+  margin-left: 8px;
+}
+.speaker-questions {
+  margin-block: 24px;
+}
+.speaker-questions h2:focus {
+  outline: 2px solid var(--pen);
+  outline-offset: 4px;
+}
+.speaker-questions [role="status"]:empty {
+  display: none;
+}
+.intake-control {
+  margin-block: 20px;
+}
+.intake-control > p {
+  margin-bottom: 8px;
+}
+.record h1,
+.speaker-questions .question-body {
+  overflow-wrap: anywhere;
+}

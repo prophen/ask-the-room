@@ -96,3 +96,11 @@ optimistic tie ordering, without returning identities. Per-question indexed read
 are bounded to the loaded page. Optimistic updates alter loaded cached rows only;
 rendering sorts the combined loaded set, and subscriptions settle final ordering.
 See issue-6-voting.md for the measured small burst, rollback evidence and limits.
+
+## Issue #7 speaker boundary
+
+`lib/speaker.ts` checks the active Auth 2.1 session, app user, and talk ownership.
+`talks:setIntake` accepts an explicit boolean; `questions:setStatus` accepts only
+answered/hidden and verifies question-to-talk membership. Hidden-to-answered is
+rejected so stale commands cannot republish hidden content. The review owner role
+and browser IDs confer no moderation permission. No new schema/index is needed.

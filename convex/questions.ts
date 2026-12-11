@@ -4,6 +4,30 @@ import {
 } from "convex/server";
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
+import { requireSpeaker } from "./lib/speaker";
+
+export const setStatus = mutation({
+  args: {
+    code: v.string(),
+    questionId: v.id("questions"),
+    status: v.union(v.literal("answered"), v.literal("hidden")),
+  },
+  returns: v.null(),
+  handler: async (ctx, { code, questionId, status }) => {
+    const talk = await requireSpeaker(ctx, code);
+    const question = await ctx.db.get("questions", questionId);
+    if (!question || question.talkId !== talk._id)
+      throw new ConvexError("Question is unavailable for this talk.");
+    // A stale answer action must never make a hidden question public again.
+    if (question.status === "hidden" && status !== "hidden")
+      throw new ConvexError("This question has been hidden.");
+    await ctx.db.patch("questions", questionId, {
+      status,
+      updatedAt: Date.now(),
+    });
+    return null;
+  },
+});
 import {
   findTalkByCode,
   findVoteByQuestionAndVoter,
