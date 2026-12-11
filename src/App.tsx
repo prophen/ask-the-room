@@ -58,7 +58,7 @@ type Counts = (typeof api.buildLog.counts)["_returnType"];
 type Entry = (typeof api.buildLog.list)["_returnType"]["page"][number];
 
 /** The record sits on the page; a person's decision about it sits in the margin. */
-function LogEntry({ entry, isOwner }: { entry: Entry; isOwner: boolean }) {
+export function LogEntry({ entry, isOwner }: { entry: Entry; isOwner: boolean }) {
   const fromAgent = entry.whoHitIt === "agent";
   return (
     <article className="row entry">
@@ -213,7 +213,7 @@ function LogEntry({ entry, isOwner }: { entry: Entry; isOwner: boolean }) {
   );
 }
 
-function Tally({
+export function Tally({
   counts,
   cause,
   onChange,
@@ -346,7 +346,7 @@ function BuildLog() {
   );
 }
 
-function Home() {
+export function Home() {
   return (
     <>
       <div className="row intro">

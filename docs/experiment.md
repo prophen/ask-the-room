@@ -93,3 +93,29 @@ lookup, and session revocation were verified by the provisioning script. The
 browser sign-in form and reload persistence still need a real-browser check.
 No findings were marked reviewed. Three findings remain unreviewed, including
 the auth test-environment snag added during this work.
+
+## Chromatic and accessibility setup — December 10, 2026
+
+Added Storybook 11.0.4, Chromatic CLI 18.19.1, the Storybook Accessibility and
+Vitest addons, and a GitHub Actions workflow. Existing Home, LogEntry and Tally
+components are exported for ten synthetic stories without live backend access.
+Chromatic is configured for 375px and 1280px snapshots. The local accessibility
+suite uses Playwright Chromium and fails on axe violations.
+
+Validation: ten browser story tests, seven existing backend tests, lint, the app
+production build, and the static Storybook build passed. Storybook emitted a
+bundle-size advisory for its testing UI. No meaningful new snag was observed.
+This work did not change backend code or mark any findings reviewed.
+
+Follow-up: saved the supplied project token as the GitHub Actions secret
+CHROMATIC_PROJECT_TOKEN and successfully ran Chromatic build 1. It published
+ten stories across three components and captured twenty snapshots. Chromatic
+automatically accepted this first baseline. Published Storybook:
+https://6b1b73f36de237ade34ff4b2-cxyafyxuje.chromatic.com/
+
+Limits: hosted accessibility testing has not been verified; enable Accessibility
+tests in Chromatic project settings before the next build. The workflow changes
+are still local, so automated GitHub runs have not been verified. The stories
+cover public components, not owner authentication, review mutations, or live
+pagination. Keyboard/screen-reader acceptance and cross-browser testing remain
+outstanding.

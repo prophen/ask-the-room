@@ -17,6 +17,45 @@ Convex configures a development deployment and starts Vite. In an already config
 
 Routes: `/` and `/build-log`. The frontend has not been published to production.
 
+## Storybook, accessibility, and Chromatic
+
+```sh
+npm run storybook        # Component explorer on port 6006
+npm run build-storybook  # Static output in storybook-static/
+npx playwright install chromium
+npm run test:a11y        # Chromium story interactions and axe accessibility checks
+```
+
+Storybook uses the app's CSS and ten stories for the home content, public build-log
+entry states (including expanded evidence), and cause filters. Fixtures are
+synthetic and require no Convex deployment or credentials. Owner sign-in, owner
+review controls, and live pagination are not covered by these stories.
+
+The Accessibility addon is enabled globally with `a11y.test: "error"`, so detected
+violations fail the browser test command and the GitHub Actions accessibility job.
+`npm test` still runs the existing backend unit suite. Automated checks do not
+replace keyboard and screen-reader review.
+
+To connect hosted visual and accessibility testing:
+
+1. Create or select a Storybook project for this repository in Chromatic.
+2. Add its project token as the GitHub Actions repository secret
+   `CHROMATIC_PROJECT_TOKEN` (never commit it).
+3. In Chromatic, open **Manage → Automate → Tests** and enable **Accessibility tests**.
+4. Push the configuration or run the workflow manually to establish the first
+   baseline. Subsequent builds test changes at 375px and 1280px widths.
+
+The workflow runs local accessibility checks on pushes and pull requests,
+including forks. Chromatic publishing runs on repository pushes or manual runs;
+it requires the token and waits for results, without automatically accepting
+changes. Missing configuration fails explicitly. Review the initial hosted
+baseline in Chromatic before treating later comparisons as regressions.
+For a local upload, set `CHROMATIC_PROJECT_TOKEN` in your shell and run
+`npm run chromatic`.
+
+Configuration follows the [Chromatic accessibility setup](https://www.chromatic.com/docs/accessibility/usage/)
+and [Storybook Vitest integration](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon).
+
 ## Build log
 
 The component owns its tables and mutations. `list` and `counts` are public reads, so anonymous visitors can read but cannot add, resolve, or review entries. The server-authorized `buildLog:respond` mutation allows only the assigned owner to save review decisions; developer CLI access remains required for log maintenance.
