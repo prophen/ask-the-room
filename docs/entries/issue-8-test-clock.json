@@ -1,0 +1,21 @@
+{
+  "phase": "tests",
+  "feature": "Scheduled-job test clock",
+  "whoHitIt": "agent",
+  "task": "Exercise an obsolete job after a replacement deadline.",
+  "whatTried": "Moved fake system time forward, invoked a stale job, then moved time backward to continue the existing test.",
+  "error": "The next scheduling call rejected the timestamp as past with Choose a future time within the next year.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "other",
+  "resolution": "Unresolved; keep test time monotonic and place the overdue stale-job check at the end.",
+  "reviewPacket": {
+    "whatHappened": "A strengthened regression test failed when it tried to reuse a timestamp after rewinding the fake clock.",
+    "evidence": [
+      "npm test: 24 passed, one failed at convex/talks.test.ts:355 after vi.setSystemTime(realNow).",
+      "Failure came from the future-time validation in talks:setClosingTime."
+    ],
+    "interpretation": "The test mixed forward and backward time travel in a stateful Convex test context. Keeping time monotonic should avoid depending on rewind behavior.",
+    "uncertainty": "The exact clock behavior inside convex-test has not been established. This failure does not establish a production scheduling defect."
+  }
+}

@@ -534,3 +534,26 @@ dd ul {
 .speaker-questions .question-body {
   overflow-wrap: anywhere;
 }
+
+.closing-time {
+  margin-block: 24px;
+}
+.closing-time p {
+  margin-block: 8px;
+}
+.closing-time label {
+  display: block;
+  margin-top: 16px;
+}
+.closing-time input {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px;
+  margin-block: 8px;
+  border: 1px solid var(--rule);
+  font: inherit;
+}
+.closing-time .speaker-action {
+  margin-top: 12px;
+}

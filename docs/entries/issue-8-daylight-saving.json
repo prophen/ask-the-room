@@ -1,0 +1,21 @@
+{
+  "phase": "ui",
+  "feature": "Scheduled closure daylight-saving time",
+  "whoHitIt": "agent",
+  "task": "Interpret a speaker\u2019s local closing time without silently changing it.",
+  "whatTried": "Parsed datetime-local with new Date and displayed the resulting instant before saving.",
+  "error": "In America/Los_Angeles, 2027-03-14T02:30 normalizes to 03:30 PDT and would be accepted.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "other",
+  "resolution": "Unresolved; reject nonexistent local times and explain repeated-time behavior.",
+  "reviewPacket": {
+    "whatHappened": "Scoped review reproduced a nonexistent spring-forward time being silently shifted by the initial parser.",
+    "evidence": [
+      "src/ClosingTime.tsx initial parser used new Date(draft).getTime().",
+      "Scoped reviewer reproduced TZ=America/Los_Angeles: 2027-03-14T02:30 becomes 03:30 PDT / 10:30Z."
+    ],
+    "interpretation": "The UI relied on JavaScript normalization without checking that the parsed local fields match the input. This is an implementation omission, not evidence of a Convex scheduler problem.",
+    "uncertainty": "No real speaker encountered the issue. The preview showed the shifted instant; its ability to prevent user mistakes was not tested."
+  }
+}

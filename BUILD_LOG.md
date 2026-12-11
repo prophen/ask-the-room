@@ -1,6 +1,80 @@
 # Build log
 
-Exported 2026-12-11T05:23:15.756Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-11T05:29:25.984Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Scheduled-job test clock
+
+- Entry: j974s6qp79hw73pq9etx3zpa358kxghr
+- At: 2026-12-11T05:28:48.027Z
+- Phase: tests
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Exercise an obsolete job after a replacement deadline.
+
+**First attempt:** Moved fake system time forward, invoked a stale job, then moved time backward to continue the existing test.
+
+### Review packet
+
+**What happened:** A strengthened regression test failed when it tried to reuse a timestamp after rewinding the fake clock.
+
+**Evidence:**
+
+- npm test: 24 passed, one failed at convex/talks.test.ts:355 after vi.setSystemTime(realNow).
+- Failure came from the future-time validation in talks:setClosingTime.
+- Moved the overdue stale-job assertion to the end of the test with time advancing only forward. All 25 unit/backend tests pass, including rejection of an obsolete revision when both old and current deadlines have passed. The exact internal clock behavior remains unestablished.
+
+**Proposed interpretation:** The test mixed forward and backward time travel in a stateful Convex test context. Keeping time monotonic should avoid depending on rewind behavior.
+
+**What’s uncertain:** The exact clock behavior inside convex-test has not been established. This failure does not establish a production scheduling defect.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> The next scheduling call rejected the timestamp as past with Choose a future time within the next year.
+
+**Resolution:** Moved the overdue stale-job assertion to the end of the test with time advancing only forward. All 25 unit/backend tests pass, including rejection of an obsolete revision when both old and current deadlines have passed. The exact internal clock behavior remains unestablished.
+
+**Evidence:** convex/talks.test.ts; src/localClosingTime.test.ts; docs/issue-8-smoke-results.json
+
+## Scheduled closure daylight-saving time
+
+- Entry: j97asfvjpqg24fv2qfj4j2crd98kx5s3
+- At: 2026-12-11T05:27:53.030Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Interpret a speaker’s local closing time without silently changing it.
+
+**First attempt:** Parsed datetime-local with new Date and displayed the resulting instant before saving.
+
+### Review packet
+
+**What happened:** Scoped review reproduced a nonexistent spring-forward time being silently shifted by the initial parser.
+
+**Evidence:**
+
+- src/ClosingTime.tsx initial parser used new Date(draft).getTime().
+- Scoped reviewer reproduced TZ=America/Los_Angeles: 2027-03-14T02:30 becomes 03:30 PDT / 10:30Z.
+- Added local-field round-trip validation rejecting nonexistent dates/times, explained first occurrence for repeated times, and retained the offset preview. A subprocess test in America/Los_Angeles verified spring-gap rejection, invalid-date rejection and first fall-fold occurrence; all 25 unit/backend and 42 browser story tests passed.
+
+**Proposed interpretation:** The UI relied on JavaScript normalization without checking that the parsed local fields match the input. This is an implementation omission, not evidence of a Convex scheduler problem.
+
+**What’s uncertain:** No real speaker encountered the issue. The preview showed the shifted instant; its ability to prevent user mistakes was not tested.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> In America/Los_Angeles, 2027-03-14T02:30 normalizes to 03:30 PDT and would be accepted.
+
+**Resolution:** Added local-field round-trip validation rejecting nonexistent dates/times, explained first occurrence for repeated times, and retained the offset preview. A subprocess test in America/Los_Angeles verified spring-gap rejection, invalid-date rejection and first fall-fold occurrence; all 25 unit/backend and 42 browser story tests passed.
+
+**Evidence:** convex/talks.test.ts; src/localClosingTime.test.ts; docs/issue-8-smoke-results.json
 
 ## Hosted storage-error story timing
 

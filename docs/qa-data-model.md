@@ -104,3 +104,14 @@ See issue-6-voting.md for the measured small burst, rollback evidence and limits
 answered/hidden and verifies question-to-talk membership. Hidden-to-answered is
 rejected so stale commands cannot republish hidden content. The review owner role
 and browser IDs confer no moderation permission. No new schema/index is needed.
+
+## Issue #8 scheduled closure boundary
+
+Optional talks fields `closesAt`, `closureJobId`, and `closureRevision` retain
+compatibility with existing talks. `talks:setClosingTime` authorizes the active
+speaker before validating and atomically canceling/replacing the schedule.
+Manual `setIntake` cancels pending closure even when its boolean matches current
+state. Internal `closeScheduled` checks revision and deadline, closes intake and
+clears the job without canceling itself. Public lookup exposes the optional
+closing timestamp but neither scheduler IDs nor revisions. See issue-8-scheduling.md
+for timezone policy, observed checks and limits.

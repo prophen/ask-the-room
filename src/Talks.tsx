@@ -186,7 +186,11 @@ export function TalkPage({
             </p>
           ) : (
             <>
-              <Speaker code={talk.code} open={talk.intakeOpen} />
+              <Speaker
+                code={talk.code}
+                open={talk.intakeOpen}
+                closesAt={talk.closesAt}
+              />
               <details>
                 <summary>Share this talk</summary>
                 <ShareTalk code={talk.code} />

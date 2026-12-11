@@ -1,0 +1,16 @@
+{
+  "code": "MWJ8YF",
+  "closesAt": 1796966915881,
+  "observedDelayMs": 208,
+  "scheduledClosureLiveBothViews": true,
+  "votingWhileClosed": true,
+  "draftPreserved": true,
+  "schedulingAnonymousAndOtherSpeakerRejected": true,
+  "browserSaveAndCancel": true,
+  "noOverflowWidths": [
+    375,
+    1280,
+    1920
+  ],
+  "pageErrors": 0
+}

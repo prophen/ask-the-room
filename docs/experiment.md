@@ -262,3 +262,24 @@ The start queue had no explain-more responses. Inherited Chromatic build 12
 completed without the prior Storage Unavailable interaction failure; its log
 entry is resolved but remains unreviewed and its timing cause provisional.
 Visual baseline acceptance remains Nikema's decision. No owner decisions written.
+
+## Optional scheduled closure — December 10, 2026
+
+Issue #8 adds speaker-authorized closing time, atomic replacement/cancellation,
+and an internal revision-guarded scheduled mutation. Manual close/reopen cancels
+pending closure; votes stay open. Browser timezone/offset and DST behavior are
+explained beside the control. Existing auth, owner controls and design remain.
+
+Validation: 25 unit/backend tests, 42 browser story tests, lint, app/Storybook
+builds and verified dev push passed. Live headless Chromium showed both subscribed
+views close, audience observation 208 ms after the chosen time, preserved draft,
+continued voting, browser save/cancel, and rejected anonymous/other-speaker writes.
+Evidence and limits: docs/issue-8-scheduling.md and issue-8-smoke-results.json.
+No physical-device, screen-reader, production or human visual acceptance claim.
+
+Scoped review found DST normalization; logged before correction and resolved
+following timezone-specific regression tests. A test-clock rewind failure was
+also logged and resolved after a monotonic-time regression passed; its exact
+internal mechanism remains uncertain. Both entries remain unreviewed. No queued
+explain-more responses or owner review writes. Predecessor PR20 still awaits
+Chromatic baseline review; no visual acceptance or bypass was performed.

@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useMutation, usePaginatedQuery } from "convex/react";
 import { ConvexError } from "convex/values";
 import { api } from "../convex/_generated/api";
+import { ClosingTime } from "./ClosingTime";
 import { AudienceBoundary } from "./Audience";
 
 type Question = (typeof api.questions.list)["_returnType"]["page"][number];
@@ -181,13 +182,27 @@ export function IntakeControl({
     </div>
   );
 }
-export function Speaker({ code, open }: { code: string; open: boolean }) {
+export function Speaker({
+  code,
+  open,
+  closesAt,
+}: {
+  code: string;
+  open: boolean;
+  closesAt?: number;
+}) {
+  const setClosingTime = useMutation(api.talks.setClosingTime);
   const setIntake = useMutation(api.talks.setIntake);
   return (
     <>
       <IntakeControl
         open={open}
         setIntake={(next) => setIntake({ code, open: next })}
+      />
+      <ClosingTime
+        open={open}
+        closesAt={closesAt}
+        save={(time) => setClosingTime({ code, closesAt: time })}
       />
       <AudienceBoundary>
         <LiveSpeakerQuestions code={code} />
