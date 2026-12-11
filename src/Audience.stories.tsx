@@ -6,15 +6,19 @@ const meta = {
   title: "Audience/Questions",
   component: AskForm,
   decorators: [
-    (Story) => (
+    (Story, context) => (
       <div className="shell">
         <main>
-          <section className="row entry">
+          <section
+            className={`row entry${context.args.open === false ? " talk-closed" : ""}`}
+          >
             <div className="record">
               <h1>Questions from the room</h1>
               <Story />
             </div>
-            <aside className="margin">ABC234</aside>
+            <aside className="margin">
+              {context.args.open === false ? "Questions closed" : "ABC234"}
+            </aside>
           </section>
         </main>
       </div>
@@ -141,18 +145,7 @@ export const Empty: Story = {
   ),
 };
 export const Closed: Story = {
-  render: () => (
-    <section className="row entry talk-closed">
-      <div className="record">
-        <AskForm
-          open={false}
-          submit={async () => {}}
-          getIdentity={() => "synthetic-browser-id"}
-        />
-      </div>
-      <aside className="margin">Questions closed</aside>
-    </section>
-  ),
+  args: { open: false },
 };
 
 export const RefreshIdentityBeforeSubmit: Story = {
