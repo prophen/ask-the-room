@@ -9,6 +9,7 @@
  */
 
 import type * as entries from "../entries.js";
+import type * as reviewHistory from "../reviewHistory.js";
 import type * as validators from "../validators.js";
 
 import type {
@@ -20,6 +21,7 @@ import { anyApi, componentsGeneric } from "convex/server";
 
 const fullApi: ApiFromModules<{
   entries: typeof entries;
+  reviewHistory: typeof reviewHistory;
   validators: typeof validators;
 }> = anyApi as any;
 

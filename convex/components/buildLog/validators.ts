@@ -67,6 +67,7 @@ export const entryValidator = v.object({
   reviewed: v.boolean(),
   reviewResponse: v.optional(reviewResponseValidator),
   revision: v.optional(v.number()),
+  reviewHistoryInitialized: v.optional(v.boolean()),
 });
 export const countsValidator = v.array(
   v.object({
@@ -75,3 +76,24 @@ export const countsValidator = v.array(
     reviewed: v.number(),
   }),
 );
+
+export const reviewHistoryFields = {
+  entryId: v.id("entries"),
+  revision: v.number(),
+  response: reviewResponseValidator,
+  source: v.union(
+    v.literal("submitted"),
+    v.literal("existing-response"),
+    v.literal("recovered"),
+  ),
+  recordedAt: v.number(),
+  evidence: v.optional(v.string()),
+  recoveryKey: v.optional(v.string()),
+};
+export const reviewHistoryValidator = v.object({
+  ...reviewHistoryFields,
+  // Component IDs are strings at the host boundary. Storage retains v.id.
+  entryId: v.string(),
+  _id: v.string(),
+  _creationTime: v.number(),
+});

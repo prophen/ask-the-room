@@ -141,5 +141,33 @@ At her request, the note editor now starts empty and clears only after a success
 save. Saved response notes remain rendered in the entry record. Failed saves retain
 the draft. Updated existing stories check all three successful saves clear the
 editor, initial saved data does not refill it, and failed saves keep the text.
-All seven owner-review stories, lint/typecheck and app build passed. This change
-does not add review history; the earlier overwrite/history concern remains open.
+All seven owner-review stories, lint/typecheck and app build passed. This initial change did not add review history; the follow-up below addresses it.
+
+
+## Review history follow-up — December 11, 2026
+
+Owner responses now append an immutable history event in the same transaction as
+updating the current response. Resolution and packet edits preserve legacy saved
+responses before invalidation. Public readers can expand Review history to see
+paginated decisions, notes, timestamps and packet revisions. Earlier decisions do
+not approve a changed packet. Owner authorization remains unchanged; maintenance
+recovery is component-only, with no browser mutation exposed.
+
+On verified development posh-toucan-669, preserved existing saved responses and
+recovered the previously captured explain-more note “Is this fixed now for future
+builds?” with its observed timestamp. It is explicitly labeled recovered, with
+provenance. The later clear-and-fair response remains current. Live assertions
+confirmed every current response, review flag, revision and all counts were
+unchanged by preservation/recovery. See docs/review-history/recovery-validation.json
+and recovered-explanation-request.json. Other overwritten responses cannot be
+reconstructed without evidence. History references packet revisions; it does not
+snapshot earlier packet contents.
+
+Validation: 27 backend/unit tests, 52 Chromium Storybook interaction/accessibility
+tests, lint, app build, static Storybook build, and development deployment with
+component typecheck passed. Independent scoped review found no blockers and
+independently passed 9 build-log tests and 3 history stories. Direct legacy migration
+through each mutation path was inspected rather than separately tested; preservation
+and recovery idempotency and unchanged current approval/counters were tested.
+No new physical-device, screen-reader or branded Safari testing, production deploy,
+owner decisions or visual baseline acceptance was performed by the agent.

@@ -28,7 +28,7 @@ TEST_BROWSER=firefox npm run test:a11y # after npx playwright install firefox
 TEST_BROWSER=webkit npm run test:a11y  # after npx playwright install webkit
 ```
 
-Storybook uses the app's CSS and 49 stories for home, build-log states and owner
+Storybook uses the app's CSS and 52 stories for home, build-log states and owner
 review controls, talk creation/sharing, questions, voting, moderation and scheduled
 closure. Fixtures are synthetic and require no Convex deployment or credentials.
 Owner sign-in and live pagination

@@ -45,7 +45,7 @@ and fair,” “Explain this more,” and “Leave it unresolved.” The owner c
 chat, naming the finding. Only explicit agreement authorizes marking reviewed;
 requests for explanations or packet edits do not. Public readers cannot write. The owner can save review decisions through the server-authorized app mutation.
 
-Review responses are saved on entries as reviewResponse. At the start of build-log
+The latest review response is saved on entries as reviewResponse. Append-only reviewHistory records retain earlier decisions and notes with their packet revision; packet changes invalidate current approval without deleting history. At the start of build-log
 work, check for explain-more responses and their notes. They are queued requests,
 not automatic agent invocations. Only clear-and-fair sets reviewed=true. Packet
 or resolution changes clear the previous response and increment revision so stale

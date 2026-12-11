@@ -141,6 +141,7 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
               | "deploy"
               | "tests";
             resolution: string;
+            reviewHistoryInitialized?: boolean;
             reviewPacket?: {
               evidence: Array<string>;
               interpretation: string;
@@ -212,6 +213,69 @@ export type ComponentApi<Name extends string | undefined = string | undefined> =
             uncertainty: string;
             whatHappened: string;
           };
+        },
+        null,
+        Name
+      >;
+    };
+    reviewHistory: {
+      list: FunctionReference<
+        "query",
+        "internal",
+        {
+          id: string;
+          paginationOpts: {
+            cursor: string | null;
+            endCursor?: string | null;
+            id?: number;
+            maximumBytesRead?: number;
+            maximumRowsRead?: number;
+            numItems: number;
+          };
+        },
+        {
+          continueCursor: string;
+          isDone: boolean;
+          page: Array<{
+            _creationTime: number;
+            _id: string;
+            entryId: string;
+            evidence?: string;
+            recordedAt: number;
+            recoveryKey?: string;
+            response: {
+              at: number;
+              decision: "clear-and-fair" | "explain-more" | "unresolved";
+              note: string;
+            };
+            revision: number;
+            source: "submitted" | "existing-response" | "recovered";
+          }>;
+          pageStatus?: "SplitRecommended" | "SplitRequired" | null;
+          splitCursor?: string | null;
+        },
+        Name
+      >;
+      preserveCurrent: FunctionReference<
+        "mutation",
+        "internal",
+        { id: string },
+        null,
+        Name
+      >;
+      recover: FunctionReference<
+        "mutation",
+        "internal",
+        {
+          evidence: string;
+          id: string;
+          recoveryKey: string;
+          response: {
+            at: number;
+            decision: "clear-and-fair" | "explain-more" | "unresolved";
+            note: string;
+          };
+          revision: number;
         },
         null,
         Name

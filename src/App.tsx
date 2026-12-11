@@ -7,6 +7,7 @@ import { JoinForm, AudienceBoundary } from "./Audience";
 import { StartTalk, TalkPage } from "./Talks";
 import { OwnerSignIn } from "./OwnerSignIn";
 import { ReviewControls } from "./ReviewControls";
+import { ReviewHistory } from "./ReviewHistory";
 
 type Cause = (typeof causes)[number];
 const labels: Record<Cause, string> = {
@@ -63,9 +64,11 @@ type Entry = (typeof api.buildLog.list)["_returnType"]["page"][number];
 export function LogEntry({
   entry,
   isOwner,
+  history,
 }: {
   entry: Entry;
   isOwner: boolean;
+  history?: ReactNode;
 }) {
   const fromAgent = entry.whoHitIt === "agent";
   return (
@@ -215,6 +218,7 @@ export function LogEntry({
             </p>
           </div>
         )}
+        {history}
         {isOwner && <ReviewControls entry={entry} key={entry._id} />}
       </div>
     </article>
@@ -333,6 +337,9 @@ function BuildLog() {
           results.map((entry) => (
             <LogEntry
               entry={entry}
+              history={
+                <ReviewHistory id={entry._id} revision={entry.revision ?? 0} />
+              }
               isOwner={viewer?.owner === true}
               key={entry._id}
             />

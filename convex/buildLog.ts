@@ -10,6 +10,7 @@ import {
   entryValidator,
   countsValidator,
   reviewDecisionValidator,
+  reviewHistoryValidator,
 } from "./components/buildLog/validators";
 import { getAuthUserId } from "@convex-dev/auth/server";
 // Public reads; review writes require the server-assigned owner role.
@@ -43,4 +44,12 @@ export const respond = mutation({
     if (!user?.owner) throw new Error("Only the owner can review findings.");
     return await ctx.runMutation(components.buildLog.entries.respond, args);
   },
+});
+
+// Historical notes were public at submission, just like the current response.
+export const history = query({
+  args: { id: v.string(), paginationOpts: paginationOptsValidator },
+  returns: paginationResultValidator(reviewHistoryValidator),
+  handler: async (ctx, args) =>
+    await ctx.runQuery(components.buildLog.reviewHistory.list, args),
 });

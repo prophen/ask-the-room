@@ -1,0 +1,36 @@
+{
+  "deployment": "dev:posh-toucan-669",
+  "checkedAt": "2026-12-11T15:06:44.605Z",
+  "preservedCurrentResponses": 2,
+  "currentResponsesReviewsRevisionsAndCountsUnchanged": true,
+  "history": [
+    {
+      "_creationTime": 1797001600978.371,
+      "_id": "jd727vek7et9sk63w7zeepg1x98kwy6z",
+      "entryId": "j9702acbkhahqwmh1ye0rjxakh8kxyzr",
+      "recordedAt": 1797001600978,
+      "response": {
+        "at": 1797000600578,
+        "decision": "clear-and-fair",
+        "note": ""
+      },
+      "revision": 1,
+      "source": "existing-response"
+    },
+    {
+      "_creationTime": 1797001603655.964,
+      "_id": "jd75zk8a7bbfczvcy2n6nssyp18kww2y",
+      "entryId": "j9702acbkhahqwmh1ye0rjxakh8kxyzr",
+      "evidence": "The public development query captured this exact response in the issue #9 conversation on December 11, 2026, before a later query showed clear-and-fair at 1797000600578. Recovered from that recorded query, not an original retained history event.",
+      "recordedAt": 1797001603655,
+      "recoveryKey": "issue9-captured-explain-more-1797000270408",
+      "response": {
+        "at": 1797000270408,
+        "decision": "explain-more",
+        "note": "Is this fixed now for future builds?"
+      },
+      "revision": 1,
+      "source": "recovered"
+    }
+  ]
+}
