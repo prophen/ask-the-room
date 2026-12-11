@@ -10,6 +10,8 @@
 
 import type * as auth from "../auth.js";
 import type * as buildLog from "../buildLog.js";
+import type * as lib_qa from "../lib/qa.js";
+import type * as lib_qaValidators from "../lib/qaValidators.js";
 import type * as users from "../users.js";
 
 import type {
@@ -21,6 +23,8 @@ import type {
 declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   buildLog: typeof buildLog;
+  "lib/qa": typeof lib_qa;
+  "lib/qaValidators": typeof lib_qaValidators;
   users: typeof users;
 }>;
 

@@ -119,3 +119,26 @@ are still local, so automated GitHub runs have not been verified. The stories
 cover public components, not owner authentication, review mutations, or live
 pagination. Keyboard/screen-reader acceptance and cross-browser testing remain
 outstanding.
+
+## Q&A schema and indexed helpers — December 10, 2026
+
+Issue #3 adds talks, questions, and votes with required ownership fields, literal
+question states, and the three planned indexes. Server-only helpers normalize
+six-character ASCII join codes, paginate ranked questions by talk/status, and
+look up votes by question/voter. No public Q&A endpoint or UI was added.
+Decisions, denormalized voteCount contention tradeoff, and future mutation
+responsibilities are recorded in docs/qa-data-model.md.
+
+Validation: 11 backend tests passed (four new focused tests), lint and frontend
+build passed. `npx convex dev --once --typecheck-components` succeeded against
+verified dev:posh-toucan-669 (nikema/ask-the-room); its output listed all three
+added indexes. A subsequent Convex MCP tables read confirmed their deployed
+fields and required ownership/status validators. Independent scoped agent review
+found no blockers and also ran all 11 tests successfully.
+
+No meaningful new snag was observed. Existing npm audit findings remain outside
+this schema change. No explain-more responses were queued at the start; the four
+existing findings were exported to BUILD_LOG.md without approving them.
+No production deployment, browser test, live Q&A fixture write, or concurrent
+vote test was performed. Runtime rejection tests ran in convex-test; deployment
+metadata confirms the schema exists but is not a live invalid-write test.
