@@ -33,15 +33,15 @@ export const AllThreeDecisions: Story = {
   play: async ({ canvas, args }) => {
     const save = canvas.getByRole("button", { name: "Save review" });
     await expect(save).toBeDisabled();
-    await userEvent.type(
-      canvas.getByLabelText("Optional note"),
-      "A synthetic public note",
-    );
     for (const [label, decision, message] of [
       ["Clear and fair", "clear-and-fair", "Saved as reviewed."],
       ["Explain more", "explain-more", "Explanation requested."],
       ["Leave unresolved", "unresolved", "Saved as unresolved."],
     ]) {
+      await userEvent.type(
+        canvas.getByLabelText("Optional note"),
+        "A synthetic public note",
+      );
       await userEvent.click(canvas.getByRole("radio", { name: label }));
       await userEvent.click(save);
       await expect(await canvas.findByRole("status")).toHaveTextContent(
@@ -53,6 +53,7 @@ export const AllThreeDecisions: Story = {
         decision,
         note: "A synthetic public note",
       });
+      await expect(canvas.getByLabelText("Optional note")).toHaveValue("");
     }
     await expect(args.respond).toHaveBeenCalledTimes(3);
   },
@@ -72,9 +73,7 @@ export const SavedResponse: Story = {
     await expect(
       canvas.getByRole("radio", { name: "Explain more" }),
     ).toBeChecked();
-    await expect(canvas.getByLabelText("Optional note")).toHaveValue(
-      "Saved synthetic note",
-    );
+    await expect(canvas.getByLabelText("Optional note")).toHaveValue("");
   },
 };
 export const SaveFailure: Story = {

@@ -26,7 +26,8 @@ export function ReviewForm({
   const [decision, setDecision] = useState<Decision | "">(
     entry.reviewResponse?.decision ?? "",
   );
-  const [note, setNote] = useState(entry.reviewResponse?.note ?? "");
+  // Saved notes are displayed in the entry record; this field is a new draft.
+  const [note, setNote] = useState("");
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState<{
     revision: number;
@@ -50,6 +51,7 @@ export function ReviewForm({
               note,
               expectedRevision,
             });
+            setNote("");
             setMessage({
               revision: expectedRevision,
               text:

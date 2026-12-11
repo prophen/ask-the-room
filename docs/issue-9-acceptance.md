@@ -127,3 +127,19 @@ advisory remains. No backend deployment, review decision, visual acceptance or
 GitHub PR merge was performed. Existing denials remain pending human re-review;
 passing structural checks is not visual approval. No successor thread exists
 from #9; none was created for this correction.
+
+## Owner feedback — December 11, 2026
+
+Nikema reported that owner sign-in survived reload, sign-out removed the controls,
+and signing back in restored access. These are user-reported browser checks, not
+observations from the agent's separate browser profile. The public dev query
+confirmed her explain-more response on “Repeated nested closed-state story layout”
+with the note “Is this fixed now for future builds?” and reviewed=false. She later
+reported choosing clear-and-fair. No agent review decision was submitted.
+
+At her request, the note editor now starts empty and clears only after a successful
+save. Saved response notes remain rendered in the entry record. Failed saves retain
+the draft. Updated existing stories check all three successful saves clear the
+editor, initial saved data does not refill it, and failed saves keep the text.
+All seven owner-review stories, lint/typecheck and app build passed. This change
+does not add review history; the earlier overwrite/history concern remains open.
