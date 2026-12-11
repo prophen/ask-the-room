@@ -1,0 +1,25 @@
+{
+  "phase": "tests",
+  "feature": "Chromatic CI exit status after accepted changes",
+  "whoHitIt": "agent",
+  "task": "Diagnose the failing chromatic job on PR #2.",
+  "whatTried": "Configured exitZeroOnChanges=false and ran Chromatic in GitHub Actions, waiting for hosted test results.",
+  "error": "Build 2 completed with '20 changes accepted' but the CLI exited 1; the separate UI Tests check reported success.",
+  "docsConsulted": [
+    "https://www.chromatic.com/docs/configure/"
+  ],
+  "docsAnswered": "yes",
+  "cause": "tooling-or-env",
+  "resolution": "Investigation in progress. The exact local command skipped the already accepted build; a forced local rebuild is running before any configuration change.",
+  "reviewPacket": {
+    "whatHappened": "The publishing job stayed red even though Chromatic reported the changes accepted and its UI Tests check was green.",
+    "evidence": [
+      "GitHub Actions run 48713909880, job 149743627865: build and upload succeeded; final output was '20 changes accepted' followed by exit code 1.",
+      "PR #2 at commit 525d16a: UI Tests success, '20 visual and accessibility changes accepted as baselines'; accessibility and Storybook Publish also passed.",
+      "Local npm run chromatic -- --ci skipped the accepted build and exited 0 before any edits.",
+      "Chromatic configuration reference documents exitZeroOnChanges=false as exiting 1 on detected visual changes, and true as returning 0 without accepting changes."
+    ],
+    "interpretation": "The CLI's change-detection exit policy conflicts with using Chromatic's separately reported review status as the review gate. The observed job failure is not evidence of a Storybook build or accessibility-test error.",
+    "uncertainty": "The original changes and acceptance event have not been reproduced locally. We have not established why the twenty baselines changed or who accepted them. A fresh rebuild cannot recreate the earlier baseline state."
+  }
+}

@@ -1,6 +1,49 @@
 # Build log
 
-Exported 2026-12-11T01:59:05.540Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-11T04:38:30.002Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Chromatic CI exit status after accepted changes
+
+- Entry: j979gxvc1j022nq073wfk4whx18kw0hf
+- At: 2026-12-11T04:37:33.862Z
+- Phase: tests
+- Cause: tooling-or-env
+- Reviewed: false
+- Docs answered: yes
+
+**Task:** Diagnose the failing chromatic job on PR #2.
+
+**First attempt:** Configured exitZeroOnChanges=false and ran Chromatic in GitHub Actions, waiting for hosted test results.
+
+### Review packet
+
+**What happened:** The publishing job stayed red even though Chromatic reported the changes accepted and its UI Tests check was green.
+
+**Evidence:**
+
+- GitHub Actions run 48713909880, job 149743627865: build and upload succeeded; final output was '20 changes accepted' followed by exit code 1.
+- PR #2 at commit 525d16a: UI Tests success, '20 visual and accessibility changes accepted as baselines'; accessibility and Storybook Publish also passed.
+- Local npm run chromatic -- --ci skipped the accepted build and exited 0 before any edits.
+- Chromatic configuration reference documents exitZeroOnChanges=false as exiting 1 on detected visual changes, and true as returning 0 without accepting changes.
+- Before any configuration edits, npm run chromatic -- --ci --force-rebuild completed build 3 with exit 0, no changes, ten stories and forty snapshots.
+
+**Proposed interpretation:** The failed job reflects change detection in build 2 under exitZeroOnChanges=false. The accepted baseline now passes a forced rebuild without code changes. The evidence supports retrying the stale job, not suppressing future change-detection failures.
+
+**What’s uncertain:** The original changes and acceptance event could not be reproduced against the now-accepted baseline. We have not established why the twenty baselines changed or who accepted them. A GitHub Actions retry is still required to validate the hosted job.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Build 2 completed with '20 changes accepted' but the CLI exited 1; the separate UI Tests check reported success.
+
+**Resolution:** No application or CI configuration fix was needed for the local rerun: forced Chromatic build 3 passed with no changes (ten stories, forty snapshots, exit 0). The earlier baseline has been accepted. Keep exitZeroOnChanges=false and retry the stale GitHub job; hosted retry validation is pending.
+
+**Evidence:** https://www.chromatic.com/build?appId=6b1b73f36de237ade34ff4b2&number=3
+
+**Docs consulted:**
+
+- https://www.chromatic.com/docs/configure/
 
 ## Auth test environment configuration
 
@@ -88,7 +131,7 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - At: 2026-12-11T01:13:27.083Z
 - Phase: setup
 - Cause: docs-outdated
-- Reviewed: false
+- Reviewed: true
 - Docs answered: yes
 
 **Task:** Choose pagination for the reusable build-log component.
@@ -110,6 +153,14 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 **What’s uncertain:** We have not established which release changed the behavior or whether the upstream skill has since been corrected. The live check is recorded in session notes rather than a committed raw transcript. These backend checks do not prove every browser pagination scenario works.
 
 Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+### Saved owner response
+
+Decision: clear-and-fair
+
+Saved: 2026-12-11T02:16:23.575Z
+
+Note: (none)
 
 **Observed problem:**
 
