@@ -69,3 +69,14 @@ formal human approval, or owner review decision is claimed.
 Installed docs read: `what-to-use-when.md`, `functions/mutation-functions.mdx`,
 `client/react/optimistic-updates.mdx`, `database/advanced/occ.mdx`, and the cursor
 and manual-pagination sections of `database/pagination.mdx` (Convex 1.51.2).
+
+## Follow-up: denied Closed story
+
+Nikema denied build 12 Questions:Closed at 1280px. The story placed its own
+row/record/margin inside the shared decorator's row/record/margin, narrowing the
+form and duplicating the dark margin. Removed the inner layout and applied closed
+styling/status to the shared wrapper. Headless Chromium at 1280px and 375px
+confirmed one row and margin, no nested row, disabled submission and no overflow;
+textarea widths were 716px and 335px. The 28 story tests, lint and static Storybook
+build passed. Logged before fixing and resolved after validation, still unreviewed.
+The user's denial remains in place; human visual approval is not implied.

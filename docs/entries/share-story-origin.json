@@ -1,0 +1,18 @@
+{
+  "phase": "tests",
+  "feature": "Share story depends on build hostname",
+  "whoHitIt": "agent",
+  "task": "Investigate PR19 failing Chromatic check and make its sharing fixture deterministic.",
+  "whatTried": "The Share story rendered ShareTalk without a fixed origin; the URL input and clipboard payload used window.location.origin.",
+  "error": "Build22 completed all 56 captures but exited1 for Create/Share changes at 1280px and375px. Published build URLs contain different hostnames.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "other",
+  "resolution": "Unresolved; supply a stable synthetic origin in the story while retaining the current window origin as the production default.",
+  "reviewPacket": {
+    "whatHappened": "PR19 has no unresolved review threads. Its Chromatic job completed tests but requires review of Share at both widths. The story renders a URL containing the host serving that build.",
+    "evidence": ["Build22 CI log: 56/56, 2 changes need review, Create > Share at1280px and375px, exit1.", "src/Talks.tsx ShareTalk constructs the visible URL and clipboard text from window.location.origin; src/Talks.stories.tsx provides only code ABC234.", "Published Storybook hosts differ: build20 uses 6b1b73f36de237ade34ff4b2-mjpsreggwp.chromatic.com; build22 uses 6b1b73f36de237ade34ff4b2-qesofchhch.chromatic.com."],
+    "interpretation": "The story's displayed URL varies with its host, which can create irrelevant visual differences. A fixed synthetic origin makes the fixture deterministic without changing normal app links.",
+    "uncertainty": "The CI log does not expose screenshot pixels. The hostname dependency is established by code, but it is not proven to be the only difference in the two pending snapshots. Human visual acceptance remains required."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "phase": "ui",
+  "feature": "Repeated nested closed-state story layout",
+  "whoHitIt": "agent",
+  "task": "Correct the two closed-state snapshots denied by Nikema on Chromatic build 13.",
+  "whatTried": "Closed stories added their own row/record/margin inside a decorator that already supplied a row/record/margin. The previous speaker follow-up changed the margin label but left the nested structure.",
+  "error": "Both desktop snapshots show a narrow inner record and detached dark margin block. Automated accessibility and interaction tests passed without detecting this layout defect.",
+  "docsConsulted": [
+    "design/README.md"
+  ],
+  "docsAnswered": "partly",
+  "cause": "other",
+  "resolution": "Unresolved; integrate predecessor audience fix, remove speaker nesting and add a shared structural regression assertion.",
+  "reviewPacket": {
+    "whatHappened": "Nikema denied two build 13 closed-state snapshots showing the same nested page layout defect.",
+    "evidence": [
+      "User-provided IMG_2139.png: Questions Closed at 1280px; IMG_2140.png: Speaker Closed And Reopened at 1280px.",
+      "src/Audience.stories.tsx Closed and src/Speaker.stories.tsx Intake each insert a row inside the decorator record.",
+      "origin/feat/issue-6-audience-votes has closed-story fixes cdcfd77 and bd3f063 absent from this branch.",
+      "Prior local run passed 36 stories; it did not assert page layout nesting."
+    ],
+    "interpretation": "Duplicate page-layout ownership in the story fixtures causes the inset margin and squeezed controls. The stale stacked branch retained the prior audience defect, and the new speaker fixture repeated it.",
+    "uncertainty": "These observations establish the fixture defect, not a defect in the live TalkPage. The existing tests were insufficient to catch this visual layout problem."
+  }
+}
