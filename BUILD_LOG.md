@@ -1,6 +1,39 @@
 # Build log
 
-Exported 2026-12-11T04:59:52.916Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-11T05:06:45.136Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Audience identity across tabs
+
+- Entry: j977yb1es4d9ntgd16wnv26k158kwfwj
+- At: 2026-12-11T05:04:30.573Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Keep anonymous audience identity consistent across tabs in one browser profile.
+
+**First attempt:** Read/create localStorage identity on mount and retain it in component state.
+
+### Review packet
+
+**What happened:** Scoped code review found that concurrent first-open tabs could retain different generated IDs.
+
+**Evidence:**
+
+- src/audienceIdentity.ts read/create/write sequence had no coordination.
+- src/Audience.tsx retained the initial ID in useState for every submission.
+- Independent reviewer identified the interleaving; no concurrent browser reproduction was performed before the fix.
+
+**Proposed interpretation:** Client initialization and cached identity could diverge from the final shared storage value. This is an application-level race, not an established Convex problem.
+
+**What’s uncertain:** Frequency and actual concurrent first-open behavior have not been measured. Browser IDs are not authenticated identities.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Resolution:** Initialization uses Web Locks where supported; every submission rereads the current stored identity. A browser story verifies changed storage identity is used rather than the mount-time value. A live Chromium check opened same-context tabs concurrently and observed matching IDs, with a distinct ID in a separate context.
+
+**Evidence:** 24 Storybook tests pass, including RefreshIdentityBeforeSubmit. scripts/smoke-audience.mjs passed twice (193 ms and 188 ms live appearance). This is not proof across all browsers or every race interleaving; browsers without Web Locks use read/create fallback.
 
 ## Speaker draft across session loss
 
@@ -209,3 +242,110 @@ Note: (none)
 **Docs consulted:**
 
 - https://docs.convex.dev/components/authoring
+
+## Hosted storage-error story timing
+
+- Entry: j97dkt0e5da9d95jm4f9r5hb1s8kwmsz
+- At: 2026-12-11T05:14:51.980Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Preserve working Storybook/Chromatic checks while adding voting.
+
+**First attempt:** Inherited StorageUnavailable used getByRole immediately, although AskForm resolves browser identity in a promise chain.
+
+### Review packet
+
+**What happened:** The predecessor PR failed two hosted interaction captures of Storage Unavailable while the local suite passed.
+
+**Evidence:**
+
+- https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209: Failed interaction tests Questions > Storage Unavailable at both widths.
+- src/Audience.stories.tsx uses getByRole(alert) immediately; src/Audience.tsx resolves getIdentity asynchronously.
+- Local npm run test:a11y passed all 28 stories during issue #6.
+- https://github.com/prophen/ask-the-room/actions/runs/48719422152/job/149761871034: Chromatic build 12 completed 28 stories/112 snapshots; only 38 baseline changes need review, no failed interaction tests reported.
+- PR18 branch 0c3fc7f local npm run test:a11y passed 10 audience stories. Serving npm run build-storybook output and opening StorageUnavailable in Playwright at 375px and 1280px reproduced TestingLibraryElementError: Unable to find an accessible element with the role alert; captured DOM still showed Preparing your browser identity. The alert appeared afterward.
+
+**Proposed interpretation:** The built story immediately queries an alert before asynchronous browser identity initialization has rejected and rendered the error state. This timing race is now reproduced locally in the static build at both hosted widths; awaiting the alert addresses it.
+
+**What’s uncertain:** The hosted job log omits the assertion stack. Local static reproduction matches the failing story and widths; it does not prove every hosted failure had the identical cause. Visual baselines still require Nikema’s review.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> PR18 Chromatic build 11 reported failed Storage Unavailable interactions at 375px and 1280px; local suite passed.
+
+**Resolution:** Issue #6 previously validated the async wait in hosted build 12. PR #18 now has the same focused findByRole wait: its unchanged static build reproduced the missing-alert interaction error at 375px and 1280px; rebuilt static stories finish without errors at both widths after the change. All 24 local Storybook tests, lint and static build pass. New hosted confirmation for PR #18 remains pending; no visual baselines accepted.
+
+**Evidence:** PR18 local static Storybook before/after check, 375px and 1280px; npm run test:a11y (24 passing), npm run lint, npm run build-storybook. Original hosted failure: https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209
+
+## Closed audience story layout
+
+- Entry: j97fhyj0n25xramcwm48hc33eh8kwrqg
+- At: 2026-12-11T06:16:14.998Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Show the closed audience state accurately in Storybook.
+
+**First attempt:** Rendered a row/record/margin layout inside the shared decorator that already provided that layout.
+
+### Review packet
+
+**What happened:** Nikema’s Chromatic screenshot showed a squeezed ask form and two dark margins in Questions/Closed at 1280px.
+
+**Evidence:**
+
+- User-provided screenshot of Chromatic build 17, Questions/Closed, 1280px.
+- src/Audience.stories.tsx meta decorator renders row, record and margin; Closed.render nests another row, record and margin inside it.
+
+**Proposed interpretation:** The fixture duplicated the page layout. This is a Storybook composition error; the real TalkPage uses one layout.
+
+**What’s uncertain:** The separate Home/Default instability is still being investigated and is not established as related.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Resolution:** The shared decorator now owns the single row and margin and derives its closed styling from open=false. Closed uses the normal AskForm instead of nesting a page layout. A story asserts one row, one margin and disabled submission. All 24 Storybook tests, lint and static build pass; desktop visual inspection and 375px DOM checks confirm one margin, a 335px textarea and no horizontal overflow.
+
+**Evidence:** src/Audience.stories.tsx Closed and meta decorator; local static Storybook at 1280px and 375px. Hosted result pending.
+
+## Home mobile snapshot instability
+
+- Entry: j972pzs78at0nehzv0xt22j9tx8kw5t6
+- At: 2026-12-11T06:17:44.894Z
+- Phase: tests
+- Cause: other
+- Reviewed: false
+- Docs answered: partly
+
+**Task:** Investigate Chromatic’s unstable-test warning on PR18.
+
+**First attempt:** The previous check summary relied on CI logs, which reported successful interactions and baseline changes but did not identify the unstable capture.
+
+### Review packet
+
+**What happened:** Build 17 auto-ignored Home/Default at 375px as unstable. This is separate from the fixed storage-error interaction and Closed-story nesting.
+
+**Evidence:**
+
+- https://www.chromatic.com/test?appId=6b1b73f36de237ade34ff4b2&id=6b1b93c2307019443d2d7411: unstable, 375px, auto-ignored.
+- Build17 linked Playwright trace: first screenshot clip height 1195 at 1.4s; final measurement height 1194 at 1.9s.
+- Local static Home story at 375px after document.fonts.ready: three reloads each returned body/shell height 1194.0625 and scrollHeight 1194.
+- Storybook loads Public Sans and Source Serif 4 from Google Fonts. The hosted trace shows a font request and later stylesheet request; timing alone does not establish causation.
+
+**Proposed interpretation:** The capture dimensions differ by one pixel. Fractional layout rounding or resource timing are possible explanations, not established causes. The prior claim that only baseline review remained was incomplete.
+
+**What’s uncertain:** No repeated local variation was observed. Exact differing pixels and the cause of the hosted change have not been established. Do not treat the warning as fixed.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Resolution:** Unresolved: no speculative CSS change or baseline acceptance. Recheck next hosted build.
+
+**Docs consulted:**
+
+- https://www.chromatic.com/docs/unstable-tests/
