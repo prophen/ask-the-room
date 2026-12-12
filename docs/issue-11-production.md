@@ -1,18 +1,20 @@
 # Issue #11 — production release preparation
 
-Prepared December 11, 2026 (America/Los_Angeles). Production execution and acceptance
-are pending explicit approval. This document does not claim a production launch.
+Prepared December 11, 2026 (America/Los_Angeles). Backend and frontend deployed
+after explicit approval. Evidence import, owner provisioning and full production
+acceptance remain pending; this is not yet a completed release.
 Issue: https://github.com/prophen/ask-the-room/issues/11.
 
 ## Targets and selected hosting
 
-MCP status in this worktree confirmed these targets. Production was metadata-only;
-no production data, auth, env, deployment or import operation was executed.
+MCP status in this worktree confirmed these targets. Production metadata initially reported no tables or functions. The approved
+backend/frontend deployment subsequently succeeded; no production data import,
+owner provisioning or environment-secret operation was executed.
 
 | Environment | Backend | Frontend | Status |
 | --- | --- | --- | --- |
 | Development | https://posh-toucan-669.convex.cloud | https://posh-toucan-669.convex.site | Deployed and hosted smoke passed |
-| Production | https://beaming-pika-848.convex.cloud | https://beaming-pika-848.convex.site | Backend target confirmed; frontend URL planned, not verified live |
+| Production | https://beaming-pika-848.convex.cloud | https://beaming-pika-848.convex.site | Deployed; public route smoke passed; evidence/auth acceptance pending |
 
 Selected `@convex-dev/static-hosting` 0.2.2, locked in package-lock.json. Its root
 component mount owns `/`; hypothetical app HTTP routes live under `/api`.
@@ -192,3 +194,36 @@ unreviewed. BUILD_LOG.md and the public snapshot are refreshed; original input
 is retained in docs/entries/issue-11-owner-target.json. No review response was
 submitted. Optional finding review remains “This is clear and fair,” “Explain
 this more,” or “Leave it unresolved.” PR/visual approval is not finding review.
+
+
+## Approved deployment execution
+
+Nikema explicitly approved the prepared backend/frontend deployment in chat.
+Deployed application source: `fcb84a5f0c03fb8997b7b68dcae7667f98f658fa`.
+Production target was reconfirmed by MCP status as `beaming-pika-848`; table
+metadata was empty and functionSpec returned [] before deployment. No deploy
+key override was present.
+
+First `npm run deploy -- --spa` exited before pushing because plain pipes could
+not answer the CLI's production confirmation. Logged before rerunning in a PTY
+and answering the already-authorized prompt. Backend push then succeeded,
+installing auth, authPassword/rateLimiter, authUsername, buildLog and staticHosting.
+Frontend build passed with the production backend URL.
+
+The first upload failed with `ERR_SSL_SSL/TLS_ALERT_BAD_RECORD_MAC`, after which
+the CLI reported cleaning up two uploaded files. Logged before retrying only
+`npm run hosting:prod`. Retry succeeded with hosting deployment
+`c8cc3617-93f8-4435-ad98-0ed5f29b63f7`. The transport root cause remains unknown;
+successful retry does not establish a cause. Both findings remain unreviewed.
+
+Observed in the shared incognito browser: production `/build-log` renders without
+sign-in and shows zero entries. Browser GETs of `/`, `/build-log`, `/t/ABC123`
+and `/t/ABC123/speaker` return 200 HTML with the SPA root; `/missing.js` returns
+404. The served JavaScript contains the production backend URL and not the dev
+backend URL. ABC123 is a route probe, not an existing production talk or a Q&A
+flow test. Public backend list returned an empty completed page and viewer=null.
+No production account, review decision or synthetic talk was created.
+
+Next approval: import the refreshed public-only buildLog archive into the empty
+production component, preserving decisions/history. Owner setup and synthetic
+production flow verification remain separately gated as described above.

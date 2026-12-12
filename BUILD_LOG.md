@@ -1,6 +1,85 @@
 # Build log
 
-Exported 2026-12-12T04:59:24.163Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-12T05:09:55.130Z. Cause classifications are provisional until reviewed by Nikema.
+
+## First production static upload TLS failure
+
+- Entry: j97bcpgsvq44rjawyn1rw4pqx58kzhwc
+- At: 2026-12-12T05:09:28.565Z
+- Phase: deploy
+- Cause: tooling-or-env
+- Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
+- Docs answered: partly
+
+**Task:** Publish the approved production frontend after backend deployment.
+
+**First attempt:** The hosting deploy command uploaded three generated frontend files.
+
+### Review packet
+
+**What happened:** Backend deployment succeeded, but the static upload failed before publication.
+
+**Evidence:**
+
+- Backend CLI confirmed beaming-pika-848 deployed.
+- Upload 30a789b5-838c-44b1-ad6b-17dfd2fc971a exited 1 with a TLS bad record MAC error after two file uploads.
+
+**Proposed interpretation:** The reported failure occurred in the upload transport. Its underlying network or TLS cause is unknown.
+
+**What’s uncertain:** No diagnosis establishes which peer or network layer caused the failure. Cleanup was reported by the CLI, not independently audited.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> fetch failed: ERR_SSL_SSL/TLS_ALERT_BAD_RECORD_MAC; uploader reported removing two files from the failed upload.
+
+**Resolution:** Retried only the approved frontend upload via npm run hosting:prod. Upload c8cc3617-93f8-4435-ad98-0ed5f29b63f7 published successfully; browser checks confirmed production routes, assets and the correct backend URL. The original TLS root cause remains unknown.
+
+**Docs consulted:**
+
+- node_modules/@convex-dev/static-hosting/README.md
+
+## Production CLI requires an interactive terminal
+
+- Entry: j97agbqh00enwg7r1h1642nsyh8kymdx
+- At: 2026-12-12T05:09:26.943Z
+- Phase: deploy
+- Cause: tooling-or-env
+- Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
+- Docs answered: partly
+
+**Task:** Execute the approved first production deployment.
+
+**First attempt:** Ran npm run deploy -- --spa with plain pipes after explicit approval.
+
+### Review packet
+
+**What happened:** The deployment command exited before pushing backend code because its production confirmation could not read input.
+
+**Evidence:**
+
+- CLI named beaming-pika-848 and exited 1 at its production confirmation prompt.
+
+**Proposed interpretation:** The terminal mode prevented the CLI from receiving the already-authorized confirmation.
+
+**What’s uncertain:** No production code change was reported before this exit; the retry has not yet completed.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Cannot prompt for input in non-interactive terminals.
+
+**Resolution:** Reran the same approved deployment in a PTY and answered its production confirmation. The backend deployed successfully to beaming-pika-848. No additional user approval was needed for the same action.
+
+**Docs consulted:**
+
+- node_modules/@convex-dev/static-hosting/README.md
 
 ## Owner provisioning target consistency
 
@@ -1473,6 +1552,44 @@ Source: [preserved input](docs/entries/issue-10-reuse-cli.json); live entry: j97
 }
 ```
 
+### docs/entries/issue-11-interactive-deploy.json
+
+Source: [preserved input](docs/entries/issue-11-interactive-deploy.json); live entry: j97agbqh00enwg7r1h1642nsyh8kymdx. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Pending interactive retry.",
+  "current": "Reran the same approved deployment in a PTY and answered its production confirmation. The backend deployed successfully to beaming-pika-848. No additional user approval was needed for the same action."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The deployment command exited before pushing backend code because its production confirmation could not read input.",
+    "evidence": [
+      "CLI named beaming-pika-848 and exited 1 at its production confirmation prompt."
+    ],
+    "interpretation": "The terminal mode prevented the CLI from receiving the already-authorized confirmation.",
+    "uncertainty": "No production code change was reported before this exit; the retry has not yet completed."
+  },
+  "current": {
+    "evidence": [
+      "CLI named beaming-pika-848 and exited 1 at its production confirmation prompt."
+    ],
+    "interpretation": "The terminal mode prevented the CLI from receiving the already-authorized confirmation.",
+    "uncertainty": "No production code change was reported before this exit; the retry has not yet completed.",
+    "whatHappened": "The deployment command exited before pushing backend code because its production confirmation could not read input."
+  }
+}
+```
+
 ### docs/entries/issue-11-owner-target.json
 
 Source: [preserved input](docs/entries/issue-11-owner-target.json); live entry: j972sxp6xssqznzn76cvxrnt9d8kyyz1. matched by feature and task.
@@ -1507,6 +1624,46 @@ Source: [preserved input](docs/entries/issue-11-owner-target.json); live entry: 
     "interpretation": "A mismatched local environment could create an account in one deployment and attempt a role grant in another.",
     "uncertainty": "No mismatched write or unauthorized owner grant was observed. This is a preparation-time code finding.",
     "whatHappened": "Code inspection found two independently selected targets in the owner provisioning script."
+  }
+}
+```
+
+### docs/entries/issue-11-upload-tls.json
+
+Source: [preserved input](docs/entries/issue-11-upload-tls.json); live entry: j97bcpgsvq44rjawyn1rw4pqx58kzhwc. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Pending upload retry.",
+  "current": "Retried only the approved frontend upload via npm run hosting:prod. Upload c8cc3617-93f8-4435-ad98-0ed5f29b63f7 published successfully; browser checks confirmed production routes, assets and the correct backend URL. The original TLS root cause remains unknown."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Backend deployment succeeded, but the static upload failed before publication.",
+    "evidence": [
+      "Backend CLI confirmed beaming-pika-848 deployed.",
+      "Upload 30a789b5-838c-44b1-ad6b-17dfd2fc971a exited 1 with a TLS bad record MAC error after two file uploads."
+    ],
+    "interpretation": "The reported failure occurred in the upload transport. Its underlying network or TLS cause is unknown.",
+    "uncertainty": "No diagnosis establishes which peer or network layer caused the failure. Cleanup was reported by the CLI, not independently audited."
+  },
+  "current": {
+    "evidence": [
+      "Backend CLI confirmed beaming-pika-848 deployed.",
+      "Upload 30a789b5-838c-44b1-ad6b-17dfd2fc971a exited 1 with a TLS bad record MAC error after two file uploads."
+    ],
+    "interpretation": "The reported failure occurred in the upload transport. Its underlying network or TLS cause is unknown.",
+    "uncertainty": "No diagnosis establishes which peer or network layer caused the failure. Cleanup was reported by the CLI, not independently audited.",
+    "whatHappened": "Backend deployment succeeded, but the static upload failed before publication."
   }
 }
 ```

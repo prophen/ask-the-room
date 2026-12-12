@@ -161,5 +161,6 @@ fixture with Vite on port 5175 and
 Production preparation, environment separation, owner provisioning, dependency
 assessment, validation and rollback: [issue #11 runbook](docs/issue-11-production.md).
 The hosted development smoke is at https://posh-toucan-669.convex.site.
-Production execution and its own acceptance checks still require approval;
-the development URL is not a production launch.
+The production frontend is deployed at https://beaming-pika-848.convex.site.
+Public evidence import, owner provisioning and full production acceptance remain
+pending; the build log is currently empty.

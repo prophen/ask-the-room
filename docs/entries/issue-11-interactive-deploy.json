@@ -1,0 +1,22 @@
+{
+  "phase": "deploy",
+  "feature": "Production CLI requires an interactive terminal",
+  "whoHitIt": "agent",
+  "task": "Execute the approved first production deployment.",
+  "whatTried": "Ran npm run deploy -- --spa with plain pipes after explicit approval.",
+  "error": "Cannot prompt for input in non-interactive terminals.",
+  "docsConsulted": [
+    "node_modules/@convex-dev/static-hosting/README.md"
+  ],
+  "docsAnswered": "partly",
+  "cause": "tooling-or-env",
+  "resolution": "Pending interactive retry.",
+  "reviewPacket": {
+    "whatHappened": "The deployment command exited before pushing backend code because its production confirmation could not read input.",
+    "evidence": [
+      "CLI named beaming-pika-848 and exited 1 at its production confirmation prompt."
+    ],
+    "interpretation": "The terminal mode prevented the CLI from receiving the already-authorized confirmation.",
+    "uncertainty": "No production code change was reported before this exit; the retry has not yet completed."
+  }
+}
