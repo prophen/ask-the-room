@@ -370,8 +370,8 @@ export function Home() {
             Ask the speaker a question, and upvote the ones you want answered
           </h1>
           <p>
-            Ask the Room is a live Q&A for talks. It is being built on Convex
-            with a coding agent, and only part of it works so far.
+            Ask the Room is a live Q&A for talks. Join with a code to ask and
+            upvote questions, or start a talk to manage questions as they arrive.
           </p>
         </div>
         <div className="margin" />
@@ -389,7 +389,7 @@ export function Home() {
         </div>
         <div className="margin">
           <p>
-            <strong>Works now</strong>
+            <strong>Built with Convex and a coding agent</strong>
           </p>
         </div>
       </section>

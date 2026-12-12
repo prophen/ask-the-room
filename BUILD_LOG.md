@@ -2233,3 +2233,14 @@ Source: [preserved input](docs/entries/speaker-draft-session.json); live entry: 
   }
 }
 ```
+
+
+## Pending publication — stale landing-page copy
+
+Local input: docs/entries/issue-11-landing-copy.json. Unreviewed; not part of the
+28-entry production import. Nikema reported that the landing page still said only
+part of the app worked. Production browser and src/App.tsx confirmed the old
+milestone wording. Interpretation: introductory copy was retained from an earlier
+milestone. The prepared correction describes joining/starting talks and replaces
+Works now with build provenance. Production publication remains pending approval.
+This copy correction does not establish successful production auth or Q&A acceptance.

@@ -1,14 +1,14 @@
 # Issue #11 — production release preparation
 
 Prepared December 11, 2026 (America/Los_Angeles). Backend and frontend deployed
-after explicit approval. Evidence import, owner provisioning and full production
+after explicit approval. Evidence import is verified; owner provisioning and full production
 acceptance remain pending; this is not yet a completed release.
 Issue: https://github.com/prophen/ask-the-room/issues/11.
 
 ## Targets and selected hosting
 
 MCP status in this worktree confirmed these targets. Production metadata initially reported no tables or functions. The approved
-backend/frontend deployment subsequently succeeded; no production data import,
+backend/frontend deployment subsequently succeeded; the public-only evidence import also completed after separate approval. No
 owner provisioning or environment-secret operation was executed.
 
 | Environment | Backend | Frontend | Status |
@@ -227,3 +227,31 @@ No production account, review decision or synthetic talk was created.
 Next approval: import the refreshed public-only buildLog archive into the empty
 production component, preserving decisions/history. Owner setup and synthetic
 production flow verification remain separately gated as described above.
+
+
+## Approved public evidence import
+
+Nikema explicitly approved importing the 28 entries, both existing approvals and
+all three history events. Before import, the archive matched the saved snapshot
+and fresh dev public queries exactly; production list/counts were empty.
+`convex import --deployment beaming-pika-848 --component buildLog` imported
+40 documents: 28 entries, three history events, nine counters. No replace/append
+flag, auth table, credential or account was included.
+
+Fresh paginated production reads matched every entry and history object, including
+IDs, creation times, current decisions, packet revisions, notes and provenance;
+counts matched exactly. Machine evidence: `issue-11-import-results.json`.
+The signed-out production browser now displays 28 entries and two reviewed.
+Production is now the authoritative review store. The committed snapshot's dev
+source identifies the cutover source; do not overwrite later production reviews
+with another dev import.
+
+During this work Nikema reported stale landing-page text saying only part of the
+app worked. Confirmed it in the production browser and source, and recorded
+`entries/issue-11-landing-copy.json` before editing. The introduction now describes
+joining/starting talks; the old Works now label is replaced with build provenance.
+The app build and existing Home Storybook accessibility/interaction check pass.
+This copy change is prepared locally, with production publication pending fresh
+approval. The finding remains local and unreviewed, pending authorization to add
+it to the production log; it is not included in the 28-entry import. The original
+input is preserved, and BUILD_LOG.md includes its pending-publication note.
