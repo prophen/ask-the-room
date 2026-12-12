@@ -164,5 +164,5 @@ The hosted development smoke is at https://posh-toucan-669.convex.site.
 The production frontend is deployed at https://beaming-pika-848.convex.site.
 The public build log contains 31 real findings and one labeled authorization
 test record, with review history preserved. Production owner setup and API checks
-passed; the phone/separate-browser acceptance result remains pending. See
+passed; Nikema reported all phone/separate-browser acceptance checks passed. See
 [production acceptance](docs/issue-11-acceptance.md).

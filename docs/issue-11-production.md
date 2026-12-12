@@ -289,3 +289,12 @@ passing owner browser sign-in/reload/sign-out/sign-in. See
 [issue-11-acceptance.md](issue-11-acceptance.md) for observed checks, test-driver
 failures, synthetic fixtures, cleanup and remaining phone/separate-browser result.
 This later evidence supersedes the earlier pending-owner status without erasing it.
+
+
+## Final production acceptance
+
+Nikema reported all phone/separate-browser checks passed for 67EVAL: submit/live
+updates, vote/unvote, answer/hide, close/reopen, draft preservation and voting while
+closed. Along with her owner lifecycle report and the agent's API checks, this
+completes issue #11 acceptance. See issue-11-acceptance.md for evidence classes and
+limits; no production VoiceOver, load-test or exhaustive security claim is made.

@@ -78,14 +78,16 @@ real finding approval was performed.
 
 ## Manual production Q&A
 
-Pending Nikema's response for 67EVAL: phone audience plus separate computer speaker,
-submit/live appearance, vote/unvote, answer/hide, close/reopen, draft preservation
-and voting while closed. Earlier issue #9 iPhone Comet/Safari/VoiceOver results
+Nikema reported all checks passed for 67EVAL: phone audience plus separate
+computer speaker, submission and live appearance, vote/unvote, answer/hide,
+close/reopen, draft preservation and voting while closed. These are user-reported
+production checks. Phone model, OS and browser versions were not collected; no
+new production VoiceOver test is claimed. Earlier issue #9 iPhone Comet/Safari/VoiceOver results
 remain user-reported dev acceptance; they are not relabeled as production tests.
 
 The uncontrolled-baseline caveat still applies. No npm publishing, case-study or
-video work was added. Issue #11 stays open until the production phone/separate-
-browser flow result is recorded.
+video work was added. The planned issue #11 production acceptance criteria are now satisfied with
+the evidence classes and limits above.
 
 
 ## Portable export and local checks
