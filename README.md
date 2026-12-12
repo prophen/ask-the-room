@@ -4,7 +4,7 @@ A live talk Q&A built on Convex with a coding agent, with meaningful snags logge
 
 ## Current milestone
 
-Implemented through issue #6: the reusable build log and owner review controls, Auth 2.1 speaker sign-in and talk creation/sharing, anonymous audience questions, and transactional vote toggles with optimistic ranking. Speaker moderation is next.
+Implemented through issue #10: the reusable build log and owner review history, speaker sign-in and sharing, audience questions/votes, moderation, scheduled closure, acceptance coverage, and a verified second-host component installation. See [reuse evidence and limits](docs/issue-10-evidence.md).
 
 Start locally (Node 22+):
 
@@ -69,8 +69,8 @@ The component owns its tables and mutations. `list` and `counts` are public read
 # Adds once; rerunning this inserts another entry.
 npm run log:add -- docs/entries/your-entry.json
 
-# Only after Nikema reviews the classification:
-npx convex run --component buildLog entries:markReviewed '{"id":"ENTRY_ID","reviewed":true}'
+# Record a finding review only after Nikema explicitly agrees:
+# Prefer the owner controls on /build-log; they save decision, note and history.
 
 npm run log:export
 ```
@@ -79,17 +79,17 @@ Entries always start with `reviewed: false`. Editing a resolution resets review.
 
 ## Reuse the component
 
-1. Copy `convex/components/buildLog/` into another Convex app.
-2. Import its `convex.config.ts` from the app config and call `app.use(buildLog)`.
-3. Run `npx convex dev` to generate types and install its isolated tables.
-4. Copy the read-only wrappers from `convex/buildLog.ts`, or call `components.buildLog.entries.*` from your own authorized backend functions.
-
-The component has no auth or environment dependencies. Keep write wrappers private or add application authorization if another app needs them. Publishing an npm package is out of scope.
+The component was copied into a minimal second app and exercised on a real,
+isolated local Convex backend. See [exact setup and current API](docs/build-log-reuse.md)
+and [recorded results and limits](docs/issue-10-evidence.md). The fixture regenerates
+both APIs and tests authorized host wrappers, string IDs, pagination, counters,
+packet revisions, and append-only decision history. Publishing an npm package is
+out of scope.
 
 ## Layout and evidence
 
 - `convex/components/buildLog/`: schema, validators, entry mutations, pagination, counters.
-- `convex/buildLog.ts`: public read-only wrappers.
+- `convex/buildLog.ts`: public reads and server-authorized owner responses.
 - `src/App.tsx`: home and build-log UI.
 - `convex/buildLog.test.ts`: component-boundary pagination, counts, and review behavior tests.
 - [Supplied plan, edited for publication](docs/demo-plan.md), [original prompt](docs/baseline-prompt.md), [experiment record](docs/experiment.md).
@@ -104,9 +104,9 @@ npx convex dev --once --typecheck-components
 
 ## Next
 
-Add server-authorized speaker moderation and intake controls. Scheduled close, production hosting, phone/browser verification, recording, and the evidence-based case study follow.
+Production hosting, recording, and the evidence-based case study remain separate work. User-reported iPhone Comet/Safari and Safari VoiceOver acceptance is recorded in [issue #9](docs/issue-9-acceptance.md); this reuse task did not repeat manual acceptance or alter the chosen design.
 
-The baseline is not a controlled AI-files-only experiment; see the experiment record. No docs issue or product bug is confirmed until human review. No external reports have been filed.
+The baseline is not a controlled AI-files-only experiment; see the experiment record. Unreviewed classifications remain provisional; human review means the account is clear and fair to publish, not an independent technical audit. No external reports have been filed.
 
 ## Reviewing a finding
 

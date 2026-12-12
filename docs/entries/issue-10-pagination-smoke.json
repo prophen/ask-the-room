@@ -1,0 +1,23 @@
+{
+  "phase": "tests",
+  "feature": "Reuse smoke pagination completion assumption",
+  "whoHitIt": "agent",
+  "task": "Verify pagination in the real local second host.",
+  "whatTried": "Assumed the second one-item page of two records must have isDone=true.",
+  "error": "The real backend returned isDone=false on that page; the smoke assertion failed.",
+  "docsConsulted": [
+    "node_modules/convex/docs/components/using.mdx"
+  ],
+  "docsAnswered": "partly",
+  "cause": "other",
+  "resolution": "Not yet validated; follow continueCursor until isDone instead of predicting the final page.",
+  "reviewPacket": {
+    "whatHappened": "The first real pagination check failed on the smoke driver\u2019s completion assumption.",
+    "evidence": [
+      "node examples/build-log-host/smoke.mjs failed at assert.equal(second.isDone, true): false !== true.",
+      "Two synthetic records had been added to the fresh local component."
+    ],
+    "interpretation": "The driver inferred completion from the number of records instead of following the returned pagination contract.",
+    "uncertainty": "The response alone does not establish why this backend needs a further page or how often it occurs."
+  }
+}

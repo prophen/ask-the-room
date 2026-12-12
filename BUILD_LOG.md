@@ -1,6 +1,174 @@
 # Build log
 
-Exported 2026-12-12T04:14:12.298Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-12T04:41:13.727Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Reuse smoke pagination completion assumption
+
+- Entry: j978v0ceqpj6gyhp6qj603yqjs8kyyke
+- At: 2026-12-12T04:41:11.951Z
+- Phase: tests
+- Cause: other
+- Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
+- Docs answered: partly
+
+**Task:** Verify pagination in the real local second host.
+
+**First attempt:** Assumed the second one-item page of two records must have isDone=true.
+
+### Review packet
+
+**What happened:** The first real pagination check failed on the smoke driver’s completion assumption.
+
+**Evidence:**
+
+- node examples/build-log-host/smoke.mjs failed at assert.equal(second.isDone, true): false !== true.
+- Two synthetic records had been added to the fresh local component.
+
+**Proposed interpretation:** The driver inferred completion from the number of records instead of following the returned pagination contract.
+
+**What’s uncertain:** The response alone does not establish why this backend needs a further page or how often it occurs.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> The real backend returned isDone=false on that page; the smoke assertion failed.
+
+**Resolution:** Changed the smoke driver to follow continueCursor until isDone for entries and history. On a fresh local backend, it returned exactly two unique entries and all four initial history events; the complete smoke passed.
+
+**Evidence:** docs/issue-10-reuse-results.json; docs/issue-10-evidence.md; scripts/verify-build-log-export.mjs. No real finding approved.
+
+**Docs consulted:**
+
+- node_modules/convex/docs/components/using.mdx
+
+## Component ID exception missing from expert skill
+
+- Entry: j970jm8z07bj91w1vnjc1z3n2d8kywqd
+- At: 2026-12-12T04:41:09.552Z
+- Phase: setup
+- Cause: docs-unclear
+- Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
+- Docs answered: partly
+
+**Task:** Document the current component ID boundary for reuse.
+
+**First attempt:** Read convex-expert rules and the installed component authoring guide before writing the second host.
+
+### Review packet
+
+**What happened:** The general skill rule omits an exception that the installed component guide explicitly requires.
+
+**Evidence:**
+
+- .agents/skills/convex-expert/SKILL.md: v.id(tableName) for IDs, never v.string().
+- node_modules/convex/docs/components/authoring.mdx, Id types and validation: component IDs become strings; v.id cannot represent another component table.
+
+**Proposed interpretation:** The skill rule needs a component-boundary exception. The version-matched guide takes precedence here.
+
+**What’s uncertain:** This is a comparison of the installed instructions, not proof of an upstream defect or that it caused earlier implementation mistakes.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Expert skill says v.id(tableName) for IDs, never v.string(); authoring docs require string IDs across component boundaries.
+
+**Resolution:** Followed installed authoring docs: string IDs in host validators, typed IDs inside component storage. The copied component generated fresh APIs, passed component typechecking and the real local host smoke. Documented the exception in docs/build-log-reuse.md; installed skill source remains unchanged.
+
+**Evidence:** docs/issue-10-reuse-results.json; docs/issue-10-evidence.md; scripts/verify-build-log-export.mjs. No real finding approved.
+
+**Docs consulted:**
+
+- node_modules/convex/docs/components/authoring.mdx
+
+## Reuse smoke CLI null output
+
+- Entry: j97a4aakf6v24pfdpnvbxncswx8kyrze
+- At: 2026-12-12T04:41:07.542Z
+- Phase: tests
+- Cause: other
+- Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
+- Docs answered: partly
+
+**Task:** Exercise the copied component through the local host wrapper.
+
+**First attempt:** Parsed every successful convex run stdout as JSON, including a mutation returning null.
+
+### Review packet
+
+**What happened:** The smoke driver stopped after owner provisioning because it tried to JSON-parse empty CLI output.
+
+**Evidence:**
+
+- Initial node examples/build-log-host/smoke.mjs: anonymous/non-owner add rejection passed, then JSON.parse failed at log:provision.
+- The execFileSync command succeeded; its captured stdout was empty.
+
+**Proposed interpretation:** The test driver assumed that every CLI success prints a JSON value. This is a driver assumption failure, not an observed component failure.
+
+**What’s uncertain:** Only this null-returning command was observed; no general CLI output contract is inferred.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> SyntaxError: Unexpected end of JSON input after log:provision returned successfully with empty stdout.
+
+**Resolution:** Handled empty successful CLI stdout as null. The real local second-host smoke completed all checks, including the provisioning and null-returning review/correction/resolution mutations.
+
+**Evidence:** docs/issue-10-reuse-results.json; docs/issue-10-evidence.md; scripts/verify-build-log-export.mjs. No real finding approved.
+
+**Docs consulted:**
+
+- node_modules/convex/docs/components/authoring.mdx
+
+## MCP deployment selection in a prepared worktree
+
+- Entry: j970w716a0je4vt77g2wfextcn8kzbn1
+- At: 2026-12-12T04:36:46.242Z
+- Phase: setup
+- Cause: tooling-or-env
+- Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
+- Docs answered: yes
+
+**Task:** Verify the configured Convex MCP tools on the issue-10 worktree.
+
+**First attempt:** Called mcp__convex status with the prepared worktree projectDir before configuring its ignored environment file.
+
+### Review packet
+
+**What happened:** The MCP status tool executed but could not select a deployment for this fresh worktree.
+
+**Evidence:**
+
+- Initial mcp__convex status returned the missing CONVEX_DEPLOYMENT error.
+- The worktree had no .env.local file.
+
+**Proposed interpretation:** The missing worktree configuration explains this selection failure; it does not show that the MCP server is unavailable.
+
+**What’s uncertain:** Other MCP calls have not yet been exercised. No production access is being tested.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> No CONVEX_DEPLOYMENT set, run `npx convex dev` to configure a Convex project
+
+**Resolution:** Configured this worktree with the known development deployment. MCP status then selected posh-toucan-669; run successfully read buildLog:list and buildLog:counts, and functionSpec returned metadata. Production tools were not exercised.
+
+**Evidence:** docs/issue-10-reuse-results.json; docs/issue-10-evidence.md; scripts/verify-build-log-export.mjs. No real finding approved.
+
+**Docs consulted:**
+
+- .agents/skills/convex-deploy-guard/SKILL.md
 
 ## VoiceOver submission confirmation
 
@@ -9,6 +177,8 @@ Exported 2026-12-12T04:14:12.298Z. Cause classifications are provisional until r
 - Phase: ui
 - Cause: other
 - Reviewed: false
+- Packet revision: 2
+- Who hit it: me
 - Docs answered: partly
 
 **Task:** Finish physical iPhone Safari VoiceOver acceptance.
@@ -49,6 +219,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: ui
 - Cause: other
 - Reviewed: false
+- Packet revision: 2
+- Who hit it: me
 - Docs answered: did-not-look
 
 **Task:** Run physical iPhone Comet acceptance checks.
@@ -85,6 +257,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: schema
 - Cause: other
 - Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
 - Docs answered: partly
 
 **Task:** Expose paginated review history through the host app.
@@ -127,6 +301,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: ui
 - Cause: other
 - Reviewed: false
+- Packet revision: 1
+- Who hit it: me
 - Docs answered: did-not-look
 
 **Task:** Keep the path from explanation request to final review visible.
@@ -164,6 +340,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: ui
 - Cause: other
 - Reviewed: true
+- Packet revision: 1
+- Who hit it: agent
 - Docs answered: partly
 
 **Task:** Correct the two closed-state snapshots denied by Nikema on Chromatic build 13.
@@ -222,6 +400,8 @@ Note: (none)
 - Phase: tests
 - Cause: other
 - Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
 - Docs answered: did-not-look
 
 **Task:** Investigate PR19 failing Chromatic check and make its sharing fixture deterministic.
@@ -259,6 +439,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: ui
 - Cause: other
 - Reviewed: false
+- Packet revision: 1
+- Who hit it: me
 - Docs answered: did-not-look
 
 **Task:** Review the closed audience state in Chromatic.
@@ -296,6 +478,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: tests
 - Cause: other
 - Reviewed: false
+- Packet revision: 0
+- Who hit it: agent
 - Docs answered: partly
 
 **Task:** Investigate Chromatic’s unstable-test warning on PR18.
@@ -332,6 +516,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: ui
 - Cause: other
 - Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
 - Docs answered: did-not-look
 
 **Task:** Show the closed audience state accurately in Storybook.
@@ -364,6 +550,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: ui
 - Cause: other
 - Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
 - Docs answered: did-not-look
 
 **Task:** Check owner review controls while a packet changes during a save.
@@ -399,6 +587,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: tests
 - Cause: other
 - Reviewed: false
+- Packet revision: 2
+- Who hit it: agent
 - Docs answered: did-not-look
 
 **Task:** Exercise an obsolete job after a replacement deadline.
@@ -436,6 +626,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: ui
 - Cause: other
 - Reviewed: false
+- Packet revision: 2
+- Who hit it: agent
 - Docs answered: did-not-look
 
 **Task:** Interpret a speaker’s local closing time without silently changing it.
@@ -473,6 +665,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: ui
 - Cause: other
 - Reviewed: false
+- Packet revision: 4
+- Who hit it: agent
 - Docs answered: did-not-look
 
 **Task:** Preserve working Storybook/Chromatic checks while adding voting.
@@ -512,6 +706,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: ui
 - Cause: other
 - Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
 - Docs answered: did-not-look
 
 **Task:** Show the selected vote using the Margin blue accent.
@@ -548,6 +744,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: ui
 - Cause: other
 - Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
 - Docs answered: did-not-look
 
 **Task:** Make the vote toggle accessible while showing its selected state.
@@ -584,6 +782,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: ui
 - Cause: other
 - Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
 - Docs answered: did-not-look
 
 **Task:** Keep anonymous audience identity consistent across tabs in one browser profile.
@@ -617,6 +817,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: ui
 - Cause: other
 - Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
 - Docs answered: did-not-look
 
 **Task:** Preserve the talk title when creation or authentication fails.
@@ -651,6 +853,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: tests
 - Cause: tooling-or-env
 - Reviewed: false
+- Packet revision: 4
+- Who hit it: agent
 - Docs answered: yes
 
 **Task:** Diagnose the failing chromatic job on PR #2.
@@ -696,6 +900,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: tests
 - Cause: tooling-or-env
 - Reviewed: false
+- Packet revision: 2
+- Who hit it: agent
 - Docs answered: did-not-look
 
 **Task:** Test signed-in owner permissions using the real Convex Auth components in convex-test.
@@ -732,6 +938,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: functions
 - Cause: other
 - Reviewed: false
+- Packet revision: 0
+- Who hit it: agent
 - Docs answered: partly
 
 **Task:** Implement entry review and cause counters.
@@ -776,6 +984,8 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Phase: setup
 - Cause: docs-outdated
 - Reviewed: true
+- Packet revision: 0
+- Who hit it: agent
 - Docs answered: yes
 
 **Task:** Choose pagination for the reusable build-log component.
@@ -824,3 +1034,968 @@ Note: (none)
 **Docs consulted:**
 
 - https://docs.convex.dev/components/authoring
+
+## Original inputs and later corrections
+
+Original files remain unchanged. The differences below compare recorded inputs with this export; they do not establish the dates or authors of edits. Review history records decisions, not a complete packet-edit audit trail.
+
+### docs/entries/001-pagination-guidance.json
+
+Source: [preserved input](docs/entries/001-pagination-guidance.json); live entry: j974hx5df06mkz072swf05jcth8kxq9m. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Pending: implement the version-matched built-in pagination path and verify it against the dev backend.",
+  "current": "Verified on the Convex 1.51.2 dev deployment: app-wrapper pagination returned distinct cursor pages, cause filtering worked, and the component-boundary unit tests passed. Used built-in paginate with usePaginatedQuery. Browser rendering remains unverified."
+}
+```
+
+### docs/entries/002-explicit-table-ids.json
+
+Source: [preserved input](docs/entries/002-explicit-table-ids.json); live entry: j971qwvszejfcccgyktstved2d8kw7v7. matched by feature and task.
+
+**cause** (original → current):
+
+```json
+{
+  "field": "cause",
+  "original": "agent-ignored-docs",
+  "current": "other"
+}
+```
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Pending: include explicit table names and rerun lint and backend validation.",
+  "current": "Added explicit table names to all three patch calls. npm run lint and backend deployment with component typechecking passed."
+}
+```
+
+### docs/entries/003-auth-test-issuer.json
+
+Source: [preserved input](docs/entries/003-auth-test-issuer.json); live entry: j97bqgr1axn8vkn5bm3s74sg1x8kwy0z. matched by feature and task.
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The local auth test stopped before it could test owner permissions because it lacked a URL the deployed backend normally supplies.",
+    "evidence": [
+      "The first full auth test failed with the missing CONVEX_CLOUD_URL error. The six existing component tests passed.",
+      "After supplying the issuer URL, the test failed loading password-hash-wasm/rust/pkg/argon2id/argon2id_bg.wasm. The deployed auth components had already installed successfully.",
+      "The final seven-test run passed using real auth-core session lookup, owner assignment, decision persistence, revision checks, and sign-out revocation. Password hashing is outside that final local test.",
+      "The owner-provisioning command successfully exercised real sign-up, password sign-in, owner lookup, and sign-out revocation on the dev backend. No finding was marked reviewed. Browser form interaction and reload persistence have not been verified."
+    ],
+    "interpretation": "A test-environment setup omission, not evidence of a deployed sign-in failure.",
+    "uncertainty": "The local WASM import issue is unresolved; custom loader attempts did not fix it and were removed. This test proves review authorization with auth-core sessions, not the password hashing path. We have not established whether testing docs cover these requirements."
+  },
+  "current": {
+    "evidence": [
+      "The first full auth test failed with the missing CONVEX_CLOUD_URL error. The six existing component tests passed.",
+      "After supplying the issuer URL, the test failed loading password-hash-wasm/rust/pkg/argon2id/argon2id_bg.wasm. The deployed auth components had already installed successfully.",
+      "The final seven-test run passed using real auth-core session lookup, owner assignment, decision persistence, revision checks, and sign-out revocation. Password hashing is outside that final local test.",
+      "The owner-provisioning command successfully exercised real sign-up, password sign-in, owner lookup, and sign-out revocation on the dev backend. No finding was marked reviewed. Browser form interaction and reload persistence have not been verified."
+    ],
+    "interpretation": "A test-environment setup omission, not evidence of a deployed sign-in failure.",
+    "uncertainty": "The local WASM import issue is unresolved; custom loader attempts did not fix it and were removed. This test proves review authorization with auth-core sessions, not the password hashing path. We have not established whether testing docs cover these requirements.",
+    "whatHappened": "The local auth test stopped before it could test owner permissions because it lacked a URL the deployed backend normally supplies."
+  }
+}
+```
+
+### docs/entries/004-chromatic-exit-status.json
+
+Source: [preserved input](docs/entries/004-chromatic-exit-status.json); live entry: j979gxvc1j022nq073wfk4whx18kw0hf. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Investigation in progress. The exact local command skipped the already accepted build; a forced local rebuild is running before any configuration change.",
+  "current": "Observed hosted resolution in later build 4 (803fb23): GitHub Actions chromatic job passed, 10 stories/40 snapshots, no changes; UI Tests reports 20 tests unchanged. Original run 48713909880 remains failed at attempt 1, so this is later-run validation, not a retry claim. exitZeroOnChanges=false is preserved. No new baseline acceptance performed."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The publishing job stayed red even though Chromatic reported the changes accepted and its UI Tests check was green.",
+    "evidence": [
+      "GitHub Actions run 48713909880, job 149743627865: build and upload succeeded; final output was '20 changes accepted' followed by exit code 1.",
+      "PR #2 at commit 525d16a: UI Tests success, '20 visual and accessibility changes accepted as baselines'; accessibility and Storybook Publish also passed.",
+      "Local npm run chromatic -- --ci skipped the accepted build and exited 0 before any edits.",
+      "Chromatic configuration reference documents exitZeroOnChanges=false as exiting 1 on detected visual changes, and true as returning 0 without accepting changes."
+    ],
+    "interpretation": "The CLI's change-detection exit policy conflicts with using Chromatic's separately reported review status as the review gate. The observed job failure is not evidence of a Storybook build or accessibility-test error.",
+    "uncertainty": "The original changes and acceptance event have not been reproduced locally. We have not established why the twenty baselines changed or who accepted them. A fresh rebuild cannot recreate the earlier baseline state."
+  },
+  "current": {
+    "evidence": [
+      "GitHub Actions run 48713909880, job 149743627865: build and upload succeeded; final output was '20 changes accepted' followed by exit code 1.",
+      "PR #2 at commit 525d16a: UI Tests success, '20 visual and accessibility changes accepted as baselines'; accessibility and Storybook Publish also passed.",
+      "Local npm run chromatic -- --ci skipped the accepted build and exited 0 before any edits.",
+      "Chromatic configuration reference documents exitZeroOnChanges=false as exiting 1 on detected visual changes, and true as returning 0 without accepting changes.",
+      "Before any configuration edits, npm run chromatic -- --ci --force-rebuild completed build 3 with exit 0, no changes, ten stories and forty snapshots.",
+      "Issue #9 checked original run 48713909880: attempt 1 remains failed (525d16a).",
+      "https://github.com/prophen/ask-the-room/actions/runs/48714776651/job/149746499146: later hosted build 4 at 803fb23 completed 10 stories/40 snapshots with no changes and exit 0; PR2 UI Tests reports 20 tests unchanged."
+    ],
+    "interpretation": "The failed job reflects change detection in build 2 under exitZeroOnChanges=false. The accepted baseline now passes a forced rebuild without code changes. The evidence supports retrying the stale job, not suppressing future change-detection failures.",
+    "uncertainty": "The original changes and acceptance event could not be reproduced against the accepted baseline. We have not established why the twenty baselines changed or who accepted them. Original run attempt 1 remains failed; the successful hosted build 4 is a later commit/run, not a retry of that exact job. Baseline acceptance alone does not establish accessibility quality.",
+    "whatHappened": "The publishing job stayed red even though Chromatic reported the changes accepted and its UI Tests check was green."
+  }
+}
+```
+
+### docs/entries/audience-identity-race.json
+
+Source: [preserved input](docs/entries/audience-identity-race.json); live entry: j977yb1es4d9ntgd16wnv26k158kwfwj. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Pending validation.",
+  "current": "Initialization uses Web Locks where supported; every submission rereads the current stored identity. A browser story verifies changed storage identity is used rather than the mount-time value. A live Chromium check opened same-context tabs concurrently and observed matching IDs, with a distinct ID in a separate context."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Scoped code review found that concurrent first-open tabs could retain different generated IDs.",
+    "evidence": [
+      "src/audienceIdentity.ts read/create/write sequence had no coordination.",
+      "src/Audience.tsx retained the initial ID in useState for every submission.",
+      "Independent reviewer identified the interleaving; no concurrent browser reproduction was performed before the fix."
+    ],
+    "interpretation": "Client initialization and cached identity could diverge from the final shared storage value. This is an application-level race, not an established Convex problem.",
+    "uncertainty": "Frequency and actual concurrent first-open behavior have not been measured. Browser IDs are not authenticated identities."
+  },
+  "current": {
+    "evidence": [
+      "src/audienceIdentity.ts read/create/write sequence had no coordination.",
+      "src/Audience.tsx retained the initial ID in useState for every submission.",
+      "Independent reviewer identified the interleaving; no concurrent browser reproduction was performed before the fix."
+    ],
+    "interpretation": "Client initialization and cached identity could diverge from the final shared storage value. This is an application-level race, not an established Convex problem.",
+    "uncertainty": "Frequency and actual concurrent first-open behavior have not been measured. Browser IDs are not authenticated identities.",
+    "whatHappened": "Scoped code review found that concurrent first-open tabs could retain different generated IDs."
+  }
+}
+```
+
+### docs/entries/closed-story-layout.json
+
+Source: [preserved input](docs/entries/closed-story-layout.json); live entry: j97fhyj0n25xramcwm48hc33eh8kwrqg. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Pending validation.",
+  "current": "The shared decorator now owns the single row and margin and derives its closed styling from open=false. Closed uses the normal AskForm instead of nesting a page layout. A story asserts one row, one margin and disabled submission. All 24 Storybook tests, lint and static build pass; desktop visual inspection and 375px DOM checks confirm one margin, a 335px textarea and no horizontal overflow."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Nikema’s Chromatic screenshot showed a squeezed ask form and two dark margins in Questions/Closed at 1280px.",
+    "evidence": [
+      "User-provided screenshot of Chromatic build 17, Questions/Closed, 1280px.",
+      "src/Audience.stories.tsx meta decorator renders row, record and margin; Closed.render nests another row, record and margin inside it."
+    ],
+    "interpretation": "The fixture duplicated the page layout. This is a Storybook composition error; the real TalkPage uses one layout.",
+    "uncertainty": "The separate Home/Default instability is still being investigated and is not established as related."
+  },
+  "current": {
+    "evidence": [
+      "User-provided screenshot of Chromatic build 17, Questions/Closed, 1280px.",
+      "src/Audience.stories.tsx meta decorator renders row, record and margin; Closed.render nests another row, record and margin inside it."
+    ],
+    "interpretation": "The fixture duplicated the page layout. This is a Storybook composition error; the real TalkPage uses one layout.",
+    "uncertainty": "The separate Home/Default instability is still being investigated and is not established as related.",
+    "whatHappened": "Nikema’s Chromatic screenshot showed a squeezed ask form and two dark margins in Questions/Closed at 1280px."
+  }
+}
+```
+
+### docs/entries/home-mobile-instability.json
+
+Source: [preserved input](docs/entries/home-mobile-instability.json); live entry: j972pzs78at0nehzv0xt22j9tx8kw5t6. matched by feature and task.
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Build 17 auto-ignored Home/Default at 375px as unstable. This is separate from the fixed storage-error interaction and Closed-story nesting.",
+    "evidence": [
+      "https://www.chromatic.com/test?appId=6b1b73f36de237ade34ff4b2&id=6b1b93c2307019443d2d7411: unstable, 375px, auto-ignored.",
+      "Build17 linked Playwright trace: first screenshot clip height 1195 at 1.4s; final measurement height 1194 at 1.9s.",
+      "Local static Home story at 375px after document.fonts.ready: three reloads each returned body/shell height 1194.0625 and scrollHeight 1194.",
+      "Storybook loads Public Sans and Source Serif 4 from Google Fonts. The hosted trace shows a font request and later stylesheet request; timing alone does not establish causation."
+    ],
+    "interpretation": "The capture dimensions differ by one pixel. Fractional layout rounding or resource timing are possible explanations, not established causes. The prior claim that only baseline review remained was incomplete.",
+    "uncertainty": "No repeated local variation was observed. Exact differing pixels and the cause of the hosted change have not been established. Do not treat the warning as fixed."
+  },
+  "current": {
+    "evidence": [
+      "https://www.chromatic.com/test?appId=6b1b73f36de237ade34ff4b2&id=6b1b93c2307019443d2d7411: unstable, 375px, auto-ignored.",
+      "Build17 linked Playwright trace: first screenshot clip height 1195 at 1.4s; final measurement height 1194 at 1.9s.",
+      "Local static Home story at 375px after document.fonts.ready: three reloads each returned body/shell height 1194.0625 and scrollHeight 1194.",
+      "Storybook loads Public Sans and Source Serif 4 from Google Fonts. The hosted trace shows a font request and later stylesheet request; timing alone does not establish causation."
+    ],
+    "interpretation": "The capture dimensions differ by one pixel. Fractional layout rounding or resource timing are possible explanations, not established causes. The prior claim that only baseline review remained was incomplete.",
+    "uncertainty": "No repeated local variation was observed. Exact differing pixels and the cause of the hosted change have not been established. Do not treat the warning as fixed.",
+    "whatHappened": "Build 17 auto-ignored Home/Default at 375px as unstable. This is separate from the fixed storage-error interaction and Closed-story nesting."
+  }
+}
+```
+
+### docs/entries/issue-10-id-guidance.json
+
+Source: [preserved input](docs/entries/issue-10-id-guidance.json); live entry: j970jm8z07bj91w1vnjc1z3n2d8kywqd. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Not yet validated.",
+  "current": "Followed installed authoring docs: string IDs in host validators, typed IDs inside component storage. The copied component generated fresh APIs, passed component typechecking and the real local host smoke. Documented the exception in docs/build-log-reuse.md; installed skill source remains unchanged."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The general skill rule omits an exception that the installed component guide explicitly requires.",
+    "evidence": [
+      ".agents/skills/convex-expert/SKILL.md: v.id(tableName) for IDs, never v.string().",
+      "node_modules/convex/docs/components/authoring.mdx, Id types and validation: component IDs become strings; v.id cannot represent another component table."
+    ],
+    "interpretation": "The skill rule needs a component-boundary exception. The version-matched guide takes precedence here.",
+    "uncertainty": "This is a comparison of the installed instructions, not proof of an upstream defect or that it caused earlier implementation mistakes."
+  },
+  "current": {
+    "evidence": [
+      ".agents/skills/convex-expert/SKILL.md: v.id(tableName) for IDs, never v.string().",
+      "node_modules/convex/docs/components/authoring.mdx, Id types and validation: component IDs become strings; v.id cannot represent another component table."
+    ],
+    "interpretation": "The skill rule needs a component-boundary exception. The version-matched guide takes precedence here.",
+    "uncertainty": "This is a comparison of the installed instructions, not proof of an upstream defect or that it caused earlier implementation mistakes.",
+    "whatHappened": "The general skill rule omits an exception that the installed component guide explicitly requires."
+  }
+}
+```
+
+### docs/entries/issue-10-mcp-selection.json
+
+Source: [preserved input](docs/entries/issue-10-mcp-selection.json); live entry: j970w716a0je4vt77g2wfextcn8kzbn1. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Not resolved yet; configure only the already identified development deployment and retry status.",
+  "current": "Configured this worktree with the known development deployment. MCP status then selected posh-toucan-669; run successfully read buildLog:list and buildLog:counts, and functionSpec returned metadata. Production tools were not exercised."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The MCP status tool executed but could not select a deployment for this fresh worktree.",
+    "evidence": [
+      "Initial mcp__convex status returned the missing CONVEX_DEPLOYMENT error.",
+      "The worktree had no .env.local file."
+    ],
+    "interpretation": "The missing worktree configuration explains this selection failure; it does not show that the MCP server is unavailable.",
+    "uncertainty": "Other MCP calls have not yet been exercised. No production access is being tested."
+  },
+  "current": {
+    "evidence": [
+      "Initial mcp__convex status returned the missing CONVEX_DEPLOYMENT error.",
+      "The worktree had no .env.local file."
+    ],
+    "interpretation": "The missing worktree configuration explains this selection failure; it does not show that the MCP server is unavailable.",
+    "uncertainty": "Other MCP calls have not yet been exercised. No production access is being tested.",
+    "whatHappened": "The MCP status tool executed but could not select a deployment for this fresh worktree."
+  }
+}
+```
+
+### docs/entries/issue-10-pagination-smoke.json
+
+Source: [preserved input](docs/entries/issue-10-pagination-smoke.json); live entry: j978v0ceqpj6gyhp6qj603yqjs8kyyke. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Not yet validated; follow continueCursor until isDone instead of predicting the final page.",
+  "current": "Changed the smoke driver to follow continueCursor until isDone for entries and history. On a fresh local backend, it returned exactly two unique entries and all four initial history events; the complete smoke passed."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The first real pagination check failed on the smoke driver’s completion assumption.",
+    "evidence": [
+      "node examples/build-log-host/smoke.mjs failed at assert.equal(second.isDone, true): false !== true.",
+      "Two synthetic records had been added to the fresh local component."
+    ],
+    "interpretation": "The driver inferred completion from the number of records instead of following the returned pagination contract.",
+    "uncertainty": "The response alone does not establish why this backend needs a further page or how often it occurs."
+  },
+  "current": {
+    "evidence": [
+      "node examples/build-log-host/smoke.mjs failed at assert.equal(second.isDone, true): false !== true.",
+      "Two synthetic records had been added to the fresh local component."
+    ],
+    "interpretation": "The driver inferred completion from the number of records instead of following the returned pagination contract.",
+    "uncertainty": "The response alone does not establish why this backend needs a further page or how often it occurs.",
+    "whatHappened": "The first real pagination check failed on the smoke driver’s completion assumption."
+  }
+}
+```
+
+### docs/entries/issue-10-reuse-cli.json
+
+Source: [preserved input](docs/entries/issue-10-reuse-cli.json); live entry: j97a4aakf6v24pfdpnvbxncswx8kyrze. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Not yet validated.",
+  "current": "Handled empty successful CLI stdout as null. The real local second-host smoke completed all checks, including the provisioning and null-returning review/correction/resolution mutations."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The smoke driver stopped after owner provisioning because it tried to JSON-parse empty CLI output.",
+    "evidence": [
+      "Initial node examples/build-log-host/smoke.mjs: anonymous/non-owner add rejection passed, then JSON.parse failed at log:provision.",
+      "The execFileSync command succeeded; its captured stdout was empty."
+    ],
+    "interpretation": "The test driver assumed that every CLI success prints a JSON value. This is a driver assumption failure, not an observed component failure.",
+    "uncertainty": "Only this null-returning command was observed; no general CLI output contract is inferred."
+  },
+  "current": {
+    "evidence": [
+      "Initial node examples/build-log-host/smoke.mjs: anonymous/non-owner add rejection passed, then JSON.parse failed at log:provision.",
+      "The execFileSync command succeeded; its captured stdout was empty."
+    ],
+    "interpretation": "The test driver assumed that every CLI success prints a JSON value. This is a driver assumption failure, not an observed component failure.",
+    "uncertainty": "Only this null-returning command was observed; no general CLI output contract is inferred.",
+    "whatHappened": "The smoke driver stopped after owner provisioning because it tried to JSON-parse empty CLI output."
+  }
+}
+```
+
+### docs/entries/issue-6-closed-story-layout.json
+
+Source: [preserved input](docs/entries/issue-6-closed-story-layout.json); live entry: j973anjm8kzeef1fjd6r75a7018kw8ap. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Unresolved; remove the nested layout and apply closed styling to the shared wrapper.",
+  "current": "Removed the nested Closed row. The shared decorator now applies closed styling and status text when open=false. Headless Chromium at 1280px and 375px confirmed one row, one margin, no nested row, disabled submit, and no overflow; textarea widths were 716px and 335px. 28 story tests, lint and static Storybook build passed. Human visual approval remains outstanding; denial was not changed."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Nikema denied the closed audience story. Its form was compressed into a nested column with a separate dark Questions closed block beside it and another large dark margin outside.",
+    "evidence": [
+      "User-provided IMG_2138.png shows Questions:Closed, build 12, 1280px.",
+      "src/Audience.stories.tsx: the shared decorator creates row/record/margin; Closed creates another row/record/margin inside that record.",
+      "PR19 UI Tests reports one visual and accessibility change denied."
+    ],
+    "interpretation": "The story duplicated the page layout. The nested grid narrowed the form and duplicated the margin. The inspected production audience wrapper is not part of this story composition.",
+    "uncertainty": "The user stated the denial without describing every concern. Fixing the demonstrated nesting does not establish their visual acceptance or validate all production layouts."
+  },
+  "current": {
+    "evidence": [
+      "User-provided IMG_2138.png shows Questions:Closed, build 12, 1280px.",
+      "src/Audience.stories.tsx: the shared decorator creates row/record/margin; Closed creates another row/record/margin inside that record.",
+      "PR19 UI Tests reports one visual and accessibility change denied."
+    ],
+    "interpretation": "The story duplicated the page layout. The nested grid narrowed the form and duplicated the margin. The inspected production audience wrapper is not part of this story composition.",
+    "uncertainty": "The user stated the denial without describing every concern. Fixing the demonstrated nesting does not establish their visual acceptance or validate all production layouts.",
+    "whatHappened": "Nikema denied the closed audience story. Its form was compressed into a nested column with a separate dark Questions closed block beside it and another large dark margin outside."
+  }
+}
+```
+
+### docs/entries/issue-6-hosted-story.json
+
+Source: [preserved input](docs/entries/issue-6-hosted-story.json); live entry: j97dkt0e5da9d95jm4f9r5hb1s8kwmsz. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Unresolved; wait for the asynchronous alert before asserting its text.",
+  "current": "Issue #6 previously validated the async wait in hosted build 12. PR #18 now has the same focused findByRole wait: its unchanged static build reproduced the missing-alert interaction error at 375px and 1280px; rebuilt static stories finish without errors at both widths after the change. All 24 local Storybook tests, lint and static build pass. New hosted confirmation for PR #18 remains pending; no visual baselines accepted."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The predecessor PR failed two hosted interaction captures of Storage Unavailable while the local suite passed.",
+    "evidence": [
+      "https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209: Failed interaction tests Questions > Storage Unavailable at both widths.",
+      "src/Audience.stories.tsx uses getByRole(alert) immediately; src/Audience.tsx resolves getIdentity asynchronously.",
+      "Local npm run test:a11y passed all 28 stories during issue #6."
+    ],
+    "interpretation": "An immediate lookup can run before the asynchronous error appears. Waiting for the alert addresses that race; the CI log does not include the underlying assertion error, so this is a proposed cause.",
+    "uncertainty": "Hosted rerun has not yet confirmed the cause or resolution. Visual changes also need human review; they are separate from interaction errors."
+  },
+  "current": {
+    "evidence": [
+      "https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209: Failed interaction tests Questions > Storage Unavailable at both widths.",
+      "src/Audience.stories.tsx uses getByRole(alert) immediately; src/Audience.tsx resolves getIdentity asynchronously.",
+      "Local npm run test:a11y passed all 28 stories during issue #6.",
+      "https://github.com/prophen/ask-the-room/actions/runs/48719422152/job/149761871034: Chromatic build 12 completed 28 stories/112 snapshots; only 38 baseline changes need review, no failed interaction tests reported.",
+      "PR18 branch 0c3fc7f local npm run test:a11y passed 10 audience stories. Serving npm run build-storybook output and opening StorageUnavailable in Playwright at 375px and 1280px reproduced TestingLibraryElementError: Unable to find an accessible element with the role alert; captured DOM still showed Preparing your browser identity. The alert appeared afterward."
+    ],
+    "interpretation": "The built story immediately queries an alert before asynchronous browser identity initialization has rejected and rendered the error state. This timing race is now reproduced locally in the static build at both hosted widths; awaiting the alert addresses it.",
+    "uncertainty": "The hosted job log omits the assertion stack. Local static reproduction matches the failing story and widths; it does not prove every hosted failure had the identical cause. Visual baselines still require Nikema’s review.",
+    "whatHappened": "The predecessor PR failed two hosted interaction captures of Storage Unavailable while the local suite passed."
+  }
+}
+```
+
+### docs/entries/issue-6-vote-contrast.json
+
+Source: [preserved input](docs/entries/issue-6-vote-contrast.json); live entry: j97b6xkx2yjjcrc43y0jpph9058kwas3. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Unresolved; change selected background to blue with white text and rerun axe.",
+  "current": "Changed selected button to white text on the blue background. The Selected story passed axe in the 28-story Chromium accessibility/interaction rerun. No full assistive-technology audit performed."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The selected vote story failed the automated contrast check.",
+    "evidence": [
+      "npm run test:a11y: 27 passed, Selected failed with 2.34:1 contrast.",
+      "src/index.css initially set only color and border-color on .vote-control .voted."
+    ],
+    "interpretation": "The new selected style inherited the dark action background, producing insufficient text contrast. This is a CSS implementation error.",
+    "uncertainty": "The automated check covers this rendered state in Chromium; it is not a full visual or assistive-technology audit."
+  },
+  "current": {
+    "evidence": [
+      "npm run test:a11y: 27 passed, Selected failed with 2.34:1 contrast.",
+      "src/index.css initially set only color and border-color on .vote-control .voted."
+    ],
+    "interpretation": "The new selected style inherited the dark action background, producing insufficient text contrast. This is a CSS implementation error.",
+    "uncertainty": "The automated check covers this rendered state in Chromium; it is not a full visual or assistive-technology audit.",
+    "whatHappened": "The selected vote story failed the automated contrast check."
+  }
+}
+```
+
+### docs/entries/issue-6-vote-label.json
+
+Source: [preserved input](docs/entries/issue-6-vote-label.json); live entry: j973ervs4ya5ata9b481xcqhh18kxxhc. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Unresolved; use a stable visible Upvote label and aria-pressed for selection, then validate.",
+  "current": "Kept visible Upvote text stable and used aria-pressed for selected state. Selected Storybook interaction verifies the accessible name contains Upvote and aria-pressed=true; the 28-story Chromium accessibility/interaction suite passed. No speech-input audit performed."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Scoped review found that the selected vote button displayed Voted but was announced as Upvote followed by the question.",
+    "evidence": [
+      "src/Audience.tsx VoteButton before correction: aria-label Upvote: question.body; visible text selected between Voted and Upvote.",
+      "Independent scoped agent review identified the mismatch by reading the implementation."
+    ],
+    "interpretation": "The implementation used two different labels for the same control, which could make speech input harder to use. This is an implementation choice, not evidence of a Convex defect.",
+    "uncertainty": "No speech-input user test was performed. The review establishes the label mismatch, not its measured impact on users."
+  },
+  "current": {
+    "evidence": [
+      "src/Audience.tsx VoteButton before correction: aria-label Upvote: question.body; visible text selected between Voted and Upvote.",
+      "Independent scoped agent review identified the mismatch by reading the implementation."
+    ],
+    "interpretation": "The implementation used two different labels for the same control, which could make speech input harder to use. This is an implementation choice, not evidence of a Convex defect.",
+    "uncertainty": "No speech-input user test was performed. The review establishes the label mismatch, not its measured impact on users.",
+    "whatHappened": "Scoped review found that the selected vote button displayed Voted but was announced as Upvote followed by the question."
+  }
+}
+```
+
+### docs/entries/issue-7-nested-closed-layout.json
+
+Source: [preserved input](docs/entries/issue-7-nested-closed-layout.json); live entry: j9702acbkhahqwmh1ye0rjxakh8kxyzr. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Unresolved; integrate predecessor audience fix, remove speaker nesting and add a shared structural regression assertion.",
+  "current": "Merged predecessor audience fix; speaker closed story now owns its single page row instead of nesting it inside the decorator. Added global Storybook afterEach assertion rejecting .record .row. All 36 story tests, lint and build pass. Both closed stories rendered at 375 and 1280px: exactly one row, no nested rows or horizontal overflow; inspected desktop captures confirm one continuous margin. Hosted rerun and Nikema visual acceptance still pending."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Nikema denied two build 13 closed-state snapshots showing the same nested page layout defect.",
+    "evidence": [
+      "User-provided IMG_2139.png: Questions Closed at 1280px; IMG_2140.png: Speaker Closed And Reopened at 1280px.",
+      "src/Audience.stories.tsx Closed and src/Speaker.stories.tsx Intake each insert a row inside the decorator record.",
+      "origin/feat/issue-6-audience-votes has closed-story fixes cdcfd77 and bd3f063 absent from this branch.",
+      "Prior local run passed 36 stories; it did not assert page layout nesting."
+    ],
+    "interpretation": "Duplicate page-layout ownership in the story fixtures causes the inset margin and squeezed controls. The stale stacked branch retained the prior audience defect, and the new speaker fixture repeated it.",
+    "uncertainty": "These observations establish the fixture defect, not a defect in the live TalkPage. The existing tests were insufficient to catch this visual layout problem."
+  },
+  "current": {
+    "evidence": [
+      "User-provided IMG_2139.png: Questions Closed at 1280px; IMG_2140.png: Speaker Closed And Reopened at 1280px.",
+      "src/Audience.stories.tsx Closed and src/Speaker.stories.tsx Intake each insert a row inside the decorator record.",
+      "origin/feat/issue-6-audience-votes has closed-story fixes cdcfd77 and bd3f063 absent from this branch.",
+      "Prior local run passed 36 stories; it did not assert page layout nesting."
+    ],
+    "interpretation": "Duplicate page-layout ownership in the story fixtures causes the inset margin and squeezed controls. The stale stacked branch retained the prior audience defect, and the new speaker fixture repeated it.",
+    "uncertainty": "These observations establish the fixture defect, not a defect in the live TalkPage. The existing tests were insufficient to catch this visual layout problem.",
+    "whatHappened": "Nikema denied two build 13 closed-state snapshots showing the same nested page layout defect."
+  }
+}
+```
+
+### docs/entries/issue-8-daylight-saving.json
+
+Source: [preserved input](docs/entries/issue-8-daylight-saving.json); live entry: j97asfvjpqg24fv2qfj4j2crd98kx5s3. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Unresolved; reject nonexistent local times and explain repeated-time behavior.",
+  "current": "Added local-field round-trip validation rejecting nonexistent dates/times, explained first occurrence for repeated times, and retained the offset preview. A subprocess test in America/Los_Angeles verified spring-gap rejection, invalid-date rejection and first fall-fold occurrence; all 25 unit/backend and 42 browser story tests passed."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Scoped review reproduced a nonexistent spring-forward time being silently shifted by the initial parser.",
+    "evidence": [
+      "src/ClosingTime.tsx initial parser used new Date(draft).getTime().",
+      "Scoped reviewer reproduced TZ=America/Los_Angeles: 2027-03-14T02:30 becomes 03:30 PDT / 10:30Z."
+    ],
+    "interpretation": "The UI relied on JavaScript normalization without checking that the parsed local fields match the input. This is an implementation omission, not evidence of a Convex scheduler problem.",
+    "uncertainty": "No real speaker encountered the issue. The preview showed the shifted instant; its ability to prevent user mistakes was not tested."
+  },
+  "current": {
+    "evidence": [
+      "src/ClosingTime.tsx initial parser used new Date(draft).getTime().",
+      "Scoped reviewer reproduced TZ=America/Los_Angeles: 2027-03-14T02:30 becomes 03:30 PDT / 10:30Z.",
+      "Added local-field round-trip validation rejecting nonexistent dates/times, explained first occurrence for repeated times, and retained the offset preview. A subprocess test in America/Los_Angeles verified spring-gap rejection, invalid-date rejection and first fall-fold occurrence; all 25 unit/backend and 42 browser story tests passed."
+    ],
+    "interpretation": "The UI relied on JavaScript normalization without checking that the parsed local fields match the input. This is an implementation omission, not evidence of a Convex scheduler problem.",
+    "uncertainty": "No real speaker encountered the issue. The preview showed the shifted instant; its ability to prevent user mistakes was not tested.",
+    "whatHappened": "Scoped review reproduced a nonexistent spring-forward time being silently shifted by the initial parser."
+  }
+}
+```
+
+### docs/entries/issue-8-test-clock.json
+
+Source: [preserved input](docs/entries/issue-8-test-clock.json); live entry: j974s6qp79hw73pq9etx3zpa358kxghr. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Unresolved; keep test time monotonic and place the overdue stale-job check at the end.",
+  "current": "Moved the overdue stale-job assertion to the end of the test with time advancing only forward. All 25 unit/backend tests pass, including rejection of an obsolete revision when both old and current deadlines have passed. The exact internal clock behavior remains unestablished."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "A strengthened regression test failed when it tried to reuse a timestamp after rewinding the fake clock.",
+    "evidence": [
+      "npm test: 24 passed, one failed at convex/talks.test.ts:355 after vi.setSystemTime(realNow).",
+      "Failure came from the future-time validation in talks:setClosingTime."
+    ],
+    "interpretation": "The test mixed forward and backward time travel in a stateful Convex test context. Keeping time monotonic should avoid depending on rewind behavior.",
+    "uncertainty": "The exact clock behavior inside convex-test has not been established. This failure does not establish a production scheduling defect."
+  },
+  "current": {
+    "evidence": [
+      "npm test: 24 passed, one failed at convex/talks.test.ts:355 after vi.setSystemTime(realNow).",
+      "Failure came from the future-time validation in talks:setClosingTime.",
+      "Moved the overdue stale-job assertion to the end of the test with time advancing only forward. All 25 unit/backend tests pass, including rejection of an obsolete revision when both old and current deadlines have passed. The exact internal clock behavior remains unestablished."
+    ],
+    "interpretation": "The test mixed forward and backward time travel in a stateful Convex test context. Keeping time monotonic should avoid depending on rewind behavior.",
+    "uncertainty": "The exact clock behavior inside convex-test has not been established. This failure does not establish a production scheduling defect.",
+    "whatHappened": "A strengthened regression test failed when it tried to reuse a timestamp after rewinding the fake clock."
+  }
+}
+```
+
+### docs/entries/issue-9-history-boundary.json
+
+Source: [preserved input](docs/entries/issue-9-history-boundary.json); live entry: j974kvt6d1w2yw01pwtsec30rd8kwgvv. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Not fixed yet; align the public boundary with string IDs while retaining local schema ID validation.",
+  "current": "Kept table IDs typed within the component and used strings in the component return validator. Development deployment and component typecheck now pass."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The first history wrapper failed TypeScript validation because its component ID was typed as a host-local ID.",
+    "evidence": [
+      "npx convex codegen: TS2322 at convex/buildLog.ts history handler; entryId string not assignable to Id<entries>.",
+      "Existing entryValidator already exposes component document IDs as strings."
+    ],
+    "interpretation": "The shared storage/public validator carried a component-local ID type across the app boundary.",
+    "uncertainty": "This was a development typecheck failure, not an observed user-facing data failure. No claim is made that the installed docs caused the mistake."
+  },
+  "current": {
+    "evidence": [
+      "npx convex codegen: TS2322 at convex/buildLog.ts history handler; entryId string not assignable to Id<entries>.",
+      "Existing entryValidator already exposes component document IDs as strings."
+    ],
+    "interpretation": "The shared storage/public validator carried a component-local ID type across the app boundary.",
+    "uncertainty": "This was a development typecheck failure, not an observed user-facing data failure. No claim is made that the installed docs caused the mistake.",
+    "whatHappened": "The first history wrapper failed TypeScript validation because its component ID was typed as a host-local ID."
+  }
+}
+```
+
+### docs/entries/issue-9-review-history.json
+
+Source: [preserved input](docs/entries/issue-9-review-history.json); live entry: j971xmcpysxpa31sr336tpgb658kx61g. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Not fixed yet; preparing append-only response history and evidence-labeled recovery of the observed request.",
+  "current": "Added append-only response history, preserved existing saved responses, and recovered the one captured earlier request with explicit provenance. Current approval remains unchanged."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Nikema asked why her explanation request disappeared after she approved the account.",
+    "evidence": [
+      "Public dev query captured explain-more at 1797000270408 on revision 1 of j9702acbkhahqwmh1ye0rjxakh8kxyzr, note: Is this fixed now for future builds?",
+      "Subsequent public query returned only clear-and-fair at 1797000600578 with an empty note.",
+      "entries.respond patched the single reviewResponse field; schema had no review history table."
+    ],
+    "interpretation": "The initial data model represented current status only, omitting the review conversation that matters to this experiment.",
+    "uncertainty": "Only the specific earlier response captured in this conversation can be recovered confidently. Other overwritten responses may be unrecoverable; no history should be invented."
+  },
+  "current": {
+    "evidence": [
+      "Public dev query captured explain-more at 1797000270408 on revision 1 of j9702acbkhahqwmh1ye0rjxakh8kxyzr, note: Is this fixed now for future builds?",
+      "Subsequent public query returned only clear-and-fair at 1797000600578 with an empty note.",
+      "entries.respond patched the single reviewResponse field; schema had no review history table."
+    ],
+    "interpretation": "The initial data model represented current status only, omitting the review conversation that matters to this experiment.",
+    "uncertainty": "Only the specific earlier response captured in this conversation can be recovered confidently. Other overwritten responses may be unrecoverable; no history should be invented.",
+    "whatHappened": "Nikema asked why her explanation request disappeared after she approved the account."
+  }
+}
+```
+
+### docs/entries/issue-9-review-status.json
+
+Source: [preserved input](docs/entries/issue-9-review-status.json); live entry: j97431jr099c0b4c977mv2kzdh8kwd4k. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Not fixed yet. The backend revision guard remains in place; the observed failure concerns client feedback.",
+  "current": "Tied success feedback to the submitted packet revision. The deferred-save/revision/acknowledgment regression now passes, as do all 49 Chromium Storybook interaction/accessibility tests and 25 unit/backend tests. No live owner review was performed; the timing reproduction remains synthetic."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "An old review save could display Saved as reviewed after a newer packet arrived and was acknowledged, even though that newer packet had no selected response.",
+    "evidence": [
+      "src/ReviewControls.stories.tsx RevisionDuringSave: initial Chromium run had 6 passing stories and this one failing.",
+      "The failing assertion found <p role=status>Saved as reviewed.</p> after the synthetic deferred request completed.",
+      "ReviewControls set success text after await respond without associating it with a packet revision."
+    ],
+    "interpretation": "The client success message was not tied to the revision that was submitted. A delayed completion could therefore describe an older packet while a newer one was displayed.",
+    "uncertainty": "Reproduced with a synthetic deferred callback, not a live owner session. This does not establish an unauthorized backend review; the server checks revisions. Real network timing frequency is unknown."
+  },
+  "current": {
+    "evidence": [
+      "src/ReviewControls.stories.tsx RevisionDuringSave: initial Chromium run had 6 passing stories and this one failing.",
+      "The failing assertion found <p role=status>Saved as reviewed.</p> after the synthetic deferred request completed.",
+      "ReviewControls set success text after await respond without associating it with a packet revision."
+    ],
+    "interpretation": "The client success message was not tied to the revision that was submitted. A delayed completion could therefore describe an older packet while a newer one was displayed.",
+    "uncertainty": "Reproduced with a synthetic deferred callback, not a live owner session. This does not establish an unauthorized backend review; the server checks revisions. Real network timing frequency is unknown.",
+    "whatHappened": "An old review save could display Saved as reviewed after a newer packet arrived and was acknowledged, even though that newer packet had no selected response."
+  }
+}
+```
+
+### docs/entries/issue-9-stale-question-feedback.json
+
+Source: [preserved input](docs/entries/issue-9-stale-question-feedback.json); live entry: j978qe03mn0zqk8yfbv7drnx5d8kyck8. matched by feature and task.
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "During the phone check, the interface misleadingly showed a sent message while questions were closed.",
+    "evidence": [
+      "Nikema reported this during the physical iPhone Comet check; voting while closed and reopening worked.",
+      "src/Audience.tsx only clears success feedback when a valid submission starts, not when editing a new draft or closing intake.",
+      "SuccessDoesNotDescribeNextDraft failed before the fix because Question sent remained after closure; it passes after the fix, including blocked keyboard submission, preserved draft, reopening, and editing the next draft.",
+      "Cleared stale success feedback on edits and intake transitions, and placed explicit closed/draft-not-sent feedback below the submit button. Nikema confirmed the corrected message on iPhone Comet. The regression test reproduces the original stale success and passes after the fix."
+    ],
+    "interpretation": "Stale feedback from the previous successful submission can be mistaken for confirmation of the current draft.",
+    "uncertainty": "The original exact phone interaction was not directly observed. The corrected closed-state message was verified by Nikema; no closed-intake backend acceptance is claimed."
+  },
+  "current": {
+    "evidence": [
+      "Nikema reported this during the physical iPhone Comet check; voting while closed and reopening worked.",
+      "src/Audience.tsx only clears success feedback when a valid submission starts, not when editing a new draft or closing intake.",
+      "SuccessDoesNotDescribeNextDraft failed before the fix because Question sent remained after closure; it passes after the fix, including blocked keyboard submission, preserved draft, reopening, and editing the next draft.",
+      "Cleared stale success feedback on edits and intake transitions, and placed explicit closed/draft-not-sent feedback below the submit button. Nikema confirmed the corrected message on iPhone Comet. The regression test reproduces the original stale success and passes after the fix."
+    ],
+    "interpretation": "Stale feedback from the previous successful submission can be mistaken for confirmation of the current draft.",
+    "uncertainty": "The original exact phone interaction was not directly observed. The corrected closed-state message was verified by Nikema; no closed-intake backend acceptance is claimed.",
+    "whatHappened": "During the phone check, the interface misleadingly showed a sent message while questions were closed."
+  }
+}
+```
+
+### docs/entries/issue-9-voiceover-confirmation.json
+
+Source: [preserved input](docs/entries/issue-9-voiceover-confirmation.json); live entry: j97bpxngv5ae58paf85rj787fd8kyy8q. matched by feature and task.
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The successful submission was visible but its confirmation was not heard during the VoiceOver test.",
+    "evidence": [
+      "Nikema reported the question appeared on the Mac but Question sent was not spoken.",
+      "AskForm calls input.focus() when the request settles, at the same time as updating the status message.",
+      "SubmissionDoesNotStealFocus failed before the fix: Continue reading was expected to retain focus, but the textarea received focus when submission completed.",
+      "Removed forced textarea focus on request completion and explicitly declared the persistent status region polite and atomic. Nikema confirmed Question sent was spoken after refreshing Safari, then confirmed question-specific upvote labels and voted/unvoted state with VoiceOver."
+    ],
+    "interpretation": "Forced focus may compete with the polite announcement. The current status role already implies a polite live region; explicit attributes and preserving focus are a compatibility change, not proof of a missing role.",
+    "uncertainty": "The physical results are user-reported. The test reproduced focus theft, but cannot prove it was the sole reason VoiceOver omitted the original confirmation. Exact device and browser versions were not collected."
+  },
+  "current": {
+    "evidence": [
+      "Nikema reported the question appeared on the Mac but Question sent was not spoken.",
+      "AskForm calls input.focus() when the request settles, at the same time as updating the status message.",
+      "SubmissionDoesNotStealFocus failed before the fix: Continue reading was expected to retain focus, but the textarea received focus when submission completed.",
+      "Removed forced textarea focus on request completion and explicitly declared the persistent status region polite and atomic. Nikema confirmed Question sent was spoken after refreshing Safari, then confirmed question-specific upvote labels and voted/unvoted state with VoiceOver."
+    ],
+    "interpretation": "Forced focus may compete with the polite announcement. The current status role already implies a polite live region; explicit attributes and preserving focus are a compatibility change, not proof of a missing role.",
+    "uncertainty": "The physical results are user-reported. The test reproduced focus theft, but cannot prove it was the sole reason VoiceOver omitted the original confirmation. Exact device and browser versions were not collected.",
+    "whatHappened": "The successful submission was visible but its confirmation was not heard during the VoiceOver test."
+  }
+}
+```
+
+### docs/entries/share-story-origin.json
+
+Source: [preserved input](docs/entries/share-story-origin.json); live entry: j97413qgkha3qhyzdtb4vgysws8kxm83. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Unresolved; supply a stable synthetic origin in the story while retaining the current window origin as the production default.",
+  "current": "ShareTalk accepts an optional origin, defaulting to window.location.origin. The Share story supplies https://ask-the-room.example and verifies both displayed URL and clipboard payload. All28 Chromium stories, lint/typecheck, app build and static Storybook build passed. Hosted review remains pending; this does not establish every snapshot difference or visual acceptance."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "PR19 has no unresolved review threads. Its Chromatic job completed tests but requires review of Share at both widths. The story renders a URL containing the host serving that build.",
+    "evidence": [
+      "Build22 CI log: 56/56, 2 changes need review, Create > Share at1280px and375px, exit1.",
+      "src/Talks.tsx ShareTalk constructs the visible URL and clipboard text from window.location.origin; src/Talks.stories.tsx provides only code ABC234.",
+      "Published Storybook hosts differ: build20 uses 6b1b73f36de237ade34ff4b2-mjpsreggwp.chromatic.com; build22 uses 6b1b73f36de237ade34ff4b2-qesofchhch.chromatic.com."
+    ],
+    "interpretation": "The story's displayed URL varies with its host, which can create irrelevant visual differences. A fixed synthetic origin makes the fixture deterministic without changing normal app links.",
+    "uncertainty": "The CI log does not expose screenshot pixels. The hostname dependency is established by code, but it is not proven to be the only difference in the two pending snapshots. Human visual acceptance remains required."
+  },
+  "current": {
+    "evidence": [
+      "Build22 CI log: 56/56, 2 changes need review, Create > Share at1280px and375px, exit1.",
+      "src/Talks.tsx ShareTalk constructs the visible URL and clipboard text from window.location.origin; src/Talks.stories.tsx provides only code ABC234.",
+      "Published Storybook hosts differ: build20 uses 6b1b73f36de237ade34ff4b2-mjpsreggwp.chromatic.com; build22 uses 6b1b73f36de237ade34ff4b2-qesofchhch.chromatic.com."
+    ],
+    "interpretation": "The story's displayed URL varies with its host, which can create irrelevant visual differences. A fixed synthetic origin makes the fixture deterministic without changing normal app links.",
+    "uncertainty": "The CI log does not expose screenshot pixels. The hostname dependency is established by code, but it is not proven to be the only difference in the two pending snapshots. Human visual acceptance remains required.",
+    "whatHappened": "PR19 has no unresolved review threads. Its Chromatic job completed tests but requires review of Share at both widths. The story renders a URL containing the host serving that build."
+  }
+}
+```
+
+### docs/entries/speaker-draft-session.json
+
+Source: [preserved input](docs/entries/speaker-draft-session.json); live entry: j97avhe5r6c1bbzb0mw7eh0f0h8kxebp. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Not yet validated. Keep the form mounted across the authentication gate and test the transition.",
+  "current": "Kept CreateTalkForm mounted and inactive while the authentication gate is shown. A passing Storybook browser interaction test hides and restores the form and confirms the title remains. All 14 story checks, lint, and frontend build passed. This validates UI state retention, not real token expiry timing."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Independent review found that losing a session while drafting a talk would discard the title.",
+    "evidence": [
+      "Initial src/Talks.tsx stored title in CreateTalkForm useState and rendered that component only in the truthy viewer branch.",
+      "The existing failure story covered a rejected creation call, but not an authentication-state transition."
+    ],
+    "interpretation": "The implementation preserved input after mutation rejection but missed the separate form-unmount path. This is a UI state-lifetime oversight; there is no evidence of ignored Convex instructions.",
+    "uncertainty": "Found by code inspection, not a live expired-session reproduction. A browser story can check the mount/state transition but does not prove token expiry timing."
+  },
+  "current": {
+    "evidence": [
+      "Initial src/Talks.tsx stored title in CreateTalkForm useState and rendered that component only in the truthy viewer branch.",
+      "The existing failure story covered a rejected creation call, but not an authentication-state transition."
+    ],
+    "interpretation": "The implementation preserved input after mutation rejection but missed the separate form-unmount path. This is a UI state-lifetime oversight; there is no evidence of ignored Convex instructions.",
+    "uncertainty": "Found by code inspection, not a live expired-session reproduction. A browser story can check the mount/state transition but does not prove token expiry timing.",
+    "whatHappened": "Independent review found that losing a session while drafting a talk would discard the title."
+  }
+}
+```

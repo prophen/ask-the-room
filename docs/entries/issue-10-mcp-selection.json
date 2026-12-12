@@ -1,0 +1,23 @@
+{
+  "phase": "setup",
+  "feature": "MCP deployment selection in a prepared worktree",
+  "whoHitIt": "agent",
+  "task": "Verify the configured Convex MCP tools on the issue-10 worktree.",
+  "whatTried": "Called mcp__convex status with the prepared worktree projectDir before configuring its ignored environment file.",
+  "error": "No CONVEX_DEPLOYMENT set, run `npx convex dev` to configure a Convex project",
+  "docsConsulted": [
+    ".agents/skills/convex-deploy-guard/SKILL.md"
+  ],
+  "docsAnswered": "yes",
+  "cause": "tooling-or-env",
+  "resolution": "Not resolved yet; configure only the already identified development deployment and retry status.",
+  "reviewPacket": {
+    "whatHappened": "The MCP status tool executed but could not select a deployment for this fresh worktree.",
+    "evidence": [
+      "Initial mcp__convex status returned the missing CONVEX_DEPLOYMENT error.",
+      "The worktree had no .env.local file."
+    ],
+    "interpretation": "The missing worktree configuration explains this selection failure; it does not show that the MCP server is unavailable.",
+    "uncertainty": "Other MCP calls have not yet been exercised. No production access is being tested."
+  }
+}

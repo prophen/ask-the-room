@@ -1,0 +1,23 @@
+{
+  "phase": "setup",
+  "whoHitIt": "agent",
+  "docsAnswered": "partly",
+  "cause": "docs-unclear",
+  "resolution": "Not yet validated.",
+  "docsConsulted": [
+    "node_modules/convex/docs/components/authoring.mdx"
+  ],
+  "feature": "Component ID exception missing from expert skill",
+  "task": "Document the current component ID boundary for reuse.",
+  "whatTried": "Read convex-expert rules and the installed component authoring guide before writing the second host.",
+  "error": "Expert skill says v.id(tableName) for IDs, never v.string(); authoring docs require string IDs across component boundaries.",
+  "reviewPacket": {
+    "whatHappened": "The general skill rule omits an exception that the installed component guide explicitly requires.",
+    "evidence": [
+      ".agents/skills/convex-expert/SKILL.md: v.id(tableName) for IDs, never v.string().",
+      "node_modules/convex/docs/components/authoring.mdx, Id types and validation: component IDs become strings; v.id cannot represent another component table."
+    ],
+    "interpretation": "The skill rule needs a component-boundary exception. The version-matched guide takes precedence here.",
+    "uncertainty": "This is a comparison of the installed instructions, not proof of an upstream defect or that it caused earlier implementation mistakes."
+  }
+}
