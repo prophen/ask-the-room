@@ -1,6 +1,50 @@
 # Build log
 
-Exported 2026-12-12T15:15:06.214Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-12T16:09:39.856Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Older checkout mistaken for current app status
+
+- Entry: j975592y10p5f6fymewp2p4x818kzp59
+- At: 2026-12-12T16:01:13.658Z
+- Phase: deploy
+- Cause: other
+- Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
+- Docs answered: partly
+
+**Task:** Publish the selected social share image and metadata to the existing production site.
+
+**First attempt:** Read the current thread checkout to answer whether the Q&A app was complete, without checking other worktrees or the production release.
+
+### Review packet
+
+**What happened:** The agent described the app as unfinished because this thread was working in an older checkout. Deployment preparation revealed the newer production checkout.
+
+**Evidence:**
+
+- git worktree list: thread checkout chore/chromatic-accessibility at 803fb23; production acceptance checkout at 49f5564.
+- Production checkout README documents the completed release at beaming-pika-848.convex.site and user-reported acceptance.
+- GET https://beaming-pika-848.convex.site/ returned the existing app HTML before deployment.
+- Production buildLog:list returned no queued explain-more responses before this entry was added.
+
+**Proposed interpretation:** The agent treated the local branch as the authoritative project state. This is a context-checking mistake, not evidence of a Convex product or documentation defect.
+
+**What’s uncertain:** This session has not repeated the production checkout's full Q&A acceptance tests. No older frontend or backend was deployed during this attempt.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Told Nikema the audience and speaker flows were unimplemented based on the older chore/chromatic-accessibility checkout. The production acceptance checkout contains the completed flows and an existing production release.
+
+**Resolution:** Published only frontend assets from the production acceptance checkout using static-hosting upload --build --prod --spa. Deployment bfe7e903-af55-4e26-aa70-7a620b2557d7 completed. Live GET checks for / and /build-log returned the new metadata; social-share.png, favicon.svg, favicon.ico and apple-touch-icon.png matched local bytes. Existing app JS index-8KwOCivg.js and CSS index-BslAeSQa.css remained unchanged. No backend code deployment was performed. Social-platform preview caches and full Q&A acceptance were not retested.
+
+**Docs consulted:**
+
+- README.md
+- docs/experiment.md
+- node_modules/@convex-dev/static-hosting/README.md
 
 ## Production smoke expected development error text
 
@@ -1438,6 +1482,50 @@ Source: [preserved input](docs/entries/004-chromatic-exit-status.json); live ent
 }
 ```
 
+### docs/entries/033-share-deploy-checkout.json
+
+Source: [preserved input](docs/entries/033-share-deploy-checkout.json); live entry: j975592y10p5f6fymewp2p4x818kzp59. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Identified the production acceptance checkout and corrected the status statement. Frontend-only upload and live verification are pending.",
+  "current": "Published only frontend assets from the production acceptance checkout using static-hosting upload --build --prod --spa. Deployment bfe7e903-af55-4e26-aa70-7a620b2557d7 completed. Live GET checks for / and /build-log returned the new metadata; social-share.png, favicon.svg, favicon.ico and apple-touch-icon.png matched local bytes. Existing app JS index-8KwOCivg.js and CSS index-BslAeSQa.css remained unchanged. No backend code deployment was performed. Social-platform preview caches and full Q&A acceptance were not retested."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The agent described the app as unfinished because this thread was working in an older checkout. Deployment preparation revealed the newer production checkout.",
+    "evidence": [
+      "git worktree list: thread checkout chore/chromatic-accessibility at 803fb23; production acceptance checkout at 49f5564.",
+      "Production checkout README documents the completed release at beaming-pika-848.convex.site and user-reported acceptance.",
+      "GET https://beaming-pika-848.convex.site/ returned the existing app HTML before deployment.",
+      "Production buildLog:list returned no queued explain-more responses before this entry was added."
+    ],
+    "interpretation": "The agent treated the local branch as the authoritative project state. This is a context-checking mistake, not evidence of a Convex product or documentation defect.",
+    "uncertainty": "This session has not repeated the production checkout's full Q&A acceptance tests. No older frontend or backend was deployed during this attempt."
+  },
+  "current": {
+    "evidence": [
+      "git worktree list: thread checkout chore/chromatic-accessibility at 803fb23; production acceptance checkout at 49f5564.",
+      "Production checkout README documents the completed release at beaming-pika-848.convex.site and user-reported acceptance.",
+      "GET https://beaming-pika-848.convex.site/ returned the existing app HTML before deployment.",
+      "Production buildLog:list returned no queued explain-more responses before this entry was added."
+    ],
+    "interpretation": "The agent treated the local branch as the authoritative project state. This is a context-checking mistake, not evidence of a Convex product or documentation defect.",
+    "uncertainty": "This session has not repeated the production checkout's full Q&A acceptance tests. No older frontend or backend was deployed during this attempt.",
+    "whatHappened": "The agent described the app as unfinished because this thread was working in an older checkout. Deployment preparation revealed the newer production checkout."
+  }
+}
+```
+
 ### docs/entries/audience-identity-race.json
 
 Source: [preserved input](docs/entries/audience-identity-race.json); live entry: j977yb1es4d9ntgd16wnv26k158kwfwj. matched by feature and task.
@@ -2516,3 +2604,20 @@ Source: [preserved input](docs/entries/speaker-draft-session.json); live entry: 
   }
 }
 ```
+
+## Local findings awaiting production publication — issue #12
+
+These two real findings remain unreviewed and are not included in the live counts
+above. Originals were saved before correction; production writes await approval.
+
+- [Stale release documentation](docs/entries/pending/issue-12-release-docs.json):
+  corrected the README and reuse/runbook entry points; public URLs and local links
+  checked. Production sample availability remains explicitly pending.
+- [Live share assets absent from release base](docs/entries/pending/issue-12-live-asset-drift.json):
+  preserved the already-live metadata and five assets; live tag and byte comparisons
+  passed. No production deployment occurred.
+
+Each original includes observations, evidence, interpretation and uncertainty.
+[Release evidence and limits](docs/issue-12-release.md) records observed corrections.
+Use entries:resolve after authorized insertion; neither correction authorizes a
+review. Preserve this local appendix when refreshing the live export.

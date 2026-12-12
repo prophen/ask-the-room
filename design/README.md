@@ -1,6 +1,6 @@
 # Design studies
 
-Chosen on December 10, 2026: **Margin, with Signal's whole-surface closed state** (`concepts/4-chosen.html`). Applied to the home page and build log in `src/`. The audience, projector and speaker screens are drawn but not built.
+Chosen on December 10, 2026: **Margin, with Signal's whole-surface closed state** (`concepts/4-chosen.html`). Applied to the home page, build log, audience and speaker/projector views in `src/`. The HTML studies preserve the original design exploration; production acceptance is recorded in `docs/issue-11-acceptance.md`.
 
 Rules to keep:
 

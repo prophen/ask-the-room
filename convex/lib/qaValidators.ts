@@ -7,6 +7,7 @@ export const questionStatus = v.union(
 );
 
 export const talkFields = {
+  sample: v.optional(v.literal("public-v1")),
   title: v.string(),
   speakerId: v.id("users"),
   code: v.string(),

@@ -1,0 +1,18 @@
+{
+  "phase": "deploy",
+  "feature": "Release documentation retained pre-production status",
+  "whoHitIt": "agent",
+  "task": "Prepare accurate visitor and setup documentation for the released demo.",
+  "whatTried": "Read the README and release runbook alongside the completed production acceptance record.",
+  "error": "README says the frontend has not been published and production hosting remains next; the issue-11 runbook opening also says acceptance is pending, while its final section and issue-11-acceptance.md record completion.",
+  "docsConsulted": ["README.md", "docs/issue-11-production.md", "docs/issue-11-acceptance.md", "docs/build-log-reuse.md"],
+  "docsAnswered": "yes",
+  "cause": "other",
+  "resolution": "Pending correction and local validation; no production write authorized in this thread.",
+  "reviewPacket": {
+    "whatHappened": "Current release status was appended to the documentation without updating earlier present-tense summaries. The reuse guide also still tells readers to verify the production export against dev.",
+    "evidence": ["README.md Current milestone and Next sections describe production as unpublished/future.", "docs/issue-11-acceptance.md records completed API checks and user-reported browser and phone checks.", "package.json log:export reads .env.production.example; docs/build-log-reuse.md still supplies .env.local to the verifier."],
+    "interpretation": "The release documentation accumulated historical updates but retained stale entry-point instructions. This is a documentation maintenance error, not evidence of a Convex defect.",
+    "uncertainty": "The production acceptance evidence is inherited and has not been repeated here. Corrected documentation does not establish new browser, accessibility, load or security results."
+  }
+}

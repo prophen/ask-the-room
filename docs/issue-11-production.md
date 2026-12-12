@@ -1,8 +1,14 @@
 # Issue #11 — production release preparation
 
-Prepared December 11, 2026 (America/Los_Angeles). Backend and frontend deployed
-after explicit approval. Evidence import is verified; owner provisioning and full production
-acceptance remain pending; this is not yet a completed release.
+Prepared December 11, 2026 (America/Los_Angeles); completed December 12.
+Backend/frontend deployment, evidence import, known-owner setup and production
+acceptance are complete. See [final acceptance](issue-11-acceptance.md).
+
+The sections below retain the chronological preparation/execution record. Earlier
+pending states and initial import/provisioning commands are historical, not a
+current checklist. Do not repeat the import, recreate the owner or overwrite
+production reviews. Use [the issue #12 runbook](issue-12-release.md) for the next
+release.
 Issue: https://github.com/prophen/ask-the-room/issues/11.
 
 ## Targets and selected hosting

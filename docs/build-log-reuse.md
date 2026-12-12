@@ -118,11 +118,11 @@ still needed. Earlier overwritten responses cannot be recreated without evidence
 
 ## Portable export
 
-With the main app configured to the known dev target:
+Production is authoritative for the main app’s review data. Read its public configuration:
 
 ```sh
 npm run log:export
-node --env-file=.env.local scripts/verify-build-log-export.mjs
+node --env-file=.env.production.example scripts/verify-build-log-export.mjs
 ```
 
 The export reads only public wrappers and writes `BUILD_LOG.md` plus

@@ -2,20 +2,66 @@
 
 A live talk Q&A built on Convex with a coding agent, with meaningful snags logged in a reusable component.
 
-## Current milestone
+[Live app](https://beaming-pika-848.convex.site) · [Public build log](https://beaming-pika-848.convex.site/build-log) · [Repository](https://github.com/prophen/ask-the-room)
 
-Implemented through issue #10: the reusable build log and owner review history, speaker sign-in and sharing, audience questions/votes, moderation, scheduled closure, acceptance coverage, and a verified second-host component installation. See [reuse evidence and limits](docs/issue-10-evidence.md).
+The production app supports speaker sign-in, talk creation/sharing, live audience
+questions and vote toggles, answer/hide controls, and manual or scheduled intake
+closure. One speaker owns each talk. Closing intake stops new questions;
+reading and voting stay open. The build log records failures, proposed causes,
+uncertainties and the owner's review history.
 
-Start locally (Node 22+):
+Issue #12 adds a discoverable sample and this release guide. **The sample code and
+homepage changes are prepared, not yet deployed or seeded in production.**
+After approved publication, use “Join the sample talk” on the home page or
+[open SAMPLE](https://beaming-pika-848.convex.site/t/SAMPLE). A 200 response from
+that route alone does not prove a sample exists; the app must resolve the talk.
+[Sample setup/reset and release checks](docs/issue-12-release.md).
+
+## A short walkthrough
+
+1. Open the home page and join the sample. Its five seeded questions are labeled
+   invented examples, including one answered-state example. They start at zero
+   votes; later votes and questions may come from visitors. No seeded content is
+   a build-log finding. Keep personal information out of this public demo.
+2. Ask a question (280 characters maximum), toggle a vote, and open Answered.
+   Changes arrive live. The sample is shared, so its state can change while you
+   use it. If intake is closed, you can still read and vote.
+3. To try speaker controls, choose “Start a talk,” create a username/password
+   account or sign in, and share the audience link with a phone or separate
+   browser profile. Only that talk's speaker can moderate it. No shared sample
+   speaker password is published.
+4. In your talk, answer or hide a question, close/reopen intake, or schedule a
+   closing time. Closed intake keeps an existing draft and leaves votes open.
+5. Open the build log, filter a cause and expand a review packet. Unreviewed
+   interpretations are provisional. Review means Nikema finds the account clear
+   and fair to publish, not that she independently audited Convex.
+
+## Local setup
+
+Use Node 22+ and the locked dependencies:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Convex configures a development deployment and starts Vite. In an already configured checkout, `npm run dev:web` starts just the frontend. `.env.local` is ignored by Git; never commit deployment credentials. A new checkout can create its own dev deployment with `npx convex dev`.
+Convex configures your own development deployment and starts Vite. Confirm the
+selected deployment before pushing code. On an already configured checkout,
+`npm run dev:web` starts only the frontend. `.env.local` is ignored; never commit
+credentials or place them in `VITE_*` variables. Username/password Auth 2.1 does
+not need a copied signing key; dev and production accounts/sessions are separate.
 
-Routes: `/`, `/build-log`, `/start`, `/t/:code`, and `/t/:code/speaker`. The frontend has not been published to production.
+Routes: `/`, `/build-log`, `/start`, `/t/:code`, and `/t/:code/speaker`.
+New signups can create their own talks but cannot review build-log findings.
+Do not promote an arbitrary signup. Sample setup uses an existing known owner;
+it never creates an account, grants a role or resets credentials.
+
+For production, follow the [release runbook](docs/issue-12-release.md) and the
+[hosting/rollback details](docs/issue-11-production.md). The tracked
+`.env.production.example` contains public URLs only. Keep `.env.local` on dev;
+the hosting CLI selects production and builds with its backend URL. Production
+code deployment, sample writes and log maintenance require explicit approval.
+Do not replay the historical dev-to-production evidence import.
 
 ## Storybook, accessibility, and Chromatic
 
@@ -28,7 +74,7 @@ TEST_BROWSER=firefox npm run test:a11y # after npx playwright install firefox
 TEST_BROWSER=webkit npm run test:a11y  # after npx playwright install webkit
 ```
 
-Storybook uses the app's CSS and 52 stories for home, build-log states and owner
+Storybook uses the app's CSS and synthetic stories for home, build-log states and owner
 review controls, talk creation/sharing, questions, voting, moderation and scheduled
 closure. Fixtures are synthetic and require no Convex deployment or credentials.
 Owner sign-in and live pagination
@@ -66,8 +112,12 @@ and [Storybook Vitest integration](https://storybook.js.org/docs/writing-tests/i
 The component owns its tables and mutations. `list` and `counts` are public reads, so anonymous visitors can read but cannot add, resolve, or review entries. The server-authorized `buildLog:respond` mutation allows only the assigned owner to save review decisions; developer CLI access remains required for log maintenance.
 
 ```sh
-# Adds once; rerunning this inserts another entry.
+# Development only: this helper reads .env.local. Adds once; reruns duplicate.
 npm run log:add -- docs/entries/your-entry.json
+
+# Production maintenance needs explicit approval and an explicit target;
+# use entries:add / entries:resolve via the component CLI (see release runbook).
+# Never import the dev snapshot over authoritative production review data.
 
 # Record a finding review only after Nikema explicitly agrees:
 # Prefer the owner controls on /build-log; they save decision, note and history.
@@ -90,7 +140,13 @@ out of scope.
 
 - `convex/components/buildLog/`: schema, validators, entry mutations, pagination, counters.
 - `convex/buildLog.ts`: public reads and server-authorized owner responses.
-- `src/App.tsx`: home and build-log UI.
+- `src/App.tsx`: home, sample discovery and build-log UI.
+- `src/Talks.tsx`, `src/Audience.tsx`, `src/Speaker.tsx`: talk creation, sharing, audience and speaker views.
+- `convex/talks.ts`, `convex/questions.ts`, `convex/lib/`: authorization, Q&A, indexes and scheduling.
+- `convex/sample.ts`: administrator-only sample setup/reset and public discovery.
+- `scripts/`: export verification, guarded provisioning and acceptance drivers.
+- `examples/build-log-host/`: independently generated component reuse fixture.
+- `design/`: chosen Margin design and clearly labeled synthetic studies.
 - `convex/buildLog.test.ts`: component-boundary pagination, counts, and review behavior tests.
 - [Supplied plan, edited for publication](docs/demo-plan.md), [original prompt](docs/baseline-prompt.md), [experiment record](docs/experiment.md).
 - [Build log snapshot](BUILD_LOG.md). Original snag inputs are in `docs/entries/`; do not blindly re-import them.
@@ -102,9 +158,21 @@ npm run build
 npx convex dev --once --typecheck-components
 ```
 
-## Next
+## Scope and evidence limits
 
-Production hosting, recording, and the evidence-based case study remain separate work. User-reported iPhone Comet/Safari and Safari VoiceOver acceptance is recorded in [issue #9](docs/issue-9-acceptance.md); this reuse task did not repeat manual acceptance or alter the chosen design.
+Production is live. Recording (#13) and the case study (#14) remain separate work.
+There are no multiple-speaker talks, profanity filters, moderation beyond hide,
+verified audience identities, payments, email flows, third-party AI calls or
+passkeys. Browser IDs can be replaced or forged; this is not a ballot system.
+Public questions and notes should not contain private information.
+
+Production API acceptance passed; Nikema reported the owner browser lifecycle
+and phone/separate-browser Q&A checks passed. These are separate evidence classes:
+see [production acceptance](docs/issue-11-acceptance.md). Earlier iPhone
+Comet/Safari and Safari VoiceOver checks in [issue #9](docs/issue-9-acceptance.md)
+were on dev. No production VoiceOver test, production load test or exhaustive
+security audit is claimed. Five previously recorded moderate dev-tooling audit
+findings remain; dependencies were not upgraded in this release.
 
 The baseline is not a controlled AI-files-only experiment; see the experiment record. Unreviewed classifications remain provisional; human review means the account is clear and fair to publish, not an independent technical audit. No external reports have been filed.
 
@@ -160,9 +228,9 @@ fixture with Vite on port 5175 and
 
 Production preparation, environment separation, owner provisioning, dependency
 assessment, validation and rollback: [issue #11 runbook](docs/issue-11-production.md).
-The hosted development smoke is at https://posh-toucan-669.convex.site.
 The production frontend is deployed at https://beaming-pika-848.convex.site.
-The public build log contains 31 real findings and one labeled authorization
-test record, with review history preserved. Production owner setup and API checks
+The refreshed public build-log snapshot contains 32 real findings and one labeled
+authorization test record, with review history preserved. Counts can change; the
+export date and source are recorded in the snapshot. Production owner setup and API checks
 passed; Nikema reported all phone/separate-browser acceptance checks passed. See
 [production acceptance](docs/issue-11-acceptance.md).

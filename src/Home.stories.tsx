@@ -19,9 +19,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  args: { sampleCode: "SAMPLE" },
   play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("link", { name: "Join the sample talk" }),
+    ).toHaveAttribute("href", "/t/SAMPLE");
     await expect(
       canvas.getByRole("link", { name: "Read the build log" }),
     ).toHaveAttribute("href", "/build-log");
   },
 };
+
+export const SampleUnavailable: Story = { args: { sampleCode: null } };
+export const SampleLoading: Story = { args: { sampleCode: undefined } };

@@ -327,3 +327,28 @@ smoke passed. Exact commands, evidence classes and limits:
 [build-log-reuse.md](build-log-reuse.md). Manual acceptance from issue #9 is
 inherited, not repeated. No chosen-design change, production deploy, npm publishing,
 or issue #11 work. The original uncontrolled-baseline caveat still applies.
+
+## Sample and release preparation — December 12, 2026
+
+Issue #12 adds an internal idempotent sample setup, a non-destructive presentation
+reset, public discovery, explicit invented-question labels and release docs. No
+invented votes or sample findings enter the evidence log. Reset preserves visitor
+questions/votes, other talks and evidence. Existing known owners are reused;
+no user creation, owner grants or credential resets were performed.
+
+MCP confirmed dev posh-toucan-669 and prod beaming-pika-848. Dev push/typechecking,
+30 unit/backend tests, lint, app/Storybook builds and 56 Chromium stories passed.
+Live dev setup/reset and expected-denied public maintenance calls passed with
+unchanged users and complete evidence/history. The smoke left one labeled dev
+visitor question and removed only its own vote. Production sample/deployment
+acceptance remains pending explicit approval; no new production browser, phone,
+VoiceOver or load acceptance is claimed. Details: `issue-12-release.md`.
+
+Production public export now includes 33 records (32 real findings and one labeled
+authorization fixture), two reviewed, no queued explanation requests and four
+history events. Preserved the newer live entry and its original input. Two new
+real findings were saved locally before correction and remain unreviewed in
+`docs/entries/pending/`: stale release docs and published assets absent from main.
+The prepared artifact preserves byte-identical live share assets and metadata.
+No production finding write or review decision occurred. Existing unresolved
+findings/history and the uncontrolled-baseline caveat remain intact.
