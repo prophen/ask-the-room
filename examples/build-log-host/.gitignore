@@ -1,0 +1,6 @@
+.env*
+.convex/
+convex/_generated/
+convex/components/
+AGENTS.md
+CLAUDE.md

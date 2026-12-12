@@ -1,4 +1,5 @@
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync, readdirSync } from "node:fs";
+import assert from "node:assert/strict";
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../convex/_generated/api.js";
 const client = new ConvexHttpClient(process.env.VITE_CONVEX_URL);
@@ -12,10 +13,13 @@ for (;;) {
   if (result.isDone) break;
   cursor = result.continueCursor;
 }
+const exportedAt = new Date().toISOString();
+const histories = {};
+const counts = await client.query(api.buildLog.counts, {});
 const lines = [
   "# Build log",
   "",
-  `Exported ${new Date().toISOString()}. Cause classifications are provisional until reviewed by Nikema.`,
+  `Exported ${exportedAt}. Cause classifications are provisional until reviewed by Nikema.`,
   "",
 ];
 for (const row of entries) {
@@ -27,6 +31,8 @@ for (const row of entries) {
     `- Phase: ${row.phase}`,
     `- Cause: ${row.cause}`,
     `- Reviewed: ${row.reviewed}`,
+    `- Packet revision: ${row.revision ?? 0}`,
+    `- Who hit it: ${row.whoHitIt}`,
     `- Docs answered: ${row.docsAnswered}`,
     "",
     `**Task:** ${row.task}`,
@@ -73,6 +79,7 @@ for (const row of entries) {
     history.push(...result.page);
     historyCursor = result.isDone ? null : result.continueCursor;
   } while (historyCursor !== null);
+  histories[row._id] = history;
   if (history.length) {
     lines.push("### Review history (newest first)", "");
     for (const event of history) {
@@ -108,5 +115,128 @@ for (const row of entries) {
       "",
     );
 }
-writeFileSync("BUILD_LOG.md", lines.join("\n"));
+// Preserve original inputs and identify changes without treating old hypotheses as current.
+const reconciliation = readdirSync("docs/entries")
+  .filter((name) => name.endsWith(".json"))
+  .sort()
+  .map((name) => {
+    const original = JSON.parse(readFileSync(`docs/entries/${name}`, "utf8"));
+    const matches = entries.filter(
+      (row) => row.feature === original.feature && row.task === original.task,
+    );
+    const current = matches.length === 1 ? matches[0] : null;
+    const changes = current
+      ? Object.keys(original)
+          .filter(
+            (key) =>
+              JSON.stringify(original[key]) !== JSON.stringify(current[key]),
+          )
+          .map((field) => ({
+            field,
+            original: original[field],
+            current: current[field] ?? null,
+          }))
+      : [];
+    return {
+      source: `docs/entries/${name}`,
+      entryId: current?._id ?? null,
+      status: current
+        ? "matched by feature and task"
+        : "unmatched or ambiguous; manual reconciliation required",
+      changes,
+    };
+  });
+lines.push(
+  "## Original inputs and later corrections",
+  "",
+  "Original files remain unchanged. The differences below compare recorded inputs with this export; they do not establish the dates or authors of edits. Review history records decisions, not a complete packet-edit audit trail.",
+  "",
+);
+for (const item of reconciliation) {
+  lines.push(
+    `### ${item.source}`,
+    "",
+    `Source: [preserved input](${item.source}); live entry: ${item.entryId ?? "unmatched"}. ${item.status}.`,
+    "",
+  );
+  for (const change of item.changes)
+    lines.push(
+      `**${change.field}** (original → current):`,
+      "",
+      "```json",
+      JSON.stringify(change, null, 2),
+      "```",
+      "",
+    );
+  if (!item.changes.length) lines.push("No changed input fields found.", "");
+}
+for (const counter of counts) {
+  const matching = entries.filter((row) => row.cause === counter.cause);
+  assert.equal(
+    counter.count,
+    matching.length,
+    `Counter mismatch: ${counter.cause}`,
+  );
+  assert.equal(
+    counter.reviewed,
+    matching.filter((row) => row.reviewed).length,
+    `Reviewed counter mismatch: ${counter.cause}`,
+  );
+}
+// This is a sequential public export, not an atomic database backup. Recheck the
+// complete read before writing so ordinary concurrent edits cause a retry.
+const reread = [];
+let next = null;
+do {
+  const page = await client.query(api.buildLog.list, {
+    paginationOpts: { numItems: 50, cursor: next },
+  });
+  reread.push(...page.page);
+  next = page.isDone ? null : page.continueCursor;
+} while (next !== null);
+assert.deepEqual(reread, entries, "Log changed during export; rerun");
+for (const row of entries) {
+  const again = [];
+  let cursor = null;
+  do {
+    const page = await client.query(api.buildLog.history, {
+      id: row._id,
+      paginationOpts: { numItems: 50, cursor },
+    });
+    again.push(...page.page);
+    cursor = page.isDone ? null : page.continueCursor;
+  } while (cursor !== null);
+  assert.deepEqual(
+    again,
+    histories[row._id],
+    "History changed during export; rerun",
+  );
+}
+assert.deepEqual(
+  await client.query(api.buildLog.counts, {}),
+  counts,
+  "Counts changed during export; rerun",
+);
+const markdown = lines.join("\n");
+const snapshot = {
+  exportedAt,
+  source: process.env.VITE_CONVEX_URL,
+  entries,
+  histories,
+  counts,
+  reconciliation,
+};
+// Heuristic guard only: public notes still need a human privacy review.
+for (const text of [markdown, JSON.stringify(snapshot)]) {
+  assert.doesNotMatch(
+    text,
+    /(?:eyJ[A-Za-z0-9_-]+\.){2}[A-Za-z0-9_-]+|(?:sk_live_|sk_test_|ghp_|github_pat_)[A-Za-z0-9_]+|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----/,
+    "Possible secret in public export",
+  );
+}
+writeFileSync(
+  "docs/build-log-snapshot.json",
+  JSON.stringify(snapshot, null, 2) + "\n",
+);
+writeFileSync("BUILD_LOG.md", markdown);
 console.log(`Exported ${entries.length} entries to BUILD_LOG.md`);

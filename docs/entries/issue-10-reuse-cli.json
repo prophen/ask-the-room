@@ -1,0 +1,23 @@
+{
+  "phase": "tests",
+  "whoHitIt": "agent",
+  "docsAnswered": "partly",
+  "cause": "other",
+  "resolution": "Not yet validated.",
+  "docsConsulted": [
+    "node_modules/convex/docs/components/authoring.mdx"
+  ],
+  "feature": "Reuse smoke CLI null output",
+  "task": "Exercise the copied component through the local host wrapper.",
+  "whatTried": "Parsed every successful convex run stdout as JSON, including a mutation returning null.",
+  "error": "SyntaxError: Unexpected end of JSON input after log:provision returned successfully with empty stdout.",
+  "reviewPacket": {
+    "whatHappened": "The smoke driver stopped after owner provisioning because it tried to JSON-parse empty CLI output.",
+    "evidence": [
+      "Initial node examples/build-log-host/smoke.mjs: anonymous/non-owner add rejection passed, then JSON.parse failed at log:provision.",
+      "The execFileSync command succeeded; its captured stdout was empty."
+    ],
+    "interpretation": "The test driver assumed that every CLI success prints a JSON value. This is a driver assumption failure, not an observed component failure.",
+    "uncertainty": "Only this null-returning command was observed; no general CLI output contract is inferred."
+  }
+}

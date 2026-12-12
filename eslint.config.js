@@ -10,6 +10,8 @@ export default defineConfig([
   {
     ignores: [
       "dist",
+      // Independent fixture is typechecked by convex dev after prepare/codegen.
+      "examples/build-log-host/**",
       "storybook-static",
       "eslint.config.js",
       "**/_generated/**",

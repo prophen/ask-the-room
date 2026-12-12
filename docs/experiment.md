@@ -301,3 +301,29 @@ Live owner review writes still require owner credentials; no owner role was gran
 and no real finding was approved. Full matrix and hosted run evidence:
 docs/issue-9-acceptance.md. Issue acceptance remains incomplete pending those limits
 and human baseline review. No explain-more responses were queued at start.
+
+## Component reuse and evidence handoff — December 11, 2026
+
+Issue #10 installed a source copy of buildLog in a minimal second Convex app on
+an isolated anonymous local backend. Fresh host/component generation and component
+typechecking succeeded. The real backend smoke passed add/list/counts, paginated
+history, string IDs, host owner checks, all review decisions, stale revisions,
+counter transfers and resolution invalidation. CLI identities are administrator
+simulations, not browser/password/JWT sign-in evidence. Only synthetic fixture
+records were approved; the local backend was stopped afterwards.
+
+MCP status, public list/count queries and function metadata calls executed
+successfully after configuring this worktree's known dev deployment. The first
+missing-selector failure, CLI empty-null output assumption, pagination completion
+assumption and installed expert-skill ID exception were logged before corrections
+and resolved after validation, all unreviewed. No current explain-more requests
+were queued at the start. Existing reviews/history were preserved.
+
+The portable Markdown and JSON export now reconcile original inputs with later
+field corrections and are checked against live entries, counts and history.
+27 unit/backend tests, lint/typecheck, app build, and the independent host's live
+smoke passed. Exact commands, evidence classes and limits:
+[issue-10-evidence.md](issue-10-evidence.md) and
+[build-log-reuse.md](build-log-reuse.md). Manual acceptance from issue #9 is
+inherited, not repeated. No chosen-design change, production deploy, npm publishing,
+or issue #11 work. The original uncontrolled-baseline caveat still applies.

@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-12T04:39:54.785Z",
+  "runtime": "real anonymous local Convex backend",
+  "convex": "1.51.2",
+  "identity": "administrator-simulated CLI identities; no JWT or browser sign-in",
+  "checks": [
+    "anonymous and non-owner add rejected",
+    "add returns string ID; public pagination and cause filter cross component boundary",
+    "anonymous and non-owner review rejected",
+    "all three decisions update reviewed counters without double counting",
+    "history paginates all decisions and notes with packet revisions",
+    "correction moves counters, stale/long reviews reject, resolution invalidates approval and preserves history",
+    "component mutation and internal owner provisioning are inaccessible to public HTTP"
+  ],
+  "finalCounts": [
+    {
+      "cause": "docs-gap",
+      "count": 1,
+      "reviewed": 0
+    },
+    {
+      "cause": "docs-unclear",
+      "count": 1,
+      "reviewed": 0
+    },
+    {
+      "cause": "docs-outdated",
+      "count": 0,
+      "reviewed": 0
+    },
+    {
+      "cause": "agent-ignored-docs",
+      "count": 0,
+      "reviewed": 0
+    },
+    {
+      "cause": "product-bug",
+      "count": 0,
+      "reviewed": 0
+    },
+    {
+      "cause": "missing-feature",
+      "count": 0,
+      "reviewed": 0
+    },
+    {
+      "cause": "my-prompt",
+      "count": 0,
+      "reviewed": 0
+    },
+    {
+      "cause": "tooling-or-env",
+      "count": 0,
+      "reviewed": 0
+    },
+    {
+      "cause": "other",
+      "count": 0,
+      "reviewed": 0
+    }
+  ],
+  "syntheticEntries": 2,
+  "historyEvents": 5
+}

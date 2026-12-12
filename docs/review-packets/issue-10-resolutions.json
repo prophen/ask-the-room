@@ -1,0 +1,26 @@
+[
+  {
+    "source": "docs/entries/issue-10-mcp-selection.json",
+    "id": "j970w716a0je4vt77g2wfextcn8kzbn1",
+    "resolution": "Configured this worktree with the known development deployment. MCP status then selected posh-toucan-669; run successfully read buildLog:list and buildLog:counts, and functionSpec returned metadata. Production tools were not exercised.",
+    "evidence": "docs/issue-10-reuse-results.json; docs/issue-10-evidence.md; scripts/verify-build-log-export.mjs. No real finding approved."
+  },
+  {
+    "source": "docs/entries/issue-10-reuse-cli.json",
+    "id": "j97a4aakf6v24pfdpnvbxncswx8kyrze",
+    "resolution": "Handled empty successful CLI stdout as null. The real local second-host smoke completed all checks, including the provisioning and null-returning review/correction/resolution mutations.",
+    "evidence": "docs/issue-10-reuse-results.json; docs/issue-10-evidence.md; scripts/verify-build-log-export.mjs. No real finding approved."
+  },
+  {
+    "source": "docs/entries/issue-10-id-guidance.json",
+    "id": "j970jm8z07bj91w1vnjc1z3n2d8kywqd",
+    "resolution": "Followed installed authoring docs: string IDs in host validators, typed IDs inside component storage. The copied component generated fresh APIs, passed component typechecking and the real local host smoke. Documented the exception in docs/build-log-reuse.md; installed skill source remains unchanged.",
+    "evidence": "docs/issue-10-reuse-results.json; docs/issue-10-evidence.md; scripts/verify-build-log-export.mjs. No real finding approved."
+  },
+  {
+    "source": "docs/entries/issue-10-pagination-smoke.json",
+    "id": "j978v0ceqpj6gyhp6qj603yqjs8kyyke",
+    "resolution": "Changed the smoke driver to follow continueCursor until isDone for entries and history. On a fresh local backend, it returned exactly two unique entries and all four initial history events; the complete smoke passed.",
+    "evidence": "docs/issue-10-reuse-results.json; docs/issue-10-evidence.md; scripts/verify-build-log-export.mjs. No real finding approved."
+  }
+]
