@@ -1,6 +1,82 @@
 # Build log
 
-Exported 2026-12-11T15:07:04.585Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-12T04:14:12.298Z. Cause classifications are provisional until reviewed by Nikema.
+
+## VoiceOver submission confirmation
+
+- Entry: j97bpxngv5ae58paf85rj787fd8kyy8q
+- At: 2026-12-12T04:09:11.942Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: partly
+
+**Task:** Finish physical iPhone Safari VoiceOver acceptance.
+
+**First attempt:** Nikema entered a question using VoiceOver and activated Ask question.
+
+### Review packet
+
+**What happened:** The successful submission was visible but its confirmation was not heard during the VoiceOver test.
+
+**Evidence:**
+
+- Nikema reported the question appeared on the Mac but Question sent was not spoken.
+- AskForm calls input.focus() when the request settles, at the same time as updating the status message.
+- SubmissionDoesNotStealFocus failed before the fix: Continue reading was expected to retain focus, but the textarea received focus when submission completed.
+- Removed forced textarea focus on request completion and explicitly declared the persistent status region polite and atomic. Nikema confirmed Question sent was spoken after refreshing Safari, then confirmed question-specific upvote labels and voted/unvoted state with VoiceOver.
+
+**Proposed interpretation:** Forced focus may compete with the polite announcement. The current status role already implies a polite live region; explicit attributes and preserving focus are a compatibility change, not proof of a missing role.
+
+**What’s uncertain:** The physical results are user-reported. The test reproduced focus theft, but cannot prove it was the sole reason VoiceOver omitted the original confirmation. Exact device and browser versions were not collected.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> The question appeared on the Mac, but Nikema did not hear Question sent.
+
+**Resolution:** Removed forced textarea focus on request completion and explicitly declared the persistent status region polite and atomic. Nikema confirmed Question sent was spoken after refreshing Safari, then confirmed question-specific upvote labels and voted/unvoted state with VoiceOver.
+
+**Docs consulted:**
+
+- https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22.html
+
+## Question submission feedback after intake closes
+
+- Entry: j978qe03mn0zqk8yfbv7drnx5d8kyck8
+- At: 2026-12-12T03:55:09.493Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Run physical iPhone Comet acceptance checks.
+
+**First attempt:** After successfully asking a question, close intake on the Mac and try another question on the phone.
+
+### Review packet
+
+**What happened:** During the phone check, the interface misleadingly showed a sent message while questions were closed.
+
+**Evidence:**
+
+- Nikema reported this during the physical iPhone Comet check; voting while closed and reopening worked.
+- src/Audience.tsx only clears success feedback when a valid submission starts, not when editing a new draft or closing intake.
+- SuccessDoesNotDescribeNextDraft failed before the fix because Question sent remained after closure; it passes after the fix, including blocked keyboard submission, preserved draft, reopening, and editing the next draft.
+- Cleared stale success feedback on edits and intake transitions, and placed explicit closed/draft-not-sent feedback below the submit button. Nikema confirmed the corrected message on iPhone Comet. The regression test reproduces the original stale success and passes after the fix.
+
+**Proposed interpretation:** Stale feedback from the previous successful submission can be mistaken for confirmation of the current draft.
+
+**What’s uncertain:** The original exact phone interaction was not directly observed. The corrected closed-state message was verified by Nikema; no closed-intake backend acceptance is claimed.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Nikema reported that the interface said the question was sent although no new question appeared. AskForm retains its previous success feedback when the draft changes or intake closes.
+
+**Resolution:** Cleared stale success feedback on edits and intake transitions, and placed explicit closed/draft-not-sent feedback below the submit button. Nikema confirmed the corrected message on iPhone Comet. The regression test reproduces the original stale success and passes after the fix.
 
 ## Review history component ID boundary
 

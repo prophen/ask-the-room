@@ -105,7 +105,12 @@ export function AskForm({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
-  const input = useRef<HTMLTextAreaElement>(null);
+  const [previousOpen, setPreviousOpen] = useState(open);
+  if (previousOpen !== open) {
+    setPreviousOpen(open);
+    setFeedback("");
+    setError("");
+  }
   const busy = useRef(false);
   return (
     <form
@@ -141,14 +146,13 @@ export function AskForm({
           .finally(() => {
             busy.current = false;
             setPending(false);
-            input.current?.focus();
           });
       }}
     >
       {!open && (
         <p role="status">
-          Questions are closed. You can still read the room’s questions; closing
-          intake does not close voting.
+          Questions are closed. You can still read and vote on the room’s
+          questions.
         </p>
       )}
       {identity === undefined && (
@@ -162,14 +166,17 @@ export function AskForm({
       )}
       <label htmlFor="question-body">Your question</label>
       <textarea
-        ref={input}
         id="question-body"
         rows={3}
         maxLength={280}
         value={body}
         readOnly={pending}
-        aria-describedby="question-help"
-        onChange={(e) => setBody(e.target.value)}
+        aria-describedby="question-help question-feedback"
+        onChange={(e) => {
+          setBody(e.target.value);
+          setFeedback("");
+          setError("");
+        }}
         onKeyDown={(e) => {
           if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
             e.preventDefault();
@@ -189,7 +196,18 @@ export function AskForm({
         {pending ? "Sending…" : "Ask question"}
       </button>
       {error && <p role="alert">{error}</p>}
-      <p role="status">{feedback}</p>
+      <p
+        id="question-feedback"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {open
+          ? feedback
+          : body.trim()
+            ? "Your draft has not been sent. Questions are closed."
+            : "Questions are closed. New questions cannot be sent."}
+      </p>
     </form>
   );
 }
