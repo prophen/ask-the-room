@@ -1,6 +1,95 @@
 # Build log
 
-Exported 2026-12-12T16:09:39.856Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-12T16:32:23.595Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Live share assets absent from release base
+
+- Entry: j97enw6kn6t664kbjt2gdc3cyx8kz3p6
+- At: 2026-12-12T16:31:41.903Z
+- Phase: deploy
+- Cause: other
+- Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
+- Docs answered: partly
+
+**Task:** Prepare the next frontend release without removing already published metadata and icons.
+
+**First attempt:** Compared the current production HTML with index.html on the latest origin/main release base.
+
+### Review packet
+
+**What happened:** Production includes a newer asset-only publication than this release branch's base. Source inspection located the matching uncommitted files in the production-acceptance checkout.
+
+**Evidence:**
+
+- Fresh origin/main was ece6c7d; its index.html has no Open Graph tags and it has no public directory.
+- Public production GET on December 12 returned Open Graph/Twitter tags and social-share.png/icon URLs.
+- The production log's Older checkout mistaken for current app status entry records hosting deployment bfe7e903-af55-4e26-aa70-7a620b2557d7.
+
+**Proposed interpretation:** Published assets had not yet been incorporated into the branch used for the next release, creating a regression risk. No regression has been deployed by this thread.
+
+**What’s uncertain:** This does not establish why those changes were uncommitted, or prove social-platform preview cache behavior. Asset byte checks cannot replace a full browser acceptance run.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Production serves social-share metadata and icons absent from origin/main; rebuilding and uploading that base would remove them.
+
+**Resolution:** Preserved the already-published metadata and five assets in merged PR #27. After production publication c190ba95-6c14-45ef-a74e-ceced746107f, browser fetch hashes for all five assets match their pre-release hashes. The served new JavaScript uses the production backend URL. No social-platform cache behavior is claimed.
+
+**Evidence:** docs/issue-12-release.md; docs/issue-12-production-results.json; approved production execution and browser checks on December 12, 2026.
+
+**Docs consulted:**
+
+- docs/issue-11-production.md
+
+## Release documentation retained pre-production status
+
+- Entry: j97cvcqz5p0kfp7j4j77fyrpns8kz19w
+- At: 2026-12-12T16:31:38.985Z
+- Phase: deploy
+- Cause: other
+- Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
+- Docs answered: yes
+
+**Task:** Prepare accurate visitor and setup documentation for the released demo.
+
+**First attempt:** Read the README and release runbook alongside the completed production acceptance record.
+
+### Review packet
+
+**What happened:** Current release status was appended to the documentation without updating earlier present-tense summaries. The reuse guide also still tells readers to verify the production export against dev.
+
+**Evidence:**
+
+- README.md Current milestone and Next sections describe production as unpublished/future.
+- docs/issue-11-acceptance.md records completed API checks and user-reported browser and phone checks.
+- package.json log:export reads .env.production.example; docs/build-log-reuse.md still supplies .env.local to the verifier.
+
+**Proposed interpretation:** The release documentation accumulated historical updates but retained stale entry-point instructions. This is a documentation maintenance error, not evidence of a Convex defect.
+
+**What’s uncertain:** The production acceptance evidence is inherited and has not been repeated here. Corrected documentation does not establish new browser, accessibility, load or security results.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> README says the frontend has not been published and production hosting remains next; the issue-11 runbook opening also says acceptance is pending, while its final section and issue-11-acceptance.md record completion.
+
+**Resolution:** Corrected README, reuse export verification and historical runbook entry points. Relative README links and public production/repository URLs were checked. Deployed merged source 9d2fa3a to beaming-pika-848; the production browser renders the new homepage and resolves SAMPLE through its join link. Full auth/phone acceptance remains inherited from issue #11, not repeated by this documentation correction.
+
+**Evidence:** docs/issue-12-release.md; docs/issue-12-production-results.json; approved production execution and browser checks on December 12, 2026.
+
+**Docs consulted:**
+
+- README.md
+- docs/issue-11-production.md
+- docs/issue-11-acceptance.md
+- docs/build-log-reuse.md
 
 ## Older checkout mistaken for current app status
 
@@ -2039,6 +2128,90 @@ Source: [preserved input](docs/entries/issue-11-upload-tls.json); live entry: j9
 }
 ```
 
+### docs/entries/issue-12-live-asset-drift.json
+
+Source: [preserved input](docs/entries/issue-12-live-asset-drift.json); live entry: j97enw6kn6t664kbjt2gdc3cyx8kz3p6. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Pending byte comparison and preservation of the live assets in this release branch. No production deployment was attempted.",
+  "current": "Preserved the already-published metadata and five assets in merged PR #27. After production publication c190ba95-6c14-45ef-a74e-ceced746107f, browser fetch hashes for all five assets match their pre-release hashes. The served new JavaScript uses the production backend URL. No social-platform cache behavior is claimed."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Production includes a newer asset-only publication than this release branch's base. Source inspection located the matching uncommitted files in the production-acceptance checkout.",
+    "evidence": [
+      "Fresh origin/main was ece6c7d; its index.html has no Open Graph tags and it has no public directory.",
+      "Public production GET on December 12 returned Open Graph/Twitter tags and social-share.png/icon URLs.",
+      "The production log's Older checkout mistaken for current app status entry records hosting deployment bfe7e903-af55-4e26-aa70-7a620b2557d7."
+    ],
+    "interpretation": "Published assets had not yet been incorporated into the branch used for the next release, creating a regression risk. No regression has been deployed by this thread.",
+    "uncertainty": "This does not establish why those changes were uncommitted, or prove social-platform preview cache behavior. Asset byte checks cannot replace a full browser acceptance run."
+  },
+  "current": {
+    "evidence": [
+      "Fresh origin/main was ece6c7d; its index.html has no Open Graph tags and it has no public directory.",
+      "Public production GET on December 12 returned Open Graph/Twitter tags and social-share.png/icon URLs.",
+      "The production log's Older checkout mistaken for current app status entry records hosting deployment bfe7e903-af55-4e26-aa70-7a620b2557d7."
+    ],
+    "interpretation": "Published assets had not yet been incorporated into the branch used for the next release, creating a regression risk. No regression has been deployed by this thread.",
+    "uncertainty": "This does not establish why those changes were uncommitted, or prove social-platform preview cache behavior. Asset byte checks cannot replace a full browser acceptance run.",
+    "whatHappened": "Production includes a newer asset-only publication than this release branch's base. Source inspection located the matching uncommitted files in the production-acceptance checkout."
+  }
+}
+```
+
+### docs/entries/issue-12-release-docs.json
+
+Source: [preserved input](docs/entries/issue-12-release-docs.json); live entry: j97cvcqz5p0kfp7j4j77fyrpns8kz19w. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Pending correction and local validation; no production write authorized in this thread.",
+  "current": "Corrected README, reuse export verification and historical runbook entry points. Relative README links and public production/repository URLs were checked. Deployed merged source 9d2fa3a to beaming-pika-848; the production browser renders the new homepage and resolves SAMPLE through its join link. Full auth/phone acceptance remains inherited from issue #11, not repeated by this documentation correction."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Current release status was appended to the documentation without updating earlier present-tense summaries. The reuse guide also still tells readers to verify the production export against dev.",
+    "evidence": [
+      "README.md Current milestone and Next sections describe production as unpublished/future.",
+      "docs/issue-11-acceptance.md records completed API checks and user-reported browser and phone checks.",
+      "package.json log:export reads .env.production.example; docs/build-log-reuse.md still supplies .env.local to the verifier."
+    ],
+    "interpretation": "The release documentation accumulated historical updates but retained stale entry-point instructions. This is a documentation maintenance error, not evidence of a Convex defect.",
+    "uncertainty": "The production acceptance evidence is inherited and has not been repeated here. Corrected documentation does not establish new browser, accessibility, load or security results."
+  },
+  "current": {
+    "evidence": [
+      "README.md Current milestone and Next sections describe production as unpublished/future.",
+      "docs/issue-11-acceptance.md records completed API checks and user-reported browser and phone checks.",
+      "package.json log:export reads .env.production.example; docs/build-log-reuse.md still supplies .env.local to the verifier."
+    ],
+    "interpretation": "The release documentation accumulated historical updates but retained stale entry-point instructions. This is a documentation maintenance error, not evidence of a Convex defect.",
+    "uncertainty": "The production acceptance evidence is inherited and has not been repeated here. Corrected documentation does not establish new browser, accessibility, load or security results.",
+    "whatHappened": "Current release status was appended to the documentation without updating earlier present-tense summaries. The reuse guide also still tells readers to verify the production export against dev."
+  }
+}
+```
+
 ### docs/entries/issue-6-closed-story-layout.json
 
 Source: [preserved input](docs/entries/issue-6-closed-story-layout.json); live entry: j973anjm8kzeef1fjd6r75a7018kw8ap. matched by feature and task.
@@ -2604,20 +2777,3 @@ Source: [preserved input](docs/entries/speaker-draft-session.json); live entry: 
   }
 }
 ```
-
-## Local findings awaiting production publication — issue #12
-
-These two real findings remain unreviewed and are not included in the live counts
-above. Originals were saved before correction; production writes await approval.
-
-- [Stale release documentation](docs/entries/pending/issue-12-release-docs.json):
-  corrected the README and reuse/runbook entry points; public URLs and local links
-  checked. Production sample availability remains explicitly pending.
-- [Live share assets absent from release base](docs/entries/pending/issue-12-live-asset-drift.json):
-  preserved the already-live metadata and five assets; live tag and byte comparisons
-  passed. No production deployment occurred.
-
-Each original includes observations, evidence, interpretation and uncertainty.
-[Release evidence and limits](docs/issue-12-release.md) records observed corrections.
-Use entries:resolve after authorized insertion; neither correction authorizes a
-review. Preserve this local appendix when refreshing the live export.

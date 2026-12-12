@@ -1,7 +1,72 @@
 {
-  "exportedAt": "2026-12-12T16:09:39.856Z",
+  "exportedAt": "2026-12-12T16:32:23.595Z",
   "source": "https://beaming-pika-848.convex.cloud",
   "entries": [
+    {
+      "_creationTime": 1797093101903.6504,
+      "_id": "j97enw6kn6t664kbjt2gdc3cyx8kz3p6",
+      "at": 1797093101903,
+      "cause": "other",
+      "docsAnswered": "partly",
+      "docsConsulted": [
+        "docs/issue-11-production.md"
+      ],
+      "error": "Production serves social-share metadata and icons absent from origin/main; rebuilding and uploading that base would remove them.",
+      "evidence": "docs/issue-12-release.md; docs/issue-12-production-results.json; approved production execution and browser checks on December 12, 2026.",
+      "feature": "Live share assets absent from release base",
+      "phase": "deploy",
+      "resolution": "Preserved the already-published metadata and five assets in merged PR #27. After production publication c190ba95-6c14-45ef-a74e-ceced746107f, browser fetch hashes for all five assets match their pre-release hashes. The served new JavaScript uses the production backend URL. No social-platform cache behavior is claimed.",
+      "reviewHistoryInitialized": true,
+      "reviewPacket": {
+        "evidence": [
+          "Fresh origin/main was ece6c7d; its index.html has no Open Graph tags and it has no public directory.",
+          "Public production GET on December 12 returned Open Graph/Twitter tags and social-share.png/icon URLs.",
+          "The production log's Older checkout mistaken for current app status entry records hosting deployment bfe7e903-af55-4e26-aa70-7a620b2557d7."
+        ],
+        "interpretation": "Published assets had not yet been incorporated into the branch used for the next release, creating a regression risk. No regression has been deployed by this thread.",
+        "uncertainty": "This does not establish why those changes were uncommitted, or prove social-platform preview cache behavior. Asset byte checks cannot replace a full browser acceptance run.",
+        "whatHappened": "Production includes a newer asset-only publication than this release branch's base. Source inspection located the matching uncommitted files in the production-acceptance checkout."
+      },
+      "reviewed": false,
+      "revision": 1,
+      "task": "Prepare the next frontend release without removing already published metadata and icons.",
+      "whatTried": "Compared the current production HTML with index.html on the latest origin/main release base.",
+      "whoHitIt": "agent"
+    },
+    {
+      "_creationTime": 1797093098985.8767,
+      "_id": "j97cvcqz5p0kfp7j4j77fyrpns8kz19w",
+      "at": 1797093098985,
+      "cause": "other",
+      "docsAnswered": "yes",
+      "docsConsulted": [
+        "README.md",
+        "docs/issue-11-production.md",
+        "docs/issue-11-acceptance.md",
+        "docs/build-log-reuse.md"
+      ],
+      "error": "README says the frontend has not been published and production hosting remains next; the issue-11 runbook opening also says acceptance is pending, while its final section and issue-11-acceptance.md record completion.",
+      "evidence": "docs/issue-12-release.md; docs/issue-12-production-results.json; approved production execution and browser checks on December 12, 2026.",
+      "feature": "Release documentation retained pre-production status",
+      "phase": "deploy",
+      "resolution": "Corrected README, reuse export verification and historical runbook entry points. Relative README links and public production/repository URLs were checked. Deployed merged source 9d2fa3a to beaming-pika-848; the production browser renders the new homepage and resolves SAMPLE through its join link. Full auth/phone acceptance remains inherited from issue #11, not repeated by this documentation correction.",
+      "reviewHistoryInitialized": true,
+      "reviewPacket": {
+        "evidence": [
+          "README.md Current milestone and Next sections describe production as unpublished/future.",
+          "docs/issue-11-acceptance.md records completed API checks and user-reported browser and phone checks.",
+          "package.json log:export reads .env.production.example; docs/build-log-reuse.md still supplies .env.local to the verifier."
+        ],
+        "interpretation": "The release documentation accumulated historical updates but retained stale entry-point instructions. This is a documentation maintenance error, not evidence of a Convex defect.",
+        "uncertainty": "The production acceptance evidence is inherited and has not been repeated here. Corrected documentation does not establish new browser, accessibility, load or security results.",
+        "whatHappened": "Current release status was appended to the documentation without updating earlier present-tense summaries. The reuse guide also still tells readers to verify the production export against dev."
+      },
+      "reviewed": false,
+      "revision": 1,
+      "task": "Prepare accurate visitor and setup documentation for the released demo.",
+      "whatTried": "Read the README and release runbook alongside the completed production acceptance record.",
+      "whoHitIt": "agent"
+    },
     {
       "_creationTime": 1797091273658.1333,
       "_id": "j975592y10p5f6fymewp2p4x818kzp59",
@@ -975,6 +1040,8 @@
     }
   ],
   "histories": {
+    "j97enw6kn6t664kbjt2gdc3cyx8kz3p6": [],
+    "j97cvcqz5p0kfp7j4j77fyrpns8kz19w": [],
     "j975592y10p5f6fymewp2p4x818kzp59": [],
     "j97cfsqvcrx8thdam658mvka3d8kzq61": [],
     "j977x3fxw7nt0ve4qbwva3420s8ky4fp": [],
@@ -1109,7 +1176,7 @@
     },
     {
       "cause": "other",
-      "count": 26,
+      "count": 28,
       "reviewed": 1
     }
   ],
@@ -1675,6 +1742,76 @@
             "interpretation": "The reported failure occurred in the upload transport. Its underlying network or TLS cause is unknown.",
             "uncertainty": "No diagnosis establishes which peer or network layer caused the failure. Cleanup was reported by the CLI, not independently audited.",
             "whatHappened": "Backend deployment succeeded, but the static upload failed before publication."
+          }
+        }
+      ]
+    },
+    {
+      "source": "docs/entries/issue-12-live-asset-drift.json",
+      "entryId": "j97enw6kn6t664kbjt2gdc3cyx8kz3p6",
+      "status": "matched by feature and task",
+      "changes": [
+        {
+          "field": "resolution",
+          "original": "Pending byte comparison and preservation of the live assets in this release branch. No production deployment was attempted.",
+          "current": "Preserved the already-published metadata and five assets in merged PR #27. After production publication c190ba95-6c14-45ef-a74e-ceced746107f, browser fetch hashes for all five assets match their pre-release hashes. The served new JavaScript uses the production backend URL. No social-platform cache behavior is claimed."
+        },
+        {
+          "field": "reviewPacket",
+          "original": {
+            "whatHappened": "Production includes a newer asset-only publication than this release branch's base. Source inspection located the matching uncommitted files in the production-acceptance checkout.",
+            "evidence": [
+              "Fresh origin/main was ece6c7d; its index.html has no Open Graph tags and it has no public directory.",
+              "Public production GET on December 12 returned Open Graph/Twitter tags and social-share.png/icon URLs.",
+              "The production log's Older checkout mistaken for current app status entry records hosting deployment bfe7e903-af55-4e26-aa70-7a620b2557d7."
+            ],
+            "interpretation": "Published assets had not yet been incorporated into the branch used for the next release, creating a regression risk. No regression has been deployed by this thread.",
+            "uncertainty": "This does not establish why those changes were uncommitted, or prove social-platform preview cache behavior. Asset byte checks cannot replace a full browser acceptance run."
+          },
+          "current": {
+            "evidence": [
+              "Fresh origin/main was ece6c7d; its index.html has no Open Graph tags and it has no public directory.",
+              "Public production GET on December 12 returned Open Graph/Twitter tags and social-share.png/icon URLs.",
+              "The production log's Older checkout mistaken for current app status entry records hosting deployment bfe7e903-af55-4e26-aa70-7a620b2557d7."
+            ],
+            "interpretation": "Published assets had not yet been incorporated into the branch used for the next release, creating a regression risk. No regression has been deployed by this thread.",
+            "uncertainty": "This does not establish why those changes were uncommitted, or prove social-platform preview cache behavior. Asset byte checks cannot replace a full browser acceptance run.",
+            "whatHappened": "Production includes a newer asset-only publication than this release branch's base. Source inspection located the matching uncommitted files in the production-acceptance checkout."
+          }
+        }
+      ]
+    },
+    {
+      "source": "docs/entries/issue-12-release-docs.json",
+      "entryId": "j97cvcqz5p0kfp7j4j77fyrpns8kz19w",
+      "status": "matched by feature and task",
+      "changes": [
+        {
+          "field": "resolution",
+          "original": "Pending correction and local validation; no production write authorized in this thread.",
+          "current": "Corrected README, reuse export verification and historical runbook entry points. Relative README links and public production/repository URLs were checked. Deployed merged source 9d2fa3a to beaming-pika-848; the production browser renders the new homepage and resolves SAMPLE through its join link. Full auth/phone acceptance remains inherited from issue #11, not repeated by this documentation correction."
+        },
+        {
+          "field": "reviewPacket",
+          "original": {
+            "whatHappened": "Current release status was appended to the documentation without updating earlier present-tense summaries. The reuse guide also still tells readers to verify the production export against dev.",
+            "evidence": [
+              "README.md Current milestone and Next sections describe production as unpublished/future.",
+              "docs/issue-11-acceptance.md records completed API checks and user-reported browser and phone checks.",
+              "package.json log:export reads .env.production.example; docs/build-log-reuse.md still supplies .env.local to the verifier."
+            ],
+            "interpretation": "The release documentation accumulated historical updates but retained stale entry-point instructions. This is a documentation maintenance error, not evidence of a Convex defect.",
+            "uncertainty": "The production acceptance evidence is inherited and has not been repeated here. Corrected documentation does not establish new browser, accessibility, load or security results."
+          },
+          "current": {
+            "evidence": [
+              "README.md Current milestone and Next sections describe production as unpublished/future.",
+              "docs/issue-11-acceptance.md records completed API checks and user-reported browser and phone checks.",
+              "package.json log:export reads .env.production.example; docs/build-log-reuse.md still supplies .env.local to the verifier."
+            ],
+            "interpretation": "The release documentation accumulated historical updates but retained stale entry-point instructions. This is a documentation maintenance error, not evidence of a Convex defect.",
+            "uncertainty": "The production acceptance evidence is inherited and has not been repeated here. Corrected documentation does not establish new browser, accessibility, load or security results.",
+            "whatHappened": "Current release status was appended to the documentation without updating earlier present-tense summaries. The reuse guide also still tells readers to verify the production export against dev."
           }
         }
       ]

@@ -1,16 +1,17 @@
 # Issue #12 — sample and release guide
 
-Prepared December 12, 2026. Production remains beaming-pika-848; verified dev is
-posh-toucan-669. MCP status confirmed both after this fresh worktree's ignored
-`.env.local` was configured; the initial status call reported a missing selector
-(the previously recorded worktree-configuration limitation). No deployment key
-override was present. No production mutation, deployment, account creation,
-role grant, credential reset or finding review occurred in this thread.
+Released December 12, 2026 after Nikema explicitly approved production deployment,
+sample setup, findings, private backup and verification. Production:
+[beaming-pika-848](https://beaming-pika-848.convex.site).
+[Join SAMPLE](https://beaming-pika-848.convex.site/t/SAMPLE).
 
-The sample backend is deployed and seeded on **dev only**. Production public
-`talks:getByCode` returned null for SAMPLE. Production home/build-log/repository
-links returned HTTP 200. The production sample cannot be advertised as ready
-until the approval steps below are completed. No #13 video or #14 case study work.
+Deployed merged commit `9d2fa3a9bc46d142ba5f44d32fb7cd6f74d1036b` from PR #27
+(all four checks passed; Nikema accepted the six Chromatic changes). Hosting
+release: `c190ba95-6c14-45ef-a74e-ceced746107f`. The sample is discoverable from
+the live home page. No #13 video or #14 case-study work was added.
+
+The preparation records below retain their original evidence classes. The final
+production results at the end supersede earlier pending statuses.
 
 ## Sample contract
 
@@ -58,10 +59,10 @@ creation still works and the sample stays unavailable. Owner provisioning is a
 separate administrative action; see the hosting runbook and do not rerun its
 historical provisioning command against this project's existing owner.
 
-## Production actions awaiting explicit approval
+## Production sequence (approved and executed below)
 
 The convex-deploy-guard skill requires a fresh explicit yes per production action.
-This is a prepared proposal, not authorization to run these commands.
+Nikema approved this proposal in this thread; future deployments and resets still need their own authorization.
 
 1. Review/merge this PR and recheck the current production target, deployed assets,
    latest main and public review queue. Production is authoritative for evidence.
@@ -82,7 +83,7 @@ This is a prepared proposal, not authorization to run these commands.
 
    Production reset, if later wanted, is a separately approved action:
    `npx convex run --deployment beaming-pika-848 sample:reset '{}'`.
-4. Approve adding the two unreviewed real findings in `docs/entries/pending/`
+4. Approve adding the two unreviewed real findings in `docs/entries/`
    through the component's `entries:add`, then recording validated resolutions
    with `entries:resolve`. Inspect for existing feature/task matches first;
    `add` is not idempotent. Keep original JSON unchanged and do not approve a
@@ -130,7 +131,7 @@ appropriate approval. No data deletion or restore is part of this release.
 ## Preserved assets and privacy check
 
 Public production had newer share metadata/icons absent from origin/main ece6c7d.
-Before fixing, saved `entries/pending/issue-12-live-asset-drift.json`. Copied the
+Before fixing, saved `entries/issue-12-live-asset-drift.json`. Copied the
 already published `index.html` metadata and five public assets from the production
 acceptance checkout; HTTP reads confirmed all five files byte-for-byte and all
 share/icon metadata tags match production. No new graphic or design was invented.
@@ -145,19 +146,20 @@ history rewritten. Public owner name, deployment URLs, fixture IDs and evidence
 provenance remain intentional. Existing unresolved findings and review notes are
 preserved. New sample content contains no real attendee/person information.
 
-## Pending findings and observed resolutions
+## Finding preparation and observed resolutions
 
-Both originals below were saved before correction and remain unreviewed/local,
-awaiting authorization to add them to authoritative production:
+Both originals below were saved before correction. They were subsequently published
+and resolved after validation, remain unreviewed, and were moved unchanged from
+the pending directory to the top-level entries directory:
 
-- `entries/pending/issue-12-release-docs.json`: corrected stale README/reuse/runbook
+- `entries/issue-12-release-docs.json`: corrected stale README/reuse/runbook
   entry points; checked relative README links and public URLs. Historical evidence
   remains labeled, and production sample availability is explicitly pending.
-- `entries/pending/issue-12-live-asset-drift.json`: included the exact already-live
+- `entries/issue-12-live-asset-drift.json`: included the exact already-live
   metadata and five assets after successful byte/tag comparison. This prevents
   the identified omission in the prepared artifact; it is not a deployment claim.
 
-When added, use `entries:resolve` to record these observed outcomes. Packet changes
+The approved publication used `entries:resolve` to record these outcomes. Packet changes
 must use `entries:updateReviewPacket`, never direct cause edits. Review options
 remain “This is clear and fair,” “Explain this more,” and “Leave it unresolved.”
 Only Nikema's explicit finding-specific agreement authorizes reviewed=true.
@@ -167,7 +169,61 @@ npm run log:export
 node --env-file=.env.production.example scripts/verify-build-log-export.mjs
 ```
 
-The exporter scans top-level `docs/entries/*.json`; the pending subdirectory keeps
-unpublished originals separate from live reconciliation. Keep the pending-note
-appendix in BUILD_LOG.md until those findings are added; an export regenerates the
-live snapshot and replaces that appendix. Do not silently discard local evidence.
+The exporter scans top-level `docs/entries/*.json`. Both issue-12 originals now
+reconcile to live entries; the old pending appendix is removed by the fresh export.
+Original contents were not rewritten.
+
+## Approved production execution and acceptance
+
+- Confirmed merged source and deployment with MCP; `.env.local` remained on dev
+  and no deploy-key override was present. Fresh production public export had 33
+  records, two reviewed, zero explanation requests and four history events.
+- Created a private production snapshot with `--include-file-storage` outside the
+  repository in an owner-only directory. ZIP integrity passed (63 archive members;
+  223,317 bytes), including app, auth and buildLog component data. Archived eight
+  previously served frontend files with hashes before upload. Sensitive backup
+  contents/paths are not committed. No restore rehearsal was performed.
+- Administrator inspection of that snapshot found exactly one owner, matching
+  the speaker of the accepted 67EVAL talk. SAMPLE was absent. No account, role or
+  credential change was needed. The accepted fixture talks remain unchanged.
+- Repeated 30 unit/backend tests and lint/typecheck successfully, then ran
+  `npm run deploy -- --spa` in a PTY and confirmed its production target under
+  the existing approval. Production build, additive schema/index push and upload
+  succeeded. Served JS is `index-koqZXIj7.js`, using only the production backend
+  URL. Existing CSS remains `index-BslAeSQa.css`.
+- Ran internal `sample:setup` with the verified existing owner: four unanswered
+  questions, one answered-state example, all five labeled and at zero votes.
+  A second call returned the same code and left public sample data unchanged.
+  No production reset was run; dev/unit reset evidence is retained above.
+- Agent-operated desktop browser: followed home → sample, submitted one labeled
+  release-verification question, observed its successful submission and cleared
+  draft, and toggled its vote on/off. A separate browser profile received the
+  0 → 1 → 0 vote changes without refresh. Opened the labeled answered example;
+  direct navigation/reload resolved SAMPLE. Widths 1280 and 375 had no horizontal
+  overflow, and inspected snapshots reported no console errors. These are desktop
+  viewport checks, not physical-phone or screen-reader acceptance.
+- `/start` and `/t/SAMPLE/speaker` rendered their signed-out sign-in gates. No
+  password sign-in or authenticated moderation was repeated. Issue-11's API and
+  user-reported owner/phone acceptance remain inherited, explicitly not upgraded.
+- Browser fetch hashes for the five share/icon files matched the pre-release
+  hashes. The signed-out build log renders 35 records and has no Save review
+  controls. Anonymous review and public internal-owner/sample-maintenance calls
+  were rejected. No synthetic finding approval was used for these checks.
+- Published and resolved findings `j97cvcqz5p0kfp7j4j77fyrpns8kz19w` (release docs)
+  and `j97enw6kn6t664kbjt2gdc3cyx8kz3p6` (asset drift). Both remain unreviewed.
+  The fresh export contains **35 records = 34 real findings + one synthetic
+  authorization fixture**, two reviewed, zero explanation requests and four
+  preserved history events. Every pre-release evidence record/history remained
+  exactly unchanged. The new findings have no review decisions/history.
+- Compared root users/talks/questions/votes with the private pre-release snapshot:
+  every old row is unchanged. Added zero users, one sample talk, six questions
+  (five seeded plus one labeled browser-verification question), and zero net votes.
+  Verification removed only its own vote; it did not delete any data.
+
+Machine evidence: [production results](issue-12-production-results.json) and
+[data preservation](issue-12-data-preservation.json). The original dev results
+remain separate. Release docs/evidence were updated after deployment; they do not
+require another frontend publication. No production load test, VoiceOver run,
+exhaustive security audit, social-platform cache verification or restore rehearsal
+is claimed. All four issue-12 acceptance criteria are now observed; the evidence
+follow-up PR updates the repository's former pending-release wording.

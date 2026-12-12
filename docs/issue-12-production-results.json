@@ -1,0 +1,68 @@
+{
+  "sourceCommit": "9d2fa3a9bc46d142ba5f44d32fb7cd6f74d1036b",
+  "target": "beaming-pika-848",
+  "hostingDeployment": "c190ba95-6c14-45ef-a74e-ceced746107f",
+  "at": "2026-12-12T16:30:05.904Z",
+  "privateBackup": {
+    "integrityChecked": true,
+    "includesFileStorage": true,
+    "frontendFiles": 8,
+    "restoreRehearsed": false
+  },
+  "sample": {
+    "code": "SAMPLE",
+    "seededQuestions": 5,
+    "initialVotes": 0,
+    "repeatedSetupUnchanged": true,
+    "existingOwnerReused": true
+  },
+  "findings": [
+    {
+      "file": "issue-12-release-docs.json",
+      "id": "j97cvcqz5p0kfp7j4j77fyrpns8kz19w",
+      "reviewed": false
+    },
+    {
+      "file": "issue-12-live-asset-drift.json",
+      "id": "j97enw6kn6t664kbjt2gdc3cyx8kz3p6",
+      "reviewed": false
+    }
+  ],
+  "evidence": {
+    "entries": 35,
+    "reviewed": 2,
+    "explainMore": 0,
+    "previousRecordsAndHistoryUnchanged": true
+  },
+  "access": {
+    "publicLogReadable": true,
+    "anonymousReviewDenied": true,
+    "publicOwnerGrantDenied": true,
+    "publicSampleSetupAndResetDenied": true
+  },
+  "browser": {
+    "homeToSample": true,
+    "sampleReload": true,
+    "submission": true,
+    "clearedDraftAfterSuccess": true,
+    "voteAndUnvote": true,
+    "crossProfileVoteUpdates": true,
+    "answeredExample": true,
+    "signInGates": true,
+    "viewportWidths": [
+      375,
+      1280
+    ],
+    "horizontalOverflow": false,
+    "consoleErrorsObserved": false,
+    "productionBackendOnly": true,
+    "shareAssetsUnchanged": true,
+    "retainedFixture": "One labeled Release verification question; its test vote was removed."
+  },
+  "limits": [
+    "No new password sign-in or authenticated speaker moderation run; issue-11 acceptance remains inherited.",
+    "Desktop browser viewport checks, not a physical phone or VoiceOver test.",
+    "No load test, exhaustive security audit or backup restore rehearsal.",
+    "No production reset executed; reset preservation was tested on dev and in unit tests."
+  ]
+}
