@@ -1,7 +1,37 @@
 {
-  "exportedAt": "2026-12-12T05:09:55.130Z",
-  "source": "https://posh-toucan-669.convex.cloud",
+  "exportedAt": "2026-12-12T06:14:10.153Z",
+  "source": "https://beaming-pika-848.convex.cloud",
   "entries": [
+    {
+      "_creationTime": 1797056016095.0427,
+      "_id": "j972thwewap7zbrymcs63s35718ky0tz",
+      "at": 1797056016095,
+      "cause": "other",
+      "docsAnswered": "yes",
+      "docsConsulted": [
+        "docs/issue-9-acceptance.md",
+        "docs/issue-11-production.md"
+      ],
+      "error": "Landing page says only part of it works so far, despite the Q&A features being implemented.",
+      "feature": "Stale partial-build landing-page copy",
+      "phase": "ui",
+      "resolution": "Replaced the obsolete milestone sentence with joining/starting instructions and changed Works now to build provenance. App build and Home accessibility/interaction check passed. Published frontend 1e0025a as hosting deployment 2b84df70-9e54-4c60-a80c-4d5f6ffe37a7; the production browser confirmed the new introduction and absence of both old phrases. Production auth and full Q&A acceptance remain pending.",
+      "reviewHistoryInitialized": true,
+      "reviewPacket": {
+        "evidence": [
+          "src/App.tsx Home introduction: It is being built on Convex with a coding agent, and only part of it works so far.",
+          "The same Home view already offers Join a talk and Start a talk."
+        ],
+        "interpretation": "The introductory copy was retained from an earlier development milestone.",
+        "uncertainty": "This wording correction does not establish successful production auth or Q&A acceptance; those checks remain pending.",
+        "whatHappened": "Nikema reported the landing page said only part of the app was working. Source inspection confirmed the old milestone sentence."
+      },
+      "reviewed": false,
+      "revision": 1,
+      "task": "Describe the implemented Q&A demo accurately on its production landing page.",
+      "whatTried": "Published the existing landing page unchanged with the first production build.",
+      "whoHitIt": "me"
+    },
     {
       "_creationTime": 1797052168565.6804,
       "_id": "j97bcpgsvq44rjawyn1rw4pqx58kzhwc",
@@ -826,6 +856,7 @@
     }
   ],
   "histories": {
+    "j972thwewap7zbrymcs63s35718ky0tz": [],
     "j97bcpgsvq44rjawyn1rw4pqx58kzhwc": [],
     "j97agbqh00enwg7r1h1642nsyh8kymdx": [],
     "j972sxp6xssqznzn76cvxrnt9d8kyyz1": [],
@@ -941,7 +972,7 @@
     },
     {
       "cause": "other",
-      "count": 21,
+      "count": 22,
       "reviewed": 1
     }
   ],
@@ -1306,6 +1337,39 @@
             "interpretation": "The terminal mode prevented the CLI from receiving the already-authorized confirmation.",
             "uncertainty": "No production code change was reported before this exit; the retry has not yet completed.",
             "whatHappened": "The deployment command exited before pushing backend code because its production confirmation could not read input."
+          }
+        }
+      ]
+    },
+    {
+      "source": "docs/entries/issue-11-landing-copy.json",
+      "entryId": "j972thwewap7zbrymcs63s35718ky0tz",
+      "status": "matched by feature and task",
+      "changes": [
+        {
+          "field": "resolution",
+          "original": "Pending validation of corrected copy; production publication not yet approved.",
+          "current": "Replaced the obsolete milestone sentence with joining/starting instructions and changed Works now to build provenance. App build and Home accessibility/interaction check passed. Published frontend 1e0025a as hosting deployment 2b84df70-9e54-4c60-a80c-4d5f6ffe37a7; the production browser confirmed the new introduction and absence of both old phrases. Production auth and full Q&A acceptance remain pending."
+        },
+        {
+          "field": "reviewPacket",
+          "original": {
+            "whatHappened": "Nikema reported the landing page said only part of the app was working. Source inspection confirmed the old milestone sentence.",
+            "evidence": [
+              "src/App.tsx Home introduction: It is being built on Convex with a coding agent, and only part of it works so far.",
+              "The same Home view already offers Join a talk and Start a talk."
+            ],
+            "interpretation": "The introductory copy was retained from an earlier development milestone.",
+            "uncertainty": "This wording correction does not establish successful production auth or Q&A acceptance; those checks remain pending."
+          },
+          "current": {
+            "evidence": [
+              "src/App.tsx Home introduction: It is being built on Convex with a coding agent, and only part of it works so far.",
+              "The same Home view already offers Join a talk and Start a talk."
+            ],
+            "interpretation": "The introductory copy was retained from an earlier development milestone.",
+            "uncertainty": "This wording correction does not establish successful production auth or Q&A acceptance; those checks remain pending.",
+            "whatHappened": "Nikema reported the landing page said only part of the app was working. Source inspection confirmed the old milestone sentence."
           }
         }
       ]

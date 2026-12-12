@@ -1,6 +1,47 @@
 # Build log
 
-Exported 2026-12-12T05:09:55.130Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-12T06:14:10.153Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Stale partial-build landing-page copy
+
+- Entry: j972thwewap7zbrymcs63s35718ky0tz
+- At: 2026-12-12T06:13:36.095Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Packet revision: 1
+- Who hit it: me
+- Docs answered: yes
+
+**Task:** Describe the implemented Q&A demo accurately on its production landing page.
+
+**First attempt:** Published the existing landing page unchanged with the first production build.
+
+### Review packet
+
+**What happened:** Nikema reported the landing page said only part of the app was working. Source inspection confirmed the old milestone sentence.
+
+**Evidence:**
+
+- src/App.tsx Home introduction: It is being built on Convex with a coding agent, and only part of it works so far.
+- The same Home view already offers Join a talk and Start a talk.
+
+**Proposed interpretation:** The introductory copy was retained from an earlier development milestone.
+
+**What’s uncertain:** This wording correction does not establish successful production auth or Q&A acceptance; those checks remain pending.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Landing page says only part of it works so far, despite the Q&A features being implemented.
+
+**Resolution:** Replaced the obsolete milestone sentence with joining/starting instructions and changed Works now to build provenance. App build and Home accessibility/interaction check passed. Published frontend 1e0025a as hosting deployment 2b84df70-9e54-4c60-a80c-4d5f6ffe37a7; the production browser confirmed the new introduction and absence of both old phrases. Production auth and full Q&A acceptance remain pending.
+
+**Docs consulted:**
+
+- docs/issue-9-acceptance.md
+- docs/issue-11-production.md
 
 ## First production static upload TLS failure
 
@@ -1590,6 +1631,46 @@ Source: [preserved input](docs/entries/issue-11-interactive-deploy.json); live e
 }
 ```
 
+### docs/entries/issue-11-landing-copy.json
+
+Source: [preserved input](docs/entries/issue-11-landing-copy.json); live entry: j972thwewap7zbrymcs63s35718ky0tz. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Pending validation of corrected copy; production publication not yet approved.",
+  "current": "Replaced the obsolete milestone sentence with joining/starting instructions and changed Works now to build provenance. App build and Home accessibility/interaction check passed. Published frontend 1e0025a as hosting deployment 2b84df70-9e54-4c60-a80c-4d5f6ffe37a7; the production browser confirmed the new introduction and absence of both old phrases. Production auth and full Q&A acceptance remain pending."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "Nikema reported the landing page said only part of the app was working. Source inspection confirmed the old milestone sentence.",
+    "evidence": [
+      "src/App.tsx Home introduction: It is being built on Convex with a coding agent, and only part of it works so far.",
+      "The same Home view already offers Join a talk and Start a talk."
+    ],
+    "interpretation": "The introductory copy was retained from an earlier development milestone.",
+    "uncertainty": "This wording correction does not establish successful production auth or Q&A acceptance; those checks remain pending."
+  },
+  "current": {
+    "evidence": [
+      "src/App.tsx Home introduction: It is being built on Convex with a coding agent, and only part of it works so far.",
+      "The same Home view already offers Join a talk and Start a talk."
+    ],
+    "interpretation": "The introductory copy was retained from an earlier development milestone.",
+    "uncertainty": "This wording correction does not establish successful production auth or Q&A acceptance; those checks remain pending.",
+    "whatHappened": "Nikema reported the landing page said only part of the app was working. Source inspection confirmed the old milestone sentence."
+  }
+}
+```
+
 ### docs/entries/issue-11-owner-target.json
 
 Source: [preserved input](docs/entries/issue-11-owner-target.json); live entry: j972sxp6xssqznzn76cvxrnt9d8kyyz1. matched by feature and task.
@@ -2233,14 +2314,3 @@ Source: [preserved input](docs/entries/speaker-draft-session.json); live entry: 
   }
 }
 ```
-
-
-## Pending publication — stale landing-page copy
-
-Local input: docs/entries/issue-11-landing-copy.json. Unreviewed; not part of the
-28-entry production import. Nikema reported that the landing page still said only
-part of the app worked. Production browser and src/App.tsx confirmed the old
-milestone wording. Interpretation: introductory copy was retained from an earlier
-milestone. The prepared correction describes joining/starting talks and replaces
-Works now with build provenance. Production publication remains pending approval.
-This copy correction does not establish successful production auth or Q&A acceptance.

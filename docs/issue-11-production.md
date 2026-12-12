@@ -255,3 +255,28 @@ This copy change is prepared locally, with production publication pending fresh
 approval. The finding remains local and unreviewed, pending authorization to add
 it to the production log; it is not included in the 28-entry import. The original
 input is preserved, and BUILD_LOG.md includes its pending-publication note.
+
+
+## Approved landing-copy publication
+
+Nikema approved publishing the corrected frontend and adding the unreviewed
+finding. Published frontend commit `1e0025a41f799814abe6e2a5e437906174b70649`
+as hosting deployment `2b84df70-9e54-4c60-a80c-4d5f6ffe37a7` on beaming-pika-848.
+The production browser confirmed the new joining/starting introduction and build
+provenance label; neither the old partial-build sentence nor Works now remains.
+Build/typecheck passed during upload. No backend code deployment was needed.
+
+Added finding `j972thwewap7zbrymcs63s35718ky0tz`, then recorded the observed
+resolution with entries:resolve after browser validation. It remains unreviewed.
+Refreshed the portable snapshot from production, now the authoritative source.
+`npm run log:export` now reads the public production configuration rather than
+the dev selector; verify with:
+
+```sh
+node --env-file=.env.production.example scripts/verify-build-log-export.mjs
+```
+
+The earlier dev-export/import commands describe the completed initial cutover;
+do not replay them against production or overwrite subsequent review decisions.
+Original finding inputs remain unchanged. Owner provisioning and full production
+auth/Q&A/phone acceptance are still pending; copy publication does not prove them.
