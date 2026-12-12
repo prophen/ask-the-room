@@ -10,12 +10,11 @@ closure. One speaker owns each talk. Closing intake stops new questions;
 reading and voting stay open. The build log records failures, proposed causes,
 uncertainties and the owner's review history.
 
-Issue #12 adds a discoverable sample and this release guide. **The sample code and
-homepage changes are prepared, not yet deployed or seeded in production.**
-After approved publication, use “Join the sample talk” on the home page or
-[open SAMPLE](https://beaming-pika-848.convex.site/t/SAMPLE). A 200 response from
-that route alone does not prove a sample exists; the app must resolve the talk.
-[Sample setup/reset and release checks](docs/issue-12-release.md).
+The public sample is live: choose “Join the sample talk” on the home page or
+[open SAMPLE](https://beaming-pika-848.convex.site/t/SAMPLE). Five invented
+questions are labeled, with zero votes at setup; later activity comes from
+visitors and labeled verification checks. [Sample setup/reset and release
+evidence](docs/issue-12-release.md).
 
 ## A short walkthrough
 
@@ -229,7 +228,7 @@ fixture with Vite on port 5175 and
 Production preparation, environment separation, owner provisioning, dependency
 assessment, validation and rollback: [issue #11 runbook](docs/issue-11-production.md).
 The production frontend is deployed at https://beaming-pika-848.convex.site.
-The refreshed public build-log snapshot contains 32 real findings and one labeled
+The refreshed public build-log snapshot contains 34 real findings and one labeled
 authorization test record, with review history preserved. Counts can change; the
 export date and source are recorded in the snapshot. Production owner setup and API checks
 passed; Nikema reported all phone/separate-browser acceptance checks passed. See

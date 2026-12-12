@@ -352,3 +352,26 @@ real findings were saved locally before correction and remain unreviewed in
 The prepared artifact preserves byte-identical live share assets and metadata.
 No production finding write or review decision occurred. Existing unresolved
 findings/history and the uncontrolled-baseline caveat remain intact.
+
+
+## Approved issue-12 production release — December 12, 2026
+
+Nikema approved production deployment, sample setup, findings, backup and
+verification. Published merged PR #27 commit 9d2fa3a to beaming-pika-848 as hosting
+release c190ba95-6c14-45ef-a74e-ceced746107f after a private database/storage backup
+and prior-frontend archive. Seeded SAMPLE with five labeled invented questions,
+zero votes and the existing known owner; repeated setup was unchanged.
+
+Desktop browser home/sample navigation, submission, cross-profile vote/unvote
+updates, answered-state example, reload, 375/1280px overflow checks and signed-out
+sign-in gates passed. A labeled verification question remains; its test vote was
+removed. Password/owner moderation acceptance remains inherited from issue #11.
+Public-access checks passed. No physical-phone, VoiceOver, load, exhaustive audit
+or backup restore claim is added.
+
+Published the two prepared findings unreviewed and used entries:resolve after
+validation. Export: 35 records (34 real findings plus one synthetic fixture), two
+reviewed, zero explain-more requests, four history events. All previous records
+and history remain exactly unchanged. All pre-release root users/talks/questions/
+votes also remain unchanged. No account creation, role change, credential reset,
+evidence import or review approval occurred. Details: `issue-12-release.md`.
