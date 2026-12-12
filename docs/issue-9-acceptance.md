@@ -23,7 +23,7 @@ No production deployment or owner role assignment was performed.
 - `TEST_BROWSER=firefox` or `TEST_BROWSER=webkit` selects another engine for the
   same Storybook suite. Default remains Chromium.
 
-## Acceptance matrix
+## Initial acceptance matrix (superseded by follow-ups below)
 
 | Flow / surface | Observed check | Limits |
 | --- | --- | --- |
@@ -171,3 +171,59 @@ through each mutation path was inspected rather than separately tested; preserva
 and recovery idempotency and unchanged current approval/counters were tested.
 No new physical-device, screen-reader or branded Safari testing, production deploy,
 owner decisions or visual baseline acceptance was performed by the agent.
+
+
+## Physical iPhone / Comet check — December 11, 2026
+
+Nikema reported passing: submitting with the keyboard open; live appearance on
+Mac without reload; vote and unvote reflected live; portrait/landscape controls
+readable without clipping; votes remain available during closed intake; reopening
+allows another submission. These are user-reported physical-device checks.
+
+Closure exposed misleading “Question sent” feedback while the new question did
+not appear. A browser regression reproduced stale success feedback surviving
+closure. The fix clears feedback on draft edits and intake changes, preserves the
+draft, and explicitly says it has not been sent while closed. All 53 Chromium
+Storybook interaction/accessibility tests pass. Physical recheck is pending.
+Branded Safari and an actual screen reader remain outstanding.
+
+On recheck Nikema reported no message after refreshing, rather than the stale
+success. The first fix placed the draft notice above the field; whether it was
+outside the phone viewport is unconfirmed. Follow-up places feedback immediately
+after the submit button, shows a closed notice even with an empty draft, and
+associates it with the textarea for assistive technology. Phone recheck is pending.
+
+Nikema subsequently confirmed the visible closed-draft message on Comet, then
+confirmed submission, vote/unvote and live Mac updates in branded iPhone Safari.
+VoiceOver field navigation and text entry worked; submission reached the Mac,
+but she did not hear the success confirmation. This remains an acceptance failure.
+A regression test reproduced focus being stolen back to the textarea after a
+request settled. Removed that focus call and added explicit polite/atomic live
+region attributes. Actual VoiceOver speech must be rechecked on the phone.
+
+
+## Final manual recheck — December 11, 2026
+
+After refreshing the corrected test build, Nikema confirmed VoiceOver spoke
+“Question sent.” She then confirmed the upvote control identified its question,
+and that she could vote, remove the vote, and identify the current vote state
+from VoiceOver speech. This completes the planned screen-reader smoke check.
+
+| Physical-device check | Result reported by Nikema |
+| --- | --- |
+| iPhone Comet: keyboard-open submission and live Mac update | Pass |
+| iPhone Comet: vote/unvote; portrait and landscape | Pass |
+| Closed intake: draft not sent notice; voting still open; reopen and submit | Pass after feedback correction |
+| iPhone Safari: submission, vote/unvote, live Mac updates | Pass |
+| iPhone Safari + VoiceOver: labeled field, text entry, submit, spoken success | Pass after focus/announcement correction |
+| VoiceOver: question-specific vote label and voted/unvoted state | Pass |
+
+These results are user-reported, not an agent-operated physical-device test.
+Exact iPhone model and OS/browser versions were not collected. This is a scoped
+smoke check, not a comprehensive accessibility audit. No real build-log finding
+was approved as test data. Earlier failures above remain as experiment history.
+
+Local validation after both fixes: 54 Chromium Storybook interaction/axe tests,
+lint/typecheck, and app build pass. The focus regression failed before the fix;
+keyboard submission retains its existing focus without a forced focus call.
+The follow-up PR records hosted checks and visual-baseline review separately.

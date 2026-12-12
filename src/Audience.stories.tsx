@@ -84,14 +84,18 @@ export const StorageUnavailable: Story = {
     ).toBeDisabled();
   },
 };
-function Closing() {
+function Closing({
+  submit = async () => {},
+}: {
+  submit?: (body: string, authorId: string) => Promise<unknown>;
+}) {
   const [open, setOpen] = useState(true);
   return (
     <>
       <button onClick={() => setOpen(!open)}>Toggle intake</button>
       <AskForm
         open={open}
-        submit={async () => {}}
+        submit={submit}
         getIdentity={() => "synthetic-browser-id"}
       />
     </>
@@ -176,5 +180,68 @@ export const RefreshIdentityBeforeSubmit: Story = {
       "Use shared storage",
       "updated-browser-id",
     );
+  },
+};
+
+export const SuccessDoesNotDescribeNextDraft: Story = {
+  render: (args) => <Closing submit={args.submit} />,
+  play: async ({ canvas, args }) => {
+    const input = canvas.getByLabelText("Your question");
+    const ask = canvas.getByRole("button", { name: "Ask question" });
+    const toggle = canvas.getByRole("button", { name: "Toggle intake" });
+    await userEvent.type(input, "First question");
+    await userEvent.click(ask);
+    await expect(await canvas.findByText("Question sent.")).toBeVisible();
+    await userEvent.click(toggle);
+    await expect(canvas.queryByText("Question sent.")).not.toBeInTheDocument();
+    await expect(
+      canvas.getByText("Questions are closed. New questions cannot be sent."),
+    ).toBeVisible();
+    await userEvent.type(input, "Unsent draft");
+    await expect(
+      canvas.getByText(/Your draft has not been sent/),
+    ).toBeVisible();
+    await userEvent.keyboard("{Control>}{Enter}{/Control}");
+    await expect(args.submit).toHaveBeenCalledTimes(1);
+    await expect(input).toHaveValue("Unsent draft");
+    await userEvent.click(toggle);
+    await expect(canvas.queryByText("Question sent.")).not.toBeInTheDocument();
+    await userEvent.click(ask);
+    await expect(await canvas.findByText("Question sent.")).toBeVisible();
+    await userEvent.type(input, "Third question");
+    await expect(canvas.queryByText("Question sent.")).not.toBeInTheDocument();
+  },
+};
+
+export const SubmissionDoesNotStealFocus: Story = {
+  render: (args) => (
+    <>
+      <AskForm {...args} />
+      <button>Continue reading</button>
+    </>
+  ),
+  args: {
+    submit: fn(async () => {}),
+  },
+  play: async ({ canvas, args }) => {
+    let complete!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      complete = resolve;
+    });
+    (args.submit as ReturnType<typeof fn>).mockImplementation(() => pending);
+    await userEvent.type(
+      canvas.getByLabelText("Your question"),
+      "VoiceOver confirmation test",
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Ask question" }));
+    const next = canvas.getByRole("button", { name: "Continue reading" });
+    await userEvent.click(next);
+    await expect(args.submit).toHaveBeenCalledTimes(1);
+    complete();
+    await expect(await canvas.findByText("Question sent.")).toBeVisible();
+    await expect(next).toHaveFocus();
+    const status = canvas.getByRole("status");
+    await expect(status).toHaveAttribute("aria-live", "polite");
+    await expect(status).toHaveAttribute("aria-atomic", "true");
   },
 };

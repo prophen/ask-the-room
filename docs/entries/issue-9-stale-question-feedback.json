@@ -1,0 +1,23 @@
+{
+  "phase": "ui",
+  "feature": "Question submission feedback after intake closes",
+  "whoHitIt": "me",
+  "task": "Run physical iPhone Comet acceptance checks.",
+  "whatTried": "After successfully asking a question, close intake on the Mac and try another question on the phone.",
+  "error": "Nikema reported that the interface said the question was sent although no new question appeared. AskForm retains its previous success feedback when the draft changes or intake closes.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "other",
+  "resolution": "Cleared stale success feedback on edits and intake transitions, and placed explicit closed/draft-not-sent feedback below the submit button. Nikema confirmed the corrected message on iPhone Comet. The regression test reproduces the original stale success and passes after the fix.",
+  "reviewPacket": {
+    "whatHappened": "During the phone check, the interface misleadingly showed a sent message while questions were closed.",
+    "evidence": [
+      "Nikema reported this during the physical iPhone Comet check; voting while closed and reopening worked.",
+      "src/Audience.tsx only clears success feedback when a valid submission starts, not when editing a new draft or closing intake.",
+      "SuccessDoesNotDescribeNextDraft failed before the fix because Question sent remained after closure; it passes after the fix, including blocked keyboard submission, preserved draft, reopening, and editing the next draft.",
+      "Cleared stale success feedback on edits and intake transitions, and placed explicit closed/draft-not-sent feedback below the submit button. Nikema confirmed the corrected message on iPhone Comet. The regression test reproduces the original stale success and passes after the fix."
+    ],
+    "interpretation": "Stale feedback from the previous successful submission can be mistaken for confirmation of the current draft.",
+    "uncertainty": "The original exact phone interaction was not directly observed. The corrected closed-state message was verified by Nikema; no closed-intake backend acceptance is claimed."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "phase": "ui",
+  "feature": "VoiceOver submission confirmation",
+  "whoHitIt": "me",
+  "task": "Finish physical iPhone Safari VoiceOver acceptance.",
+  "whatTried": "Nikema entered a question using VoiceOver and activated Ask question.",
+  "error": "The question appeared on the Mac, but Nikema did not hear Question sent.",
+  "docsConsulted": [
+    "https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22.html"
+  ],
+  "docsAnswered": "partly",
+  "cause": "other",
+  "resolution": "Removed forced textarea focus on request completion and explicitly declared the persistent status region polite and atomic. Nikema confirmed Question sent was spoken after refreshing Safari, then confirmed question-specific upvote labels and voted/unvoted state with VoiceOver.",
+  "reviewPacket": {
+    "whatHappened": "The successful submission was visible but its confirmation was not heard during the VoiceOver test.",
+    "evidence": [
+      "Nikema reported the question appeared on the Mac but Question sent was not spoken.",
+      "AskForm calls input.focus() when the request settles, at the same time as updating the status message.",
+      "SubmissionDoesNotStealFocus failed before the fix: Continue reading was expected to retain focus, but the textarea received focus when submission completed.",
+      "Removed forced textarea focus on request completion and explicitly declared the persistent status region polite and atomic. Nikema confirmed Question sent was spoken after refreshing Safari, then confirmed question-specific upvote labels and voted/unvoted state with VoiceOver."
+    ],
+    "interpretation": "Forced focus may compete with the polite announcement. The current status role already implies a polite live region; explicit attributes and preserving focus are a compatibility change, not proof of a missing role.",
+    "uncertainty": "The physical results are user-reported. The test reproduced focus theft, but cannot prove it was the sole reason VoiceOver omitted the original confirmation. Exact device and browser versions were not collected."
+  }
+}
