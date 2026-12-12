@@ -152,6 +152,10 @@ Each step ends with something you can run.
 
 ## Demo video (aim for 2 to 3 minutes)
 
+[Watch the published walkthrough](https://youtu.be/PrWpuk5rGHA) · [Chapters, transcript and captions](video/issue-13/delivery.md)
+
+The original plan follows. The recording shows the findings supported by the evidence, including a mistaken test assumption.
+
 Layout: audience view in a private window on the left, speaker view on the right, build log in a third window you switch to. Screen record at 1080p. Use the same style as the Bill Buster video (voiceover, no fancy editing).
 
 1. About 15 seconds: what it is, and that you built it with a coding agent while logging what the agent got wrong.

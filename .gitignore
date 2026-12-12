@@ -27,3 +27,6 @@ dist-ssr
 storybook-static
 .chromatic
 **/__screenshots__
+
+# Local demo-video captures
+artifacts/issue-13/

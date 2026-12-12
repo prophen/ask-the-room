@@ -1,0 +1,22 @@
+{
+  "scope": "Local final master and sidecars. YouTube transcodes and hosted captions were not checked.",
+  "durationSeconds": 144.9,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "fps": "30/1",
+  "frames": 4347,
+  "codecs": [
+    "h264",
+    "aac",
+    "mov_text"
+  ],
+  "captions": 57,
+  "sha256": {
+    "ask-the-room.mp4": "9d340a70bec45135890aac8ecbbba9dca787e8cc67031e234fb5ca42b1f5c11e",
+    "captions.srt": "31eda0fe89806952ac2a38cd04a54c78a2c14dc34be5c7029e3ea4190c8335b3",
+    "captions.vtt": "9a7ddec589c3799d15ca5a315c210bde05bc8a4624030bdd61a51ed864a985f8",
+    "transcript.txt": "7048458a004f87da87f6ca12640647e81b128c1542e3ee52bb6971d12d0c79d5"
+  }
+}

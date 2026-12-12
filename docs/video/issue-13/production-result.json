@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-12T17:17:28.419Z",
+  "target": "beaming-pika-848",
+  "talk": {
+    "code": "CQWMPF",
+    "intakeOpen": false,
+    "isSpeaker": false,
+    "title": "Demo recording — Ask the Room walkthrough"
+  },
+  "questions": {
+    "unanswered": [
+      {
+        "_creationTime": 1797095498611.8657,
+        "_id": "j571dxw1p57xwch46zcw331g458kzqx7",
+        "body": "Demo recording: What did the build log reveal?",
+        "hasVoted": false,
+        "status": "unanswered",
+        "voteCount": 0
+      },
+      {
+        "_creationTime": 1797095437078.5364,
+        "_id": "j57bvckkbzczrry3ca4meap1218kzp6m",
+        "body": "Demo recording: How do questions reach the speaker?",
+        "hasVoted": false,
+        "status": "unanswered",
+        "voteCount": 0
+      }
+    ],
+    "answered": [
+      {
+        "_creationTime": 1797095457756.6514,
+        "_id": "j579zvecj34a8bh6zjrsc7rzhd8ky8rd",
+        "body": "Demo recording: What happens when voting changes the order?",
+        "hasVoted": false,
+        "status": "answered",
+        "voteCount": 1
+      }
+    ]
+  },
+  "scope": "One approved demo talk, three labeled questions, one vote, one answered-state change, then closed intake. No review writes."
+}
