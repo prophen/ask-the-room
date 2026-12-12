@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-12T16:32:23.595Z",
+  "exportedAt": "2026-12-12T16:59:58.065Z",
   "source": "https://beaming-pika-848.convex.cloud",
   "entries": [
     {
@@ -27,7 +27,12 @@
         "uncertainty": "This does not establish why those changes were uncommitted, or prove social-platform preview cache behavior. Asset byte checks cannot replace a full browser acceptance run.",
         "whatHappened": "Production includes a newer asset-only publication than this release branch's base. Source inspection located the matching uncommitted files in the production-acceptance checkout."
       },
-      "reviewed": false,
+      "reviewResponse": {
+        "at": 1797093750623,
+        "decision": "clear-and-fair",
+        "note": ""
+      },
+      "reviewed": true,
       "revision": 1,
       "task": "Prepare the next frontend release without removing already published metadata and icons.",
       "whatTried": "Compared the current production HTML with index.html on the latest origin/main release base.",
@@ -61,7 +66,12 @@
         "uncertainty": "The production acceptance evidence is inherited and has not been repeated here. Corrected documentation does not establish new browser, accessibility, load or security results.",
         "whatHappened": "Current release status was appended to the documentation without updating earlier present-tense summaries. The reuse guide also still tells readers to verify the production export against dev."
       },
-      "reviewed": false,
+      "reviewResponse": {
+        "at": 1797093812570,
+        "decision": "clear-and-fair",
+        "note": ""
+      },
+      "reviewed": true,
       "revision": 1,
       "task": "Prepare accurate visitor and setup documentation for the released demo.",
       "whatTried": "Read the README and release runbook alongside the completed production acceptance record.",
@@ -94,7 +104,12 @@
         "uncertainty": "This session has not repeated the production checkout's full Q&A acceptance tests. No older frontend or backend was deployed during this attempt.",
         "whatHappened": "The agent described the app as unfinished because this thread was working in an older checkout. Deployment preparation revealed the newer production checkout."
       },
-      "reviewed": false,
+      "reviewResponse": {
+        "at": 1797093866832,
+        "decision": "clear-and-fair",
+        "note": ""
+      },
+      "reviewed": true,
       "revision": 1,
       "task": "Publish the selected social share image and metadata to the existing production site.",
       "whatTried": "Read the current thread checkout to answer whether the Q&A app was complete, without checking other worktrees or the production release.",
@@ -124,7 +139,12 @@
         "uncertainty": "A rejected request alone does not identify its cause. The combined positive and negative checks establish the scoped tested behavior, not an exhaustive security audit.",
         "whatHappened": "Production rejected the non-owner write, but the test failed because it expected the detailed development error message. A later closed-intake check had the same message-matching assumption."
       },
-      "reviewed": false,
+      "reviewResponse": {
+        "at": 1797093907062,
+        "decision": "clear-and-fair",
+        "note": ""
+      },
+      "reviewed": true,
       "revision": 2,
       "task": "Verify production rejects non-owner review writes.",
       "whatTried": "Asserted the rejected mutation message matched Only the owner, as in development.",
@@ -151,7 +171,12 @@
         "uncertainty": "The underlying failed step is not yet identified; this does not establish an application defect.",
         "whatHappened": "The first API driver run stopped with only a redacted generic error."
       },
-      "reviewed": false,
+      "reviewResponse": {
+        "at": 1797093986405,
+        "decision": "clear-and-fair",
+        "note": ""
+      },
+      "reviewed": true,
       "revision": 1,
       "task": "Verify production Q&A and ownership boundaries.",
       "whatTried": "Ran a new credential-redacting API acceptance driver.",
@@ -210,7 +235,12 @@
         "uncertainty": "This wording correction does not establish successful production auth or Q&A acceptance; those checks remain pending.",
         "whatHappened": "Nikema reported the landing page said only part of the app was working. Source inspection confirmed the old milestone sentence."
       },
-      "reviewed": false,
+      "reviewResponse": {
+        "at": 1797094039140,
+        "decision": "clear-and-fair",
+        "note": ""
+      },
+      "reviewed": true,
       "revision": 1,
       "task": "Describe the implemented Q&A demo accurately on its production landing page.",
       "whatTried": "Published the existing landing page unchanged with the first production build.",
@@ -239,7 +269,12 @@
         "uncertainty": "No diagnosis establishes which peer or network layer caused the failure. Cleanup was reported by the CLI, not independently audited.",
         "whatHappened": "Backend deployment succeeded, but the static upload failed before publication."
       },
-      "reviewed": false,
+      "reviewResponse": {
+        "at": 1797094085274,
+        "decision": "clear-and-fair",
+        "note": ""
+      },
+      "reviewed": true,
       "revision": 1,
       "task": "Publish the approved production frontend after backend deployment.",
       "whatTried": "The hosting deploy command uploaded three generated frontend files.",
@@ -1040,11 +1075,81 @@
     }
   ],
   "histories": {
-    "j97enw6kn6t664kbjt2gdc3cyx8kz3p6": [],
-    "j97cvcqz5p0kfp7j4j77fyrpns8kz19w": [],
-    "j975592y10p5f6fymewp2p4x818kzp59": [],
-    "j97cfsqvcrx8thdam658mvka3d8kzq61": [],
-    "j977x3fxw7nt0ve4qbwva3420s8ky4fp": [],
+    "j97enw6kn6t664kbjt2gdc3cyx8kz3p6": [
+      {
+        "_creationTime": 1797093750623.43,
+        "_id": "jd71dvy6cktc15yyczsff2g7cd8ky3d9",
+        "entryId": "j97enw6kn6t664kbjt2gdc3cyx8kz3p6",
+        "recordedAt": 1797093750623,
+        "response": {
+          "at": 1797093750623,
+          "decision": "clear-and-fair",
+          "note": ""
+        },
+        "revision": 1,
+        "source": "submitted"
+      }
+    ],
+    "j97cvcqz5p0kfp7j4j77fyrpns8kz19w": [
+      {
+        "_creationTime": 1797093812570.336,
+        "_id": "jd78zmexet2yhqj2nmbbg68d558kyytr",
+        "entryId": "j97cvcqz5p0kfp7j4j77fyrpns8kz19w",
+        "recordedAt": 1797093812570,
+        "response": {
+          "at": 1797093812570,
+          "decision": "clear-and-fair",
+          "note": ""
+        },
+        "revision": 1,
+        "source": "submitted"
+      }
+    ],
+    "j975592y10p5f6fymewp2p4x818kzp59": [
+      {
+        "_creationTime": 1797093866832.213,
+        "_id": "jd7ffawesbsxhfp6q53vh1mb1x8kz4qe",
+        "entryId": "j975592y10p5f6fymewp2p4x818kzp59",
+        "recordedAt": 1797093866832,
+        "response": {
+          "at": 1797093866832,
+          "decision": "clear-and-fair",
+          "note": ""
+        },
+        "revision": 1,
+        "source": "submitted"
+      }
+    ],
+    "j97cfsqvcrx8thdam658mvka3d8kzq61": [
+      {
+        "_creationTime": 1797093907062.0654,
+        "_id": "jd7etf4wtfyz6ts0q3sntee6kx8kyahr",
+        "entryId": "j97cfsqvcrx8thdam658mvka3d8kzq61",
+        "recordedAt": 1797093907062,
+        "response": {
+          "at": 1797093907062,
+          "decision": "clear-and-fair",
+          "note": ""
+        },
+        "revision": 2,
+        "source": "submitted"
+      }
+    ],
+    "j977x3fxw7nt0ve4qbwva3420s8ky4fp": [
+      {
+        "_creationTime": 1797093986405.083,
+        "_id": "jd71e7et61385kjp1rdxkagbwd8kyd9y",
+        "entryId": "j977x3fxw7nt0ve4qbwva3420s8ky4fp",
+        "recordedAt": 1797093986405,
+        "response": {
+          "at": 1797093986405,
+          "decision": "clear-and-fair",
+          "note": ""
+        },
+        "revision": 1,
+        "source": "submitted"
+      }
+    ],
     "j97byeagdzmsrb69zebgbjys5s8ky2g2": [
       {
         "_creationTime": 1797088423285.566,
@@ -1060,8 +1165,36 @@
         "source": "submitted"
       }
     ],
-    "j972thwewap7zbrymcs63s35718ky0tz": [],
-    "j97bcpgsvq44rjawyn1rw4pqx58kzhwc": [],
+    "j972thwewap7zbrymcs63s35718ky0tz": [
+      {
+        "_creationTime": 1797094039140.2085,
+        "_id": "jd7faenbgkvrn2t6vepbs0q1t98kz687",
+        "entryId": "j972thwewap7zbrymcs63s35718ky0tz",
+        "recordedAt": 1797094039140,
+        "response": {
+          "at": 1797094039140,
+          "decision": "clear-and-fair",
+          "note": ""
+        },
+        "revision": 1,
+        "source": "submitted"
+      }
+    ],
+    "j97bcpgsvq44rjawyn1rw4pqx58kzhwc": [
+      {
+        "_creationTime": 1797094085274.5408,
+        "_id": "jd79vmyq2npgd8bzst0a3vn3418ky06c",
+        "entryId": "j97bcpgsvq44rjawyn1rw4pqx58kzhwc",
+        "recordedAt": 1797094085274,
+        "response": {
+          "at": 1797094085274,
+          "decision": "clear-and-fair",
+          "note": ""
+        },
+        "revision": 1,
+        "source": "submitted"
+      }
+    ],
     "j97agbqh00enwg7r1h1642nsyh8kymdx": [],
     "j972sxp6xssqznzn76cvxrnt9d8kyyz1": [],
     "j978v0ceqpj6gyhp6qj603yqjs8kyyke": [],
@@ -1172,12 +1305,12 @@
     {
       "cause": "tooling-or-env",
       "count": 5,
-      "reviewed": 0
+      "reviewed": 1
     },
     {
       "cause": "other",
       "count": 28,
-      "reviewed": 1
+      "reviewed": 7
     }
   ],
   "reconciliation": [

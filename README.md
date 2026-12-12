@@ -18,6 +18,10 @@ evidence](docs/issue-12-release.md).
 
 ## A short walkthrough
 
+[Watch the 2:25 demo on YouTube](https://youtu.be/PrWpuk5rGHA) · [Transcript](docs/video/issue-13/transcript.txt) · [Captions and chapters](docs/video/issue-13/delivery.md)
+
+See a question move up the queue in both browsers, then [jump to the build log](https://youtu.be/PrWpuk5rGHA?t=58) to see how we tested conflicting pagination instructions.
+
 1. Open the home page and join the sample. Its five seeded questions are labeled
    invented examples, including one answered-state example. They start at zero
    votes; later votes and questions may come from visitors. No seeded content is

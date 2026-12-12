@@ -1,6 +1,6 @@
 # Build log
 
-Exported 2026-12-12T16:32:23.595Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-12T16:59:58.065Z. Cause classifications are provisional until reviewed by Nikema.
 
 ## Live share assets absent from release base
 
@@ -8,7 +8,7 @@ Exported 2026-12-12T16:32:23.595Z. Cause classifications are provisional until r
 - At: 2026-12-12T16:31:41.903Z
 - Phase: deploy
 - Cause: other
-- Reviewed: false
+- Reviewed: true
 - Packet revision: 1
 - Who hit it: agent
 - Docs answered: partly
@@ -33,6 +33,19 @@ Exported 2026-12-12T16:32:23.595Z. Cause classifications are provisional until r
 
 Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
 
+### Saved owner response
+
+Decision: clear-and-fair
+
+Saved: 2026-12-12T16:42:30.623Z
+
+Note: (none)
+
+### Review history (newest first)
+
+- 2026-12-12T16:42:30.623Z — clear-and-fair; packet revision 1; source: submitted
+  Note: (none)
+
 **Observed problem:**
 
 > Production serves social-share metadata and icons absent from origin/main; rebuilding and uploading that base would remove them.
@@ -51,7 +64,7 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - At: 2026-12-12T16:31:38.985Z
 - Phase: deploy
 - Cause: other
-- Reviewed: false
+- Reviewed: true
 - Packet revision: 1
 - Who hit it: agent
 - Docs answered: yes
@@ -76,6 +89,19 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 
 Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
 
+### Saved owner response
+
+Decision: clear-and-fair
+
+Saved: 2026-12-12T16:43:32.570Z
+
+Note: (none)
+
+### Review history (newest first)
+
+- 2026-12-12T16:43:32.570Z — clear-and-fair; packet revision 1; source: submitted
+  Note: (none)
+
 **Observed problem:**
 
 > README says the frontend has not been published and production hosting remains next; the issue-11 runbook opening also says acceptance is pending, while its final section and issue-11-acceptance.md record completion.
@@ -97,7 +123,7 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - At: 2026-12-12T16:01:13.658Z
 - Phase: deploy
 - Cause: other
-- Reviewed: false
+- Reviewed: true
 - Packet revision: 1
 - Who hit it: agent
 - Docs answered: partly
@@ -123,6 +149,19 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 
 Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
 
+### Saved owner response
+
+Decision: clear-and-fair
+
+Saved: 2026-12-12T16:44:26.832Z
+
+Note: (none)
+
+### Review history (newest first)
+
+- 2026-12-12T16:44:26.832Z — clear-and-fair; packet revision 1; source: submitted
+  Note: (none)
+
 **Observed problem:**
 
 > Told Nikema the audience and speaker flows were unimplemented based on the older chore/chromatic-accessibility checkout. The production acceptance checkout contains the completed flows and an existing production release.
@@ -141,7 +180,7 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - At: 2026-12-12T15:14:06.104Z
 - Phase: tests
 - Cause: other
-- Reviewed: false
+- Reviewed: true
 - Packet revision: 2
 - Who hit it: agent
 - Docs answered: yes
@@ -166,6 +205,19 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 
 Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
 
+### Saved owner response
+
+Decision: clear-and-fair
+
+Saved: 2026-12-12T16:45:07.062Z
+
+Note: (none)
+
+### Review history (newest first)
+
+- 2026-12-12T16:45:07.062Z — clear-and-fair; packet revision 2; source: submitted
+  Note: (none)
+
 **Observed problem:**
 
 > Production rejected the request with Server Error; the regex assertion failed.
@@ -182,7 +234,7 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - At: 2026-12-12T15:14:04.878Z
 - Phase: tests
 - Cause: other
-- Reviewed: false
+- Reviewed: true
 - Packet revision: 1
 - Who hit it: agent
 - Docs answered: did-not-look
@@ -205,6 +257,19 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 **What’s uncertain:** The underlying failed step is not yet identified; this does not establish an application defect.
 
 Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+### Saved owner response
+
+Decision: clear-and-fair
+
+Saved: 2026-12-12T16:46:26.405Z
+
+Note: (none)
+
+### Review history (newest first)
+
+- 2026-12-12T16:46:26.405Z — clear-and-fair; packet revision 1; source: submitted
+  Note: (none)
 
 **Observed problem:**
 
@@ -262,7 +327,7 @@ Note: Synthetic owner-write acceptance check. This is not review of a real findi
 - At: 2026-12-12T06:13:36.095Z
 - Phase: ui
 - Cause: other
-- Reviewed: false
+- Reviewed: true
 - Packet revision: 1
 - Who hit it: me
 - Docs answered: yes
@@ -286,6 +351,19 @@ Note: Synthetic owner-write acceptance check. This is not review of a real findi
 
 Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
 
+### Saved owner response
+
+Decision: clear-and-fair
+
+Saved: 2026-12-12T16:47:19.140Z
+
+Note: (none)
+
+### Review history (newest first)
+
+- 2026-12-12T16:47:19.140Z — clear-and-fair; packet revision 1; source: submitted
+  Note: (none)
+
 **Observed problem:**
 
 > Landing page says only part of it works so far, despite the Q&A features being implemented.
@@ -303,7 +381,7 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - At: 2026-12-12T05:09:28.565Z
 - Phase: deploy
 - Cause: tooling-or-env
-- Reviewed: false
+- Reviewed: true
 - Packet revision: 1
 - Who hit it: agent
 - Docs answered: partly
@@ -326,6 +404,19 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 **What’s uncertain:** No diagnosis establishes which peer or network layer caused the failure. Cleanup was reported by the CLI, not independently audited.
 
 Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+### Saved owner response
+
+Decision: clear-and-fair
+
+Saved: 2026-12-12T16:48:05.274Z
+
+Note: (none)
+
+### Review history (newest first)
+
+- 2026-12-12T16:48:05.274Z — clear-and-fair; packet revision 1; source: submitted
+  Note: (none)
 
 **Observed problem:**
 
@@ -2777,3 +2868,36 @@ Source: [preserved input](docs/entries/speaker-draft-session.json); live entry: 
   }
 }
 ```
+
+
+## Issue #13 local pending observations
+
+These observations are saved locally, unreviewed, and are not part of the 35-record
+production export or its counters. No production additions or resolutions were written.
+
+- [Export dependency preflight](docs/entries/pending/issue-13-export-dependencies.json):
+  initial export failed because the fresh worktree lacked dependencies. npm ci and
+  the production export/verifier subsequently passed. Original input is preserved;
+  this local validation does not claim an entries:resolve call.
+- [Recorder quality preflight](docs/entries/pending/issue-13-recorder-quality.json):
+  1920×1080 encoded output has soft small text, no audio, and decode timestamp
+  warnings. Unresolved; raw recorder check is not final footage.
+
+Full observed checks and limits: [rehearsal record](docs/video/issue-13/rehearsal.md).
+
+## Issue #13 capture and assembly follow-up
+
+Three further local observations are preserved unreviewed, outside production
+counters: [stale locator](docs/entries/pending/issue-13-capture-locator.json),
+[missing render filter](docs/entries/pending/issue-13-render-filter.json), and
+[caption overlap](docs/entries/pending/issue-13-caption-overlap.json). Fresh
+snapshots enabled the single third submission; image overlays rendered; corrected
+caption timings passed both sidecar and embedded-track checks. Native-width
+captures and 30fps normalization produced a readable, clean-decoding final export.
+These are locally observed resolutions, not entries:resolve calls or owner reviews.
+
+The approved dedicated talk is closed with three labeled questions and one vote.
+Public evidence still matches 35 records, nine reviews and 11 history events.
+The delivered 2:41 video uses Nikema’s authorized existing ElevenLabs voice clone.
+Full limits and artifact paths: [delivery record](docs/video/issue-13/delivery.md).
+Nikema selected local downloadable delivery; no distribution occurred.

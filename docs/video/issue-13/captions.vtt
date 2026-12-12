@@ -1,0 +1,254 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.235
+I built Ask the Room with a
+coding agent, and I kept a
+
+2
+00:00:03.240 --> 00:00:05.323
+log of every snag I caught.
+
+3
+00:00:05.328 --> 00:00:07.115
+Here's one that surprised me.
+
+4
+00:00:07.120 --> 00:00:10.795
+The agent had two sets of
+instructions for the same problem.
+
+5
+00:00:10.800 --> 00:00:12.675
+They said opposite things.
+
+6
+00:00:12.680 --> 00:00:14.995
+So, which one actually worked?
+
+7
+00:00:15.000 --> 00:00:17.075
+First, let me show you what we built.
+
+8
+00:00:17.080 --> 00:00:19.515
+It's a live Q and A board for talks.
+
+9
+00:00:19.520 --> 00:00:21.195
+The audience is on the left.
+
+10
+00:00:21.200 --> 00:00:23.955
+On the right, I'm signed
+in as the speaker.
+
+11
+00:00:23.960 --> 00:00:26.875
+Watch what happens when
+I hit Ask question.
+
+12
+00:00:26.880 --> 00:00:29.115
+There it is, on both screens.
+
+13
+00:00:29.120 --> 00:00:31.155
+I didn't refresh either one.
+
+14
+00:00:31.160 --> 00:00:35.395
+I'm using two browser profiles here,
+because two tabs in the same profile
+
+15
+00:00:35.400 --> 00:00:37.475
+would share an audience identity.
+
+16
+00:00:37.480 --> 00:00:41.402
+I'll add a couple more questions so
+you can see how the ranking works.
+
+17
+00:00:41.407 --> 00:00:43.495
+Now, watch the second question.
+
+18
+00:00:43.500 --> 00:00:46.975
+One upvote, and it jumps
+to the top on both sides.
+
+19
+00:00:46.980 --> 00:00:51.268
+Votes are tied to a browser, so someone
+could vote again in another profile.
+
+20
+00:00:51.273 --> 00:00:53.055
+I'll mark that one answered.
+
+21
+00:00:53.060 --> 00:00:55.455
+See how it disappears
+from the audience list?
+
+22
+00:00:55.460 --> 00:00:56.520
+Open Answered,
+
+23
+00:00:56.527 --> 00:00:57.515
+and there it is.
+
+24
+00:00:58.340 --> 00:01:00.255
+Here's the public build log.
+
+25
+00:01:00.260 --> 00:01:02.868
+Each little square represents one entry.
+
+26
+00:01:02.873 --> 00:01:04.575
+Blue means I've reviewed it.
+
+27
+00:01:04.580 --> 00:01:08.148
+One of those squares is a test
+record we used to check permissions.
+
+28
+00:01:08.153 --> 00:01:11.082
+The rest are snags we hit
+while building the app.
+
+29
+00:01:11.087 --> 00:01:13.322
+Remember those conflicting instructions?
+
+30
+00:01:13.327 --> 00:01:16.335
+We wanted this log to load
+a few entries at a time.
+
+31
+00:01:16.340 --> 00:01:17.615
+The installed skill said
+
+32
+00:01:17.620 --> 00:01:20.788
+built-in pagination wouldn't
+work across components.
+
+33
+00:01:20.793 --> 00:01:23.855
+The guide for our version
+of Convex said it would.
+
+34
+00:01:23.860 --> 00:01:26.922
+We tried it, and got
+two distinct pages back.
+
+35
+00:01:26.927 --> 00:01:28.122
+Here's another one.
+
+36
+00:01:28.127 --> 00:01:30.948
+The general rule said to use typed IDs.
+
+37
+00:01:30.953 --> 00:01:34.735
+But when an ID crosses a component
+boundary, it becomes a string.
+
+38
+00:01:34.740 --> 00:01:36.895
+The guide explains that exception.
+
+39
+00:01:36.900 --> 00:01:38.655
+I haven't reviewed this account yet.
+
+40
+00:01:38.660 --> 00:01:41.375
+Sometimes the test itself was wrong.
+
+41
+00:01:41.380 --> 00:01:43.775
+Production blocked a
+write, just as we'd hoped.
+
+42
+00:01:43.780 --> 00:01:46.255
+Our test failed because
+it expected the detailed
+
+43
+00:01:46.260 --> 00:01:48.415
+error message we saw in development.
+
+44
+00:01:48.420 --> 00:01:50.335
+We checked that the data
+stayed put, and that
+
+45
+00:01:50.340 --> 00:01:51.975
+the owner could make the change.
+
+46
+00:01:51.980 --> 00:01:55.895
+When I review an entry,
+I'm asking myself two things.
+
+47
+00:01:55.900 --> 00:01:58.055
+Do I understand what happened?
+
+48
+00:01:58.060 --> 00:02:01.175
+And do I think the agent's
+explanation is fair?
+
+49
+00:02:01.180 --> 00:02:05.400
+If I'm not sure, I can ask for
+more detail or leave it unresolved.
+
+50
+00:02:05.800 --> 00:02:07.795
+So, what would I change?
+
+51
+00:02:07.800 --> 00:02:10.115
+I'd update the instructions
+that told the agent
+
+52
+00:02:10.120 --> 00:02:11.955
+pagination wouldn't work.
+
+53
+00:02:11.960 --> 00:02:14.115
+We tested it, and it does work.
+
+54
+00:02:14.120 --> 00:02:15.795
+There’s just one catch.
+
+55
+00:02:15.800 --> 00:02:18.355
+You can only paginate once per query,
+
+56
+00:02:18.360 --> 00:02:21.555
+even if part of that query
+runs inside a component.
+
+57
+00:02:21.560 --> 00:02:24.080
+That's what I'd want the next
+coding agent to know.
