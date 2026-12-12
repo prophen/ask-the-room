@@ -63,6 +63,27 @@ for (const row of entries) {
       `Note: ${row.reviewResponse.note || "(none)"}`,
       "",
     );
+  let historyCursor = null;
+  const history = [];
+  do {
+    const result = await client.query(api.buildLog.history, {
+      id: row._id,
+      paginationOpts: { numItems: 50, cursor: historyCursor },
+    });
+    history.push(...result.page);
+    historyCursor = result.isDone ? null : result.continueCursor;
+  } while (historyCursor !== null);
+  if (history.length) {
+    lines.push("### Review history (newest first)", "");
+    for (const event of history) {
+      lines.push(
+        `- ${new Date(event.response.at).toISOString()} — ${event.response.decision}; packet revision ${event.revision}; source: ${event.source}`,
+        `  Note: ${event.response.note || "(none)"}`,
+      );
+      if (event.evidence) lines.push(`  Recovery evidence: ${event.evidence}`);
+    }
+    lines.push("");
+  }
   if (row.error)
     lines.push(
       "**Observed problem:**",

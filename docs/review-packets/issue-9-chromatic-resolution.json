@@ -1,0 +1,17 @@
+{
+  "id": "j979gxvc1j022nq073wfk4whx18kw0hf",
+  "reviewPacket": {
+    "whatHappened": "The publishing job stayed red even though Chromatic reported the changes accepted and its UI Tests check was green.",
+    "evidence": [
+      "GitHub Actions run 48713909880, job 149743627865: build and upload succeeded; final output was '20 changes accepted' followed by exit code 1.",
+      "PR #2 at commit 525d16a: UI Tests success, '20 visual and accessibility changes accepted as baselines'; accessibility and Storybook Publish also passed.",
+      "Local npm run chromatic -- --ci skipped the accepted build and exited 0 before any edits.",
+      "Chromatic configuration reference documents exitZeroOnChanges=false as exiting 1 on detected visual changes, and true as returning 0 without accepting changes.",
+      "Before any configuration edits, npm run chromatic -- --ci --force-rebuild completed build 3 with exit 0, no changes, ten stories and forty snapshots.",
+      "Issue #9 checked original run 48713909880: attempt 1 remains failed (525d16a).",
+      "https://github.com/prophen/ask-the-room/actions/runs/48714776651/job/149746499146: later hosted build 4 at 803fb23 completed 10 stories/40 snapshots with no changes and exit 0; PR2 UI Tests reports 20 tests unchanged."
+    ],
+    "interpretation": "The failed job reflects change detection in build 2 under exitZeroOnChanges=false. The accepted baseline now passes a forced rebuild without code changes. The evidence supports retrying the stale job, not suppressing future change-detection failures.",
+    "uncertainty": "The original changes and acceptance event could not be reproduced against the accepted baseline. We have not established why the twenty baselines changed or who accepted them. Original run attempt 1 remains failed; the successful hosted build 4 is a later commit/run, not a retry of that exact job. Baseline acceptance alone does not establish accessibility quality."
+  }
+}

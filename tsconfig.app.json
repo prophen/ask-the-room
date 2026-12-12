@@ -27,5 +27,9 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "scripts/vote-client-probe.ts"]
+  "include": [
+    "src",
+    "scripts/vote-client-probe.ts",
+    "scripts/acceptance-probe.ts"
+  ]
 }

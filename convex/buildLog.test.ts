@@ -255,9 +255,19 @@ test("only the assigned owner can save decisions; stale packets and signed-out s
   });
   expect(page.page[0].reviewed).toBe(false);
   expect(page.page[0].reviewResponse?.decision).toBe("explain-more");
+  expect(page.page[0].reviewResponse?.note).toBe("Explain the test");
   await signedIn.mutation(api.buildLog.respond, {
     ...args,
     decision: "unresolved",
+    note: "Leave this open",
+  });
+  page = await t.query(api.buildLog.list, {
+    paginationOpts: { numItems: 10, cursor: null },
+  });
+  expect(page.page[0].reviewed).toBe(false);
+  expect(page.page[0].reviewResponse).toMatchObject({
+    decision: "unresolved",
+    note: "Leave this open",
   });
   await t.mutation(components.buildLog.entries.updateReviewPacket, {
     id,
@@ -279,4 +289,157 @@ test("only the assigned owner can save decisions; stale packets and signed-out s
   await expect(
     signedIn.mutation(api.buildLog.respond, { ...args, expectedRevision: 1 }),
   ).rejects.toThrow("Only the owner");
+});
+
+test("response history survives new decisions and packet changes, with stable pagination", async () => {
+  const t = setup();
+  const id = await t.mutation(components.buildLog.entries.add, {
+    ...entry,
+    reviewPacket: {
+      whatHappened: "Fixture",
+      evidence: [],
+      interpretation: "Test",
+      uncertainty: "Synthetic",
+    },
+  });
+  for (const decision of [
+    "explain-more",
+    "clear-and-fair",
+    "unresolved",
+  ] as const) {
+    await t.mutation(components.buildLog.entries.respond, {
+      id,
+      decision,
+      note: `Note for ${decision}`,
+      expectedRevision: 0,
+    });
+  }
+  const first = await t.query(api.buildLog.history, {
+    id,
+    paginationOpts: { numItems: 2, cursor: null },
+  });
+  const second = await t.query(api.buildLog.history, {
+    id,
+    paginationOpts: { numItems: 2, cursor: first.continueCursor },
+  });
+  expect(first.isDone).toBe(false);
+  expect(second.isDone).toBe(true);
+  const events = [...first.page, ...second.page];
+  expect(events.map((e) => e.response.decision)).toEqual([
+    "unresolved",
+    "clear-and-fair",
+    "explain-more",
+  ]);
+  expect(events.map((e) => e.response.note)).toEqual([
+    "Note for unresolved",
+    "Note for clear-and-fair",
+    "Note for explain-more",
+  ]);
+  expect(
+    events.every((e) => e.revision === 0 && e.source === "submitted"),
+  ).toBe(true);
+  await t.mutation(components.buildLog.entries.resolve, {
+    id,
+    resolution: "New evidence",
+  });
+  await expect(
+    t.mutation(components.buildLog.entries.respond, {
+      id,
+      decision: "clear-and-fair",
+      note: "Stale",
+      expectedRevision: 0,
+    }),
+  ).rejects.toThrow("packet changed");
+  const after = await t.query(api.buildLog.history, {
+    id,
+    paginationOpts: { numItems: 10, cursor: null },
+  });
+  expect(after.page).toEqual(events);
+  const current = (
+    await t.query(api.buildLog.list, {
+      paginationOpts: { numItems: 10, cursor: null },
+    })
+  ).page[0];
+  expect(current.reviewResponse).toBeUndefined();
+  expect(current.reviewed).toBe(false);
+  expect(current.revision).toBe(1);
+});
+
+test("legacy and recovered responses are preserved idempotently without changing current approval", async () => {
+  const t = convexTest(componentSchema, componentModules);
+  const response = {
+    decision: "clear-and-fair" as const,
+    note: "Current note",
+    at: 200,
+  };
+  const id = await t.run(async (ctx) => {
+    await ctx.db.insert("causeCounts", {
+      cause: "other",
+      count: 1,
+      reviewed: 1,
+    });
+    return ctx.db.insert("entries", {
+      ...entry,
+      at: 1,
+      reviewed: true,
+      revision: 2,
+      reviewResponse: response,
+    });
+  });
+  await t.mutation(componentApi.reviewHistory.preserveCurrent, { id });
+  await t.mutation(componentApi.reviewHistory.preserveCurrent, { id });
+  const recovered = {
+    id,
+    revision: 2,
+    response: {
+      decision: "explain-more" as const,
+      note: "Earlier question",
+      at: 100,
+    },
+    evidence: "Captured query output",
+    recoveryKey: "test-observation",
+  };
+  await t.mutation(componentApi.reviewHistory.recover, recovered);
+  await t.mutation(componentApi.reviewHistory.recover, recovered);
+  await expect(
+    t.mutation(componentApi.reviewHistory.recover, {
+      ...recovered,
+      evidence: "Different",
+    }),
+  ).rejects.toThrow("different evidence");
+  const history = await t.query(componentApi.reviewHistory.list, {
+    id,
+    paginationOpts: { numItems: 10, cursor: null },
+  });
+  expect(history.page.map((e) => e.source)).toEqual([
+    "existing-response",
+    "recovered",
+  ]);
+  expect(history.page.map((e) => e.response.at)).toEqual([200, 100]);
+  const current = await t.run((ctx) => ctx.db.get("entries", id));
+  expect(current?.reviewResponse).toEqual(response);
+  expect(current?.reviewed).toBe(true);
+  expect(current?.revision).toBe(2);
+  expect(
+    (await t.query(componentApi.entries.counts, {})).find(
+      (x) => x.cause === "other",
+    )?.reviewed,
+  ).toBe(1);
+  await t.mutation(componentApi.entries.updateReviewPacket, {
+    id,
+    reviewPacket: {
+      whatHappened: "Changed",
+      evidence: [],
+      interpretation: "Test",
+      uncertainty: "Synthetic",
+    },
+  });
+  expect(
+    (
+      await t.query(componentApi.reviewHistory.list, {
+        id,
+        paginationOpts: { numItems: 10, cursor: null },
+      })
+    ).page,
+  ).toEqual(history.page);
 });

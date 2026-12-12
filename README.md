@@ -24,11 +24,16 @@ npm run storybook        # Component explorer on port 6006
 npm run build-storybook  # Static output in storybook-static/
 npx playwright install chromium
 npm run test:a11y        # Chromium story interactions and axe accessibility checks
+TEST_BROWSER=firefox npm run test:a11y # after npx playwright install firefox
+TEST_BROWSER=webkit npm run test:a11y  # after npx playwright install webkit
 ```
 
-Storybook uses the app's CSS and 28 stories for home, public build-log states, talk creation/sharing, audience questions, and vote pending/error/selected states. Fixtures are
-synthetic and require no Convex deployment or credentials. Owner sign-in, owner
-review controls, and live pagination are not covered by these stories.
+Storybook uses the app's CSS and 52 stories for home, build-log states and owner
+review controls, talk creation/sharing, questions, voting, moderation and scheduled
+closure. Fixtures are synthetic and require no Convex deployment or credentials.
+Owner sign-in and live pagination
+are checked separately. See [the acceptance matrix](docs/issue-9-acceptance.md)
+for observed checks and remaining limits.
 
 The Accessibility addon is enabled globally with `a11y.test: "error"`, so detected
 violations fail the browser test command and the GitHub Actions accessibility job.
@@ -44,7 +49,8 @@ To connect hosted visual and accessibility testing:
 4. Push the configuration or run the workflow manually to establish the first
    baseline. Subsequent builds test changes at 375px and 1280px widths.
 
-The workflow runs local accessibility checks on pushes and pull requests,
+The workflow runs unit tests, lint, the app build, local accessibility checks
+and the Storybook build on pushes and pull requests,
 including forks. Chromatic publishing runs on repository pushes or manual runs;
 it requires the token and waits for results, without automatically accepting
 changes. Missing configuration fails explicitly. Review the initial hosted

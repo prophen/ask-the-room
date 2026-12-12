@@ -1,0 +1,18 @@
+{
+  "phase": "ui",
+  "feature": "Review status after a packet revision",
+  "whoHitIt": "agent",
+  "task": "Check owner review controls while a packet changes during a save.",
+  "whatTried": "Added a synthetic Storybook test that starts a deferred review save, receives a newer packet, acknowledges it, then completes the earlier save.",
+  "error": "Revision During Save failed: expected no Saved as reviewed status, but the earlier request displayed it for the newer packet.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "other",
+  "resolution": "Not fixed yet. The backend revision guard remains in place; the observed failure concerns client feedback.",
+  "reviewPacket": {
+    "whatHappened": "An old review save could display Saved as reviewed after a newer packet arrived and was acknowledged, even though that newer packet had no selected response.",
+    "evidence": ["src/ReviewControls.stories.tsx RevisionDuringSave: initial Chromium run had 6 passing stories and this one failing.", "The failing assertion found <p role=status>Saved as reviewed.</p> after the synthetic deferred request completed.", "ReviewControls set success text after await respond without associating it with a packet revision."],
+    "interpretation": "The client success message was not tied to the revision that was submitted. A delayed completion could therefore describe an older packet while a newer one was displayed.",
+    "uncertainty": "Reproduced with a synthetic deferred callback, not a live owner session. This does not establish an unauthorized backend review; the server checks revisions. Real network timing frequency is unknown."
+  }
+}

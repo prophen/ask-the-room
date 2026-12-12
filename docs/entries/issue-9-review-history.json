@@ -1,0 +1,14 @@
+{
+  "phase":"ui", "feature":"Review responses overwrote earlier requests", "whoHitIt":"me",
+  "task":"Keep the path from explanation request to final review visible.",
+  "whatTried":"The app stored only one reviewResponse per finding and replaced it on every response.",
+  "error":"After Nikema chose clear-and-fair, the prior explain-more response and its note were no longer in the entry.",
+  "docsConsulted":[], "docsAnswered":"did-not-look", "cause":"other",
+  "resolution":"Not fixed yet; preparing append-only response history and evidence-labeled recovery of the observed request.",
+  "reviewPacket":{
+    "whatHappened":"Nikema asked why her explanation request disappeared after she approved the account.",
+    "evidence":["Public dev query captured explain-more at 1797000270408 on revision 1 of j9702acbkhahqwmh1ye0rjxakh8kxyzr, note: Is this fixed now for future builds?","Subsequent public query returned only clear-and-fair at 1797000600578 with an empty note.","entries.respond patched the single reviewResponse field; schema had no review history table."],
+    "interpretation":"The initial data model represented current status only, omitting the review conversation that matters to this experiment.",
+    "uncertainty":"Only the specific earlier response captured in this conversation can be recovered confidently. Other overwritten responses may be unrecoverable; no history should be invented."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "j9702acbkhahqwmh1ye0rjxakh8kxyzr",
+  "revision": 1,
+  "response": {
+    "decision": "explain-more",
+    "note": "Is this fixed now for future builds?",
+    "at": 1797000270408
+  },
+  "evidence": "The public development query captured this exact response in the issue #9 conversation on December 11, 2026, before a later query showed clear-and-fair at 1797000600578. Recovered from that recorded query, not an original retained history event.",
+  "recoveryKey": "issue9-captured-explain-more-1797000270408"
+}

@@ -3,6 +3,7 @@ import {
   paginationResultValidator,
 } from "convex/server";
 import { v } from "convex/values";
+import { preserveCurrentResponse } from "./reviewHistory";
 import { mutation, query, type MutationCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import {
@@ -110,6 +111,7 @@ export const resolve = mutation({
   handler: async (ctx, { id, ...update }) => {
     const entry = await ctx.db.get("entries", id);
     if (!entry) throw new Error("Entry not found.");
+    await preserveCurrentResponse(ctx, id);
     await ctx.db.patch("entries", id, {
       ...update,
       revision: (entry.revision ?? 0) + 1,
@@ -139,6 +141,7 @@ export const updateReviewPacket = mutation({
   handler: async (ctx, { id, reviewPacket, cause }) => {
     const entry = await ctx.db.get("entries", id);
     if (!entry) throw new Error("Entry not found.");
+    await preserveCurrentResponse(ctx, id);
     await setReviewed(ctx, id, false);
     if (cause !== undefined && cause !== entry.cause) {
       const previous = await ctx.db
@@ -186,9 +189,18 @@ export const respond = mutation({
       throw new Error("A review packet is required before responding.");
     if (note.length > 2000)
       throw new Error("Keep your note under 2,000 characters.");
+    await preserveCurrentResponse(ctx, id);
+    const response = { decision, note: note.trim(), at: Date.now() };
+    await ctx.db.insert("reviewHistory", {
+      entryId: id,
+      revision: expectedRevision,
+      response,
+      source: "submitted",
+      recordedAt: Date.now(),
+    });
     await setReviewed(ctx, id, decision === "clear-and-fair");
     await ctx.db.patch("entries", id, {
-      reviewResponse: { decision, note: note.trim(), at: Date.now() },
+      reviewResponse: response,
     });
     return null;
   },

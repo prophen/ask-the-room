@@ -283,3 +283,21 @@ also logged and resolved after a monotonic-time regression passed; its exact
 internal mechanism remains uncertain. Both entries remain unreviewed. No queued
 explain-more responses or owner review writes. Predecessor PR20 still awaits
 Chromatic baseline review; no visual acceptance or bypass was performed.
+
+## Acceptance coverage — December 10, 2026
+
+Issue #9 adds seven synthetic owner-review stories and strengthens persisted
+decision assertions. A deferred-save story reproduced an obsolete success message
+after packet revision; logged before fixing and resolved after validation, still
+unreviewed. CI now gates unit tests, lint and app build as well as the existing
+Storybook accessibility/build checks; visual acceptance policy is unchanged.
+
+25 unit/backend tests and 49 stories in each of Chromium, Firefox and WebKit
+passed, as did lint and both builds. Shared-browser default/incognito profiles
+verified real non-owner sign-in/reload/sign-out, owner denial, build-log pagination
+and filter reset, question pagination, keyboard submission, live ranking/answer/
+closure and 375px layouts. This is not a physical-device or screen-reader test.
+Live owner review writes still require owner credentials; no owner role was granted
+and no real finding was approved. Full matrix and hosted run evidence:
+docs/issue-9-acceptance.md. Issue acceptance remains incomplete pending those limits
+and human baseline review. No explain-more responses were queued at start.

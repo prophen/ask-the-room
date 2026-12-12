@@ -1,6 +1,85 @@
 # Build log
 
-Exported 2026-12-11T14:21:35.559Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-11T15:07:04.585Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Review history component ID boundary
+
+- Entry: j974kvt6d1w2yw01pwtsec30rd8kwgvv
+- At: 2026-12-11T15:03:49.722Z
+- Phase: schema
+- Cause: other
+- Reviewed: false
+- Docs answered: partly
+
+**Task:** Expose paginated review history through the host app.
+
+**First attempt:** Reused a return validator with a component-local v.id(entries) field in the host query.
+
+### Review packet
+
+**What happened:** The first history wrapper failed TypeScript validation because its component ID was typed as a host-local ID.
+
+**Evidence:**
+
+- npx convex codegen: TS2322 at convex/buildLog.ts history handler; entryId string not assignable to Id<entries>.
+- Existing entryValidator already exposes component document IDs as strings.
+
+**Proposed interpretation:** The shared storage/public validator carried a component-local ID type across the app boundary.
+
+**What’s uncertain:** This was a development typecheck failure, not an observed user-facing data failure. No claim is made that the installed docs caused the mistake.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Typecheck rejected entryId: string from the component API as incompatible with Id<entries> in the host return type.
+
+**Resolution:** Kept table IDs typed within the component and used strings in the component return validator. Development deployment and component typecheck now pass.
+
+**Evidence:** 27 backend/unit tests and 52 Storybook interaction/accessibility tests passed, as did lint, app and Storybook builds and dev deployment with component typecheck. Scoped review found no blockers. Live recovery assertions: docs/review-history/recovery-validation.json. Other previously overwritten responses cannot be reconstructed without evidence.
+
+**Docs consulted:**
+
+- node_modules/convex/docs/what-to-use-when.md
+- node_modules/convex/docs/database/schemas.mdx
+- node_modules/convex/docs/functions/mutation-functions.mdx
+
+## Review responses overwrote earlier requests
+
+- Entry: j971xmcpysxpa31sr336tpgb658kx61g
+- At: 2026-12-11T15:01:34.912Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Keep the path from explanation request to final review visible.
+
+**First attempt:** The app stored only one reviewResponse per finding and replaced it on every response.
+
+### Review packet
+
+**What happened:** Nikema asked why her explanation request disappeared after she approved the account.
+
+**Evidence:**
+
+- Public dev query captured explain-more at 1797000270408 on revision 1 of j9702acbkhahqwmh1ye0rjxakh8kxyzr, note: Is this fixed now for future builds?
+- Subsequent public query returned only clear-and-fair at 1797000600578 with an empty note.
+- entries.respond patched the single reviewResponse field; schema had no review history table.
+
+**Proposed interpretation:** The initial data model represented current status only, omitting the review conversation that matters to this experiment.
+
+**What’s uncertain:** Only the specific earlier response captured in this conversation can be recovered confidently. Other overwritten responses may be unrecoverable; no history should be invented.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> After Nikema chose clear-and-fair, the prior explain-more response and its note were no longer in the entry.
+
+**Resolution:** Added append-only response history, preserved existing saved responses, and recovered the one captured earlier request with explicit provenance. Current approval remains unchanged.
+
+**Evidence:** 27 backend/unit tests and 52 Storybook interaction/accessibility tests passed, as did lint, app and Storybook builds and dev deployment with component typecheck. Scoped review found no blockers. Live recovery assertions: docs/review-history/recovery-validation.json. Other previously overwritten responses cannot be reconstructed without evidence.
 
 ## Repeated nested closed-state story layout
 
@@ -8,7 +87,7 @@ Exported 2026-12-11T14:21:35.559Z. Cause classifications are provisional until r
 - At: 2026-12-11T14:19:53.191Z
 - Phase: ui
 - Cause: other
-- Reviewed: false
+- Reviewed: true
 - Docs answered: partly
 
 **Task:** Correct the two closed-state snapshots denied by Nikema on Chromatic build 13.
@@ -31,6 +110,22 @@ Exported 2026-12-11T14:21:35.559Z. Cause classifications are provisional until r
 **What’s uncertain:** These observations establish the fixture defect, not a defect in the live TalkPage. The existing tests were insufficient to catch this visual layout problem.
 
 Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+### Saved owner response
+
+Decision: clear-and-fair
+
+Saved: 2026-12-11T14:50:00.578Z
+
+Note: (none)
+
+### Review history (newest first)
+
+- 2026-12-11T14:50:00.578Z — clear-and-fair; packet revision 1; source: existing-response
+  Note: (none)
+- 2026-12-11T14:44:30.408Z — explain-more; packet revision 1; source: recovered
+  Note: Is this fixed now for future builds?
+  Recovery evidence: The public development query captured this exact response in the issue #9 conversation on December 11, 2026, before a later query showed clear-and-fair at 1797000600578. Recovered from that recorded query, not an original retained history event.
 
 **Observed problem:**
 
@@ -634,6 +729,11 @@ Decision: clear-and-fair
 Saved: 2026-12-11T02:16:23.575Z
 
 Note: (none)
+
+### Review history (newest first)
+
+- 2026-12-11T02:16:23.575Z — clear-and-fair; packet revision 0; source: existing-response
+  Note: (none)
 
 **Observed problem:**
 
