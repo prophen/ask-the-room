@@ -1,0 +1,23 @@
+{
+  "phase": "tests",
+  "feature": "Production smoke expected development error text",
+  "whoHitIt": "agent",
+  "task": "Verify production rejects non-owner review writes.",
+  "whatTried": "Asserted the rejected mutation message matched Only the owner, as in development.",
+  "error": "Production rejected the request with Server Error; the regex assertion failed.",
+  "docsConsulted": [
+    "node_modules/convex/docs/production/multiple-deployments.mdx"
+  ],
+  "docsAnswered": "yes",
+  "cause": "other",
+  "resolution": "Pending corrected negative checks and positive owner-write validation.",
+  "reviewPacket": {
+    "whatHappened": "The mutation rejected, but the test failed because the detailed development error message was absent.",
+    "evidence": [
+      "AssertionError: input did not match /Only the owner/. Input: Error: [Request ID: 118ebcdb05b82ede] Server Error.",
+      "Three runs stopped at this assertion before creating a log fixture."
+    ],
+    "interpretation": "The test assumed production exposes detailed plain Error messages; installed docs say production server error details are hidden unless wrapped in ConvexError.",
+    "uncertainty": "Rejection alone does not establish its cause; positive authorized writes and unchanged-record checks are needed to support the authorization conclusion."
+  }
+}

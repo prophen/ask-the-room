@@ -280,3 +280,21 @@ The earlier dev-export/import commands describe the completed initial cutover;
 do not replay them against production or overwrite subsequent review decisions.
 Original finding inputs remain unchanged. Owner provisioning and full production
 auth/Q&A/phone acceptance are still pending; copy publication does not prove them.
+
+
+## Production acceptance follow-up
+
+Owner provisioning and API authorization/Q&A checks now pass; Nikema reported
+passing owner browser sign-in/reload/sign-out/sign-in. See
+[issue-11-acceptance.md](issue-11-acceptance.md) for observed checks, test-driver
+failures, synthetic fixtures, cleanup and remaining phone/separate-browser result.
+This later evidence supersedes the earlier pending-owner status without erasing it.
+
+
+## Final production acceptance
+
+Nikema reported all phone/separate-browser checks passed for 67EVAL: submit/live
+updates, vote/unvote, answer/hide, close/reopen, draft preservation and voting while
+closed. Along with her owner lifecycle report and the agent's API checks, this
+completes issue #11 acceptance. See issue-11-acceptance.md for evidence classes and
+limits; no production VoiceOver, load-test or exhaustive security claim is made.
