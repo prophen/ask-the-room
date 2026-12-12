@@ -1,0 +1,27 @@
+{
+  "phase": "deploy",
+  "feature": "Older checkout mistaken for current app status",
+  "whoHitIt": "agent",
+  "task": "Publish the selected social share image and metadata to the existing production site.",
+  "whatTried": "Read the current thread checkout to answer whether the Q&A app was complete, without checking other worktrees or the production release.",
+  "error": "Told Nikema the audience and speaker flows were unimplemented based on the older chore/chromatic-accessibility checkout. The production acceptance checkout contains the completed flows and an existing production release.",
+  "docsConsulted": [
+    "README.md",
+    "docs/experiment.md",
+    "node_modules/@convex-dev/static-hosting/README.md"
+  ],
+  "docsAnswered": "partly",
+  "cause": "other",
+  "resolution": "Identified the production acceptance checkout and corrected the status statement. Frontend-only upload and live verification are pending.",
+  "reviewPacket": {
+    "whatHappened": "The agent described the app as unfinished because this thread was working in an older checkout. Deployment preparation revealed the newer production checkout.",
+    "evidence": [
+      "git worktree list: thread checkout chore/chromatic-accessibility at 803fb23; production acceptance checkout at 49f5564.",
+      "Production checkout README documents the completed release at beaming-pika-848.convex.site and user-reported acceptance.",
+      "GET https://beaming-pika-848.convex.site/ returned the existing app HTML before deployment.",
+      "Production buildLog:list returned no queued explain-more responses before this entry was added."
+    ],
+    "interpretation": "The agent treated the local branch as the authoritative project state. This is a context-checking mistake, not evidence of a Convex product or documentation defect.",
+    "uncertainty": "This session has not repeated the production checkout's full Q&A acceptance tests. No older frontend or backend was deployed during this attempt."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "phase": "deploy",
+  "feature": "Live share assets absent from release base",
+  "whoHitIt": "agent",
+  "task": "Prepare the next frontend release without removing already published metadata and icons.",
+  "whatTried": "Compared the current production HTML with index.html on the latest origin/main release base.",
+  "error": "Production serves social-share metadata and icons absent from origin/main; rebuilding and uploading that base would remove them.",
+  "docsConsulted": ["docs/issue-11-production.md"],
+  "docsAnswered": "partly",
+  "cause": "other",
+  "resolution": "Pending byte comparison and preservation of the live assets in this release branch. No production deployment was attempted.",
+  "reviewPacket": {
+    "whatHappened": "Production includes a newer asset-only publication than this release branch's base. Source inspection located the matching uncommitted files in the production-acceptance checkout.",
+    "evidence": ["Fresh origin/main was ece6c7d; its index.html has no Open Graph tags and it has no public directory.", "Public production GET on December 12 returned Open Graph/Twitter tags and social-share.png/icon URLs.", "The production log's Older checkout mistaken for current app status entry records hosting deployment bfe7e903-af55-4e26-aa70-7a620b2557d7."],
+    "interpretation": "Published assets had not yet been incorporated into the branch used for the next release, creating a regression risk. No regression has been deployed by this thread.",
+    "uncertainty": "This does not establish why those changes were uncommitted, or prove social-platform preview cache behavior. Asset byte checks cannot replace a full browser acceptance run."
+  }
+}

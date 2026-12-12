@@ -1,0 +1,13 @@
+{
+  "target": "dev:posh-toucan-669",
+  "at": "2026-12-12T16:08:01.954Z",
+  "sample": "SAMPLE",
+  "setupIdempotent": true,
+  "internalEndpointsRejectPublicCalls": true,
+  "resetPreservesVisitorQuestionAndVote": true,
+  "evidenceEntriesAndHistoryUnchanged": true,
+  "usersUnchanged": true,
+  "smokeVoteRemoved": true,
+  "retainedFixture": "One labeled dev visitor question per smoke run",
+  "limits": "HTTP/CLI dev checks, not production, physical browser or load acceptance"
+}

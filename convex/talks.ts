@@ -40,6 +40,7 @@ export const getByCode = query({
   returns: v.union(
     v.null(),
     v.object({
+      sample: v.optional(v.literal("public-v1")),
       code: v.string(),
       title: v.string(),
       intakeOpen: v.boolean(),
@@ -53,6 +54,7 @@ export const getByCode = query({
     if (!talk) return null;
     const userId = await getAuthUserId(ctx);
     return {
+      ...(talk.sample ? { sample: talk.sample } : {}),
       code: talk.code,
       title: talk.title,
       intakeOpen: talk.intakeOpen,

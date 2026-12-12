@@ -361,7 +361,12 @@ function BuildLog() {
   );
 }
 
-export function Home() {
+function HomePage() {
+  const sampleCode = useQuery(api.sample.get);
+  return <Home sampleCode={sampleCode} />;
+}
+
+export function Home({ sampleCode }: { sampleCode?: string | null }) {
   return (
     <>
       <div className="row intro">
@@ -371,17 +376,43 @@ export function Home() {
           </h1>
           <p>
             Ask the Room is a live Q&A for talks. Join with a code to ask and
-            upvote questions, or start a talk to manage questions as they arrive.
+            upvote questions, or start a talk to manage questions as they
+            arrive.
           </p>
         </div>
         <div className="margin" />
       </div>
+      <section className="row entry" aria-label="Try the sample">
+        <div className="record">
+          <h2>Try a sample talk</h2>
+          <p>
+            Explore a shared demo with clearly labeled sample questions. Seeded
+            questions are invented; votes start at zero. Your questions and
+            votes are public, so keep personal information out.
+          </p>
+          {sampleCode ? (
+            <a className="action" href={`/t/${sampleCode}`}>
+              Join the sample talk
+            </a>
+          ) : (
+            <p className="soft">
+              {sampleCode === undefined
+                ? "Checking sample availability…"
+                : "The sample is not available yet. You can still start your own talk."}
+            </p>
+          )}
+        </div>
+        <div className="margin">
+          <p>No account needed</p>
+        </div>
+      </section>
       <section className="row entry" aria-label="Build log">
         <div className="record">
           <h2>Build log</h2>
           <p>
-            Every meaningful snag the agent hits: what it tried, what the docs
-            said, and what finally worked.
+            Recorded snags from building this app: what the agent tried, what
+            the docs said, and what remains unresolved. The labeled
+            authorization test record is synthetic, not a real finding.
           </p>
           <a className="action" href="/build-log">
             Read the build log
@@ -420,6 +451,23 @@ export function Home() {
           </a>
         </div>
       </section>
+      <section className="row entry" aria-label="About this demo">
+        <div className="record">
+          <h2>A small, public demo</h2>
+          <p>
+            One speaker per talk. Closing questions stops new submissions;
+            voting stays open. Votes use a browser ID, not verified people.
+            There is no profanity filter or moderation beyond the speaker’s hide
+            control.
+          </p>
+          <a href="https://github.com/prophen/ask-the-room">
+            Source and setup guide
+          </a>
+        </div>
+        <div className="margin">
+          <p>Built for exploring, not sensitive Q&A.</p>
+        </div>
+      </section>
     </>
   );
 }
@@ -456,7 +504,7 @@ export default function App() {
             <TalkPage code={talkRoute[1]} speaker={Boolean(talkRoute[2])} />
           </AudienceBoundary>
         ) : path === "/" ? (
-          <Home />
+          <HomePage />
         ) : (
           <div className="note">
             <h1>There’s no page at this address</h1>

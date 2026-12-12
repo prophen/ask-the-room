@@ -180,6 +180,16 @@ export function TalkPage({
     <section className={`row entry${talk.intakeOpen ? "" : " talk-closed"}`}>
       <div className="record">
         <h1>{talk.title}</h1>
+        {talk.sample && (
+          <p className="soft">
+            Shared sample: questions labeled “Sample question” are invented,
+            including the answered-state example. Votes started at zero; later
+            questions and votes may come from visitors. Everything here is
+            public. Reset restores seeded text and status but keeps visitor
+            questions and all votes. To try speaker controls,
+            <a href="/start"> start your own talk</a>.
+          </p>
+        )}
         {speaker ? (
           viewer === undefined ? (
             <p>Checking sign-in…</p>
