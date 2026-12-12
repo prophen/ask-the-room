@@ -1,10 +1,31 @@
-// Usage: node --env-file=.env.local scripts/provision-owner.mjs USERNAME_FILE PASSWORD_FILE
+// Usage: node --env-file=.env.local scripts/provision-owner.mjs USERNAME_FILE PASSWORD_FILE DEPLOYMENT
+// Production requires prior explicit approval; files must belong to the known owner.
 // Files come from T3's private credential card. Never pass passwords as CLI values.
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../convex/_generated/api.js";
-const client = new ConvexHttpClient(process.env.VITE_CONVEX_URL);
+const deployment = process.argv[4];
+if (!["posh-toucan-669", "beaming-pika-848"].includes(deployment))
+  throw new Error("Specify the verified dev or production deployment name.");
+if (process.env.CONVEX_DEPLOY_KEY)
+  throw new Error(
+    "Use the administrator CLI login, without CONVEX_DEPLOY_KEY.",
+  );
+if (process.env.VITE_CONVEX_URL !== `https://${deployment}.convex.cloud`)
+  throw new Error(
+    "HTTP URL does not match the explicit owner-provisioning target.",
+  );
+if (
+  deployment === "beaming-pika-848" &&
+  process.env.APPROVED_OWNER_TARGET !== deployment
+)
+  throw new Error(
+    "Production owner provisioning requires explicit session approval.",
+  );
+const client = new ConvexHttpClient(process.env.VITE_CONVEX_URL, {
+  logger: false,
+});
 async function main() {
   const username = readFileSync(process.argv[2], "utf8").trim();
   const password = readFileSync(process.argv[3], "utf8");
@@ -26,6 +47,8 @@ async function main() {
       [
         "convex",
         "run",
+        "--deployment",
+        deployment,
         "users:setOwner",
         JSON.stringify({ id: created.tokens.userId, owner: true }),
       ],

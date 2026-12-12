@@ -1,7 +1,35 @@
 {
-  "exportedAt": "2026-12-12T04:41:13.727Z",
+  "exportedAt": "2026-12-12T04:59:24.163Z",
   "source": "https://posh-toucan-669.convex.cloud",
   "entries": [
+    {
+      "_creationTime": 1797051460685.8506,
+      "_id": "j972sxp6xssqznzn76cvxrnt9d8kyyz1",
+      "at": 1797051460685,
+      "cause": "other",
+      "docsAnswered": "partly",
+      "docsConsulted": [
+        "node_modules/convex/docs/production/environment-variables.mdx"
+      ],
+      "error": "HTTP signup uses VITE_CONVEX_URL while users:setOwner uses the CLI default deployment; the script does not check they match.",
+      "feature": "Owner provisioning target consistency",
+      "phase": "deploy",
+      "resolution": "Provisioning now requires a known explicit deployment, matches the HTTP URL to it, rejects a deploy-key override, and passes that deployment to the internal role mutation. Four unsafe configurations were rejected before credential reads or network access. Live successful production provisioning remains pending approval and owner credentials.",
+      "reviewHistoryInitialized": true,
+      "reviewPacket": {
+        "evidence": [
+          "scripts/provision-owner.mjs constructed its HTTP client from VITE_CONVEX_URL and invoked convex run without a deployment selector."
+        ],
+        "interpretation": "A mismatched local environment could create an account in one deployment and attempt a role grant in another.",
+        "uncertainty": "No mismatched write or unauthorized owner grant was observed. This is a preparation-time code finding.",
+        "whatHappened": "Code inspection found two independently selected targets in the owner provisioning script."
+      },
+      "reviewed": false,
+      "revision": 1,
+      "task": "Prepare deliberate production owner provisioning.",
+      "whatTried": "Inspected the existing provisioning script for production use.",
+      "whoHitIt": "agent"
+    },
     {
       "_creationTime": 1797050471951.773,
       "_id": "j978v0ceqpj6gyhp6qj603yqjs8kyyke",
@@ -741,6 +769,7 @@
     }
   ],
   "histories": {
+    "j972sxp6xssqznzn76cvxrnt9d8kyyz1": [],
     "j978v0ceqpj6gyhp6qj603yqjs8kyyke": [],
     "j970jm8z07bj91w1vnjc1z3n2d8kywqd": [],
     "j97a4aakf6v24pfdpnvbxncswx8kyrze": [],
@@ -853,7 +882,7 @@
     },
     {
       "cause": "other",
-      "count": 20,
+      "count": 21,
       "reviewed": 1
     }
   ],
@@ -1187,6 +1216,37 @@
             "interpretation": "The test driver assumed that every CLI success prints a JSON value. This is a driver assumption failure, not an observed component failure.",
             "uncertainty": "Only this null-returning command was observed; no general CLI output contract is inferred.",
             "whatHappened": "The smoke driver stopped after owner provisioning because it tried to JSON-parse empty CLI output."
+          }
+        }
+      ]
+    },
+    {
+      "source": "docs/entries/issue-11-owner-target.json",
+      "entryId": "j972sxp6xssqznzn76cvxrnt9d8kyyz1",
+      "status": "matched by feature and task",
+      "changes": [
+        {
+          "field": "resolution",
+          "original": "Pending validation of explicit target guards.",
+          "current": "Provisioning now requires a known explicit deployment, matches the HTTP URL to it, rejects a deploy-key override, and passes that deployment to the internal role mutation. Four unsafe configurations were rejected before credential reads or network access. Live successful production provisioning remains pending approval and owner credentials."
+        },
+        {
+          "field": "reviewPacket",
+          "original": {
+            "whatHappened": "Code inspection found two independently selected targets in the owner provisioning script.",
+            "evidence": [
+              "scripts/provision-owner.mjs constructed its HTTP client from VITE_CONVEX_URL and invoked convex run without a deployment selector."
+            ],
+            "interpretation": "A mismatched local environment could create an account in one deployment and attempt a role grant in another.",
+            "uncertainty": "No mismatched write or unauthorized owner grant was observed. This is a preparation-time code finding."
+          },
+          "current": {
+            "evidence": [
+              "scripts/provision-owner.mjs constructed its HTTP client from VITE_CONVEX_URL and invoked convex run without a deployment selector."
+            ],
+            "interpretation": "A mismatched local environment could create an account in one deployment and attempt a role grant in another.",
+            "uncertainty": "No mismatched write or unauthorized owner grant was observed. This is a preparation-time code finding.",
+            "whatHappened": "Code inspection found two independently selected targets in the owner provisioning script."
           }
         }
       ]

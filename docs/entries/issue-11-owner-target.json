@@ -1,0 +1,22 @@
+{
+  "phase": "deploy",
+  "feature": "Owner provisioning target consistency",
+  "whoHitIt": "agent",
+  "task": "Prepare deliberate production owner provisioning.",
+  "whatTried": "Inspected the existing provisioning script for production use.",
+  "error": "HTTP signup uses VITE_CONVEX_URL while users:setOwner uses the CLI default deployment; the script does not check they match.",
+  "docsConsulted": [
+    "node_modules/convex/docs/production/environment-variables.mdx"
+  ],
+  "docsAnswered": "partly",
+  "cause": "other",
+  "resolution": "Pending validation of explicit target guards.",
+  "reviewPacket": {
+    "whatHappened": "Code inspection found two independently selected targets in the owner provisioning script.",
+    "evidence": [
+      "scripts/provision-owner.mjs constructed its HTTP client from VITE_CONVEX_URL and invoked convex run without a deployment selector."
+    ],
+    "interpretation": "A mismatched local environment could create an account in one deployment and attempt a role grant in another.",
+    "uncertainty": "No mismatched write or unauthorized owner grant was observed. This is a preparation-time code finding."
+  }
+}

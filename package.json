@@ -16,10 +16,14 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "chromatic": "chromatic",
-    "test:a11y": "vitest run --project=storybook"
+    "test:a11y": "vitest run --project=storybook",
+    "deploy": "static-hosting deploy",
+    "hosting:dev": "static-hosting upload --build --spa",
+    "hosting:prod": "static-hosting upload --build --prod --spa"
   },
   "dependencies": {
     "@convex-dev/auth": "^2.1.0",
+    "@convex-dev/static-hosting": "^0.2.2",
     "convex": "^1.51.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

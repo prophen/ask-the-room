@@ -155,3 +155,11 @@ validation failure rolled the count back from 4 to 3. See
 [results and limits](docs/issue-6-voting.md). Reproduce against the guarded dev
 fixture with Vite on port 5175 and
 `node --env-file=.env.local scripts/smoke-votes.mjs`; it writes synthetic data.
+
+## Production release
+
+Production preparation, environment separation, owner provisioning, dependency
+assessment, validation and rollback: [issue #11 runbook](docs/issue-11-production.md).
+The hosted development smoke is at https://posh-toucan-669.convex.site.
+Production execution and its own acceptance checks still require approval;
+the development URL is not a production launch.
