@@ -1,6 +1,127 @@
 # Build log
 
-Exported 2026-12-12T06:14:10.153Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-12T15:15:06.214Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Production smoke expected development error text
+
+- Entry: j97cfsqvcrx8thdam658mvka3d8kzq61
+- At: 2026-12-12T15:14:06.104Z
+- Phase: tests
+- Cause: other
+- Reviewed: false
+- Packet revision: 2
+- Who hit it: agent
+- Docs answered: yes
+
+**Task:** Verify production rejects non-owner review writes.
+
+**First attempt:** Asserted the rejected mutation message matched Only the owner, as in development.
+
+### Review packet
+
+**What happened:** Production rejected the non-owner write, but the test failed because it expected the detailed development error message. A later closed-intake check had the same message-matching assumption.
+
+**Evidence:**
+
+- The observed assertion expected /Only the owner/ but received Error: [Request ID: 118ebcdb05b82ede] Server Error.
+- node_modules/convex/docs/functions/error-handling/error-handling.mdx, Differences in error reporting between dev and prod: server errors are redacted; application errors retain custom data.
+- docs/issue-11-production-acceptance-results.json: positive owner write succeeded; unauthorized writes left the valid synthetic record unchanged.
+
+**Proposed interpretation:** The driver used error-message text as a production authorization assertion. The revised driver checks rejection, record integrity and a successful authorized counterpart instead.
+
+**What’s uncertain:** A rejected request alone does not identify its cause. The combined positive and negative checks establish the scoped tested behavior, not an exhaustive security audit.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Production rejected the request with Server Error; the regex assertion failed.
+
+**Resolution:** Removed development-message regex assumptions from production checks. Live run passed unauthorized rejection with unchanged synthetic record, successful owner write, closed-intake rejection and all Q&A checks. The separate public-access smoke also uses rejection without dev-only text.
+
+**Docs consulted:**
+
+- node_modules/convex/docs/production/multiple-deployments.mdx
+
+## Production acceptance driver lacked failure-stage diagnostics
+
+- Entry: j977x3fxw7nt0ve4qbwva3420s8ky4fp
+- At: 2026-12-12T15:14:04.878Z
+- Phase: tests
+- Cause: other
+- Reviewed: false
+- Packet revision: 1
+- Who hit it: agent
+- Docs answered: did-not-look
+
+**Task:** Verify production Q&A and ownership boundaries.
+
+**First attempt:** Ran a new credential-redacting API acceptance driver.
+
+### Review packet
+
+**What happened:** The first API driver run stopped with only a redacted generic error.
+
+**Evidence:**
+
+- scripts/production-acceptance.mjs catch handler omitted the current phase.
+- Production public query still returned 29 entries and no synthetic authorization fixture.
+
+**Proposed interpretation:** The driver did not expose enough non-secret diagnostic context to locate its failed check.
+
+**What’s uncertain:** The underlying failed step is not yet identified; this does not establish an application defect.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Driver exited with a generic failure and did not identify the step. Public inspection found no synthetic log fixture.
+
+**Resolution:** Added non-secret phase/error-kind diagnostics. They located the rejection assertion mismatch; corrected checks passed in the live production run. Intermediate runs left four partial talk fixtures; their state and cleanup are recorded separately. No credentials or tokens were printed.
+
+## Synthetic production authorization fixture — not a finding
+
+- Entry: j97byeagdzmsrb69zebgbjys5s8ky2g2
+- At: 2026-12-12T15:13:42.222Z
+- Phase: tests
+- Cause: other
+- Reviewed: false
+- Packet revision: 0
+- Who hit it: agent
+- Docs answered: did-not-look
+
+**Task:** Test production owner-only review writes without reviewing a real finding.
+
+**First attempt:** Created this explicitly labeled test record during authorized production acceptance.
+
+### Review packet
+
+**What happened:** This record is a synthetic authorization fixture, not a build snag.
+
+**Evidence:**
+
+- scripts/production-acceptance.mjs
+
+**Proposed interpretation:** No failure or cause classification is inferred from this fixture.
+
+**What’s uncertain:** A passing API test does not prove browser or physical-device behavior.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+### Saved owner response
+
+Decision: unresolved
+
+Saved: 2026-12-12T15:13:43.285Z
+
+Note: Synthetic owner-write acceptance check. This is not review of a real finding.
+
+### Review history (newest first)
+
+- 2026-12-12T15:13:43.285Z — unresolved; packet revision 0; source: submitted
+  Note: Synthetic owner-write acceptance check. This is not review of a real finding.
+
+**Resolution:** Synthetic test data, not an error or evidence of a product defect. Retained to preserve test history.
 
 ## Stale partial-build landing-page copy
 
@@ -1593,6 +1714,46 @@ Source: [preserved input](docs/entries/issue-10-reuse-cli.json); live entry: j97
 }
 ```
 
+### docs/entries/issue-11-acceptance-driver.json
+
+Source: [preserved input](docs/entries/issue-11-acceptance-driver.json); live entry: j977x3fxw7nt0ve4qbwva3420s8ky4fp. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Investigation pending.",
+  "current": "Added non-secret phase/error-kind diagnostics. They located the rejection assertion mismatch; corrected checks passed in the live production run. Intermediate runs left four partial talk fixtures; their state and cleanup are recorded separately. No credentials or tokens were printed."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The first API driver run stopped with only a redacted generic error.",
+    "evidence": [
+      "scripts/production-acceptance.mjs catch handler omitted the current phase.",
+      "Production public query still returned 29 entries and no synthetic authorization fixture."
+    ],
+    "interpretation": "The driver did not expose enough non-secret diagnostic context to locate its failed check.",
+    "uncertainty": "The underlying failed step is not yet identified; this does not establish an application defect."
+  },
+  "current": {
+    "evidence": [
+      "scripts/production-acceptance.mjs catch handler omitted the current phase.",
+      "Production public query still returned 29 entries and no synthetic authorization fixture."
+    ],
+    "interpretation": "The driver did not expose enough non-secret diagnostic context to locate its failed check.",
+    "uncertainty": "The underlying failed step is not yet identified; this does not establish an application defect.",
+    "whatHappened": "The first API driver run stopped with only a redacted generic error."
+  }
+}
+```
+
 ### docs/entries/issue-11-interactive-deploy.json
 
 Source: [preserved input](docs/entries/issue-11-interactive-deploy.json); live entry: j97agbqh00enwg7r1h1642nsyh8kymdx. matched by feature and task.
@@ -1705,6 +1866,47 @@ Source: [preserved input](docs/entries/issue-11-owner-target.json); live entry: 
     "interpretation": "A mismatched local environment could create an account in one deployment and attempt a role grant in another.",
     "uncertainty": "No mismatched write or unauthorized owner grant was observed. This is a preparation-time code finding.",
     "whatHappened": "Code inspection found two independently selected targets in the owner provisioning script."
+  }
+}
+```
+
+### docs/entries/issue-11-production-error-redaction.json
+
+Source: [preserved input](docs/entries/issue-11-production-error-redaction.json); live entry: j97cfsqvcrx8thdam658mvka3d8kzq61. matched by feature and task.
+
+**resolution** (original → current):
+
+```json
+{
+  "field": "resolution",
+  "original": "Pending corrected negative checks and positive owner-write validation.",
+  "current": "Removed development-message regex assumptions from production checks. Live run passed unauthorized rejection with unchanged synthetic record, successful owner write, closed-intake rejection and all Q&A checks. The separate public-access smoke also uses rejection without dev-only text."
+}
+```
+
+**reviewPacket** (original → current):
+
+```json
+{
+  "field": "reviewPacket",
+  "original": {
+    "whatHappened": "The mutation rejected, but the test failed because the detailed development error message was absent.",
+    "evidence": [
+      "AssertionError: input did not match /Only the owner/. Input: Error: [Request ID: 118ebcdb05b82ede] Server Error.",
+      "Three runs stopped at this assertion before creating a log fixture."
+    ],
+    "interpretation": "The test assumed production exposes detailed plain Error messages; installed docs say production server error details are hidden unless wrapped in ConvexError.",
+    "uncertainty": "Rejection alone does not establish its cause; positive authorized writes and unchanged-record checks are needed to support the authorization conclusion."
+  },
+  "current": {
+    "evidence": [
+      "The observed assertion expected /Only the owner/ but received Error: [Request ID: 118ebcdb05b82ede] Server Error.",
+      "node_modules/convex/docs/functions/error-handling/error-handling.mdx, Differences in error reporting between dev and prod: server errors are redacted; application errors retain custom data.",
+      "docs/issue-11-production-acceptance-results.json: positive owner write succeeded; unauthorized writes left the valid synthetic record unchanged."
+    ],
+    "interpretation": "The driver used error-message text as a production authorization assertion. The revised driver checks rejection, record integrity and a successful authorized counterpart instead.",
+    "uncertainty": "A rejected request alone does not identify its cause. The combined positive and negative checks establish the scoped tested behavior, not an exhaustive security audit.",
+    "whatHappened": "Production rejected the non-owner write, but the test failed because it expected the detailed development error message. A later closed-intake check had the same message-matching assumption."
   }
 }
 ```

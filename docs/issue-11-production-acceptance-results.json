@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-12T15:13:44.543Z",
+  "target": "beaming-pika-848",
+  "code": "MHJ32J",
+  "fixtureId": "j97byeagdzmsrb69zebgbjys5s8ky2g2",
+  "ownerRole": true,
+  "newSignupIsNotOwner": true,
+  "anonymousAndOtherSpeakerDenied": true,
+  "submitVoteUnvote": true,
+  "closedIntakeRejectsSubmission": true,
+  "votingWhileClosed": true,
+  "answerHide": true,
+  "ownerReviewWriteOnSyntheticOnly": true,
+  "historyRetained": true,
+  "realEntriesUnchanged": true,
+  "sessionRevocation": true,
+  "browserAndPhoneNotEstablishedByThisScript": true
+}

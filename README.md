@@ -162,5 +162,7 @@ Production preparation, environment separation, owner provisioning, dependency
 assessment, validation and rollback: [issue #11 runbook](docs/issue-11-production.md).
 The hosted development smoke is at https://posh-toucan-669.convex.site.
 The production frontend is deployed at https://beaming-pika-848.convex.site.
-The public build log contains 29 entries with their review history.
-Owner provisioning and full production acceptance remain pending.
+The public build log contains 31 real findings and one labeled authorization
+test record, with review history preserved. Production owner setup and API checks
+passed; the phone/separate-browser acceptance result remains pending. See
+[production acceptance](docs/issue-11-acceptance.md).
