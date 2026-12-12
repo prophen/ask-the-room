@@ -375,3 +375,17 @@ reviewed, zero explain-more requests, four history events. All previous records
 and history remain exactly unchanged. All pre-release root users/talks/questions/
 votes also remain unchanged. No account creation, role change, credential reset,
 evidence import or review approval occurred. Details: `issue-12-release.md`.
+
+## Case study draft — December 12, 2026
+
+Issue #14 drafted the case study in `docs/case-study/` with Claude Opus 5.5 in
+T3 Code, for Nikema's review. Read-only checks: the production public log (35
+records = 34 real + one synthetic fixture; nine reviewed; zero explain-more;
+11 history events) exactly matched the committed snapshot. Upstream
+`convex/agent-skills` main still contains both conflicting instructions. Images
+are frames from the hash-verified final video export plus signed-out live
+screenshots. At Nikema's request, convex/agent-skills#41 and #42 were filed;
+the third report stays unfiled. No production writes,
+review decisions, deployment or publication. No meaningful new snag was
+observed. Attribution gaps (agent per issue, MCP version, video design model)
+are listed in the draft rather than guessed. Details: `case-study/evidence-check.md`.
