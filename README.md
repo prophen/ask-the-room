@@ -155,3 +155,12 @@ validation failure rolled the count back from 4 to 3. See
 [results and limits](docs/issue-6-voting.md). Reproduce against the guarded dev
 fixture with Vite on port 5175 and
 `node --env-file=.env.local scripts/smoke-votes.mjs`; it writes synthetic data.
+
+## Production release
+
+Production preparation, environment separation, owner provisioning, dependency
+assessment, validation and rollback: [issue #11 runbook](docs/issue-11-production.md).
+The hosted development smoke is at https://posh-toucan-669.convex.site.
+The production frontend is deployed at https://beaming-pika-848.convex.site.
+The public build log contains 29 entries with their review history.
+Owner provisioning and full production acceptance remain pending.

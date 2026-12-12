@@ -1,7 +1,122 @@
 {
-  "exportedAt": "2026-12-12T04:41:13.727Z",
-  "source": "https://posh-toucan-669.convex.cloud",
+  "exportedAt": "2026-12-12T06:14:10.153Z",
+  "source": "https://beaming-pika-848.convex.cloud",
   "entries": [
+    {
+      "_creationTime": 1797056016095.0427,
+      "_id": "j972thwewap7zbrymcs63s35718ky0tz",
+      "at": 1797056016095,
+      "cause": "other",
+      "docsAnswered": "yes",
+      "docsConsulted": [
+        "docs/issue-9-acceptance.md",
+        "docs/issue-11-production.md"
+      ],
+      "error": "Landing page says only part of it works so far, despite the Q&A features being implemented.",
+      "feature": "Stale partial-build landing-page copy",
+      "phase": "ui",
+      "resolution": "Replaced the obsolete milestone sentence with joining/starting instructions and changed Works now to build provenance. App build and Home accessibility/interaction check passed. Published frontend 1e0025a as hosting deployment 2b84df70-9e54-4c60-a80c-4d5f6ffe37a7; the production browser confirmed the new introduction and absence of both old phrases. Production auth and full Q&A acceptance remain pending.",
+      "reviewHistoryInitialized": true,
+      "reviewPacket": {
+        "evidence": [
+          "src/App.tsx Home introduction: It is being built on Convex with a coding agent, and only part of it works so far.",
+          "The same Home view already offers Join a talk and Start a talk."
+        ],
+        "interpretation": "The introductory copy was retained from an earlier development milestone.",
+        "uncertainty": "This wording correction does not establish successful production auth or Q&A acceptance; those checks remain pending.",
+        "whatHappened": "Nikema reported the landing page said only part of the app was working. Source inspection confirmed the old milestone sentence."
+      },
+      "reviewed": false,
+      "revision": 1,
+      "task": "Describe the implemented Q&A demo accurately on its production landing page.",
+      "whatTried": "Published the existing landing page unchanged with the first production build.",
+      "whoHitIt": "me"
+    },
+    {
+      "_creationTime": 1797052168565.6804,
+      "_id": "j97bcpgsvq44rjawyn1rw4pqx58kzhwc",
+      "at": 1797052168565,
+      "cause": "tooling-or-env",
+      "docsAnswered": "partly",
+      "docsConsulted": [
+        "node_modules/@convex-dev/static-hosting/README.md"
+      ],
+      "error": "fetch failed: ERR_SSL_SSL/TLS_ALERT_BAD_RECORD_MAC; uploader reported removing two files from the failed upload.",
+      "feature": "First production static upload TLS failure",
+      "phase": "deploy",
+      "resolution": "Retried only the approved frontend upload via npm run hosting:prod. Upload c8cc3617-93f8-4435-ad98-0ed5f29b63f7 published successfully; browser checks confirmed production routes, assets and the correct backend URL. The original TLS root cause remains unknown.",
+      "reviewHistoryInitialized": true,
+      "reviewPacket": {
+        "evidence": [
+          "Backend CLI confirmed beaming-pika-848 deployed.",
+          "Upload 30a789b5-838c-44b1-ad6b-17dfd2fc971a exited 1 with a TLS bad record MAC error after two file uploads."
+        ],
+        "interpretation": "The reported failure occurred in the upload transport. Its underlying network or TLS cause is unknown.",
+        "uncertainty": "No diagnosis establishes which peer or network layer caused the failure. Cleanup was reported by the CLI, not independently audited.",
+        "whatHappened": "Backend deployment succeeded, but the static upload failed before publication."
+      },
+      "reviewed": false,
+      "revision": 1,
+      "task": "Publish the approved production frontend after backend deployment.",
+      "whatTried": "The hosting deploy command uploaded three generated frontend files.",
+      "whoHitIt": "agent"
+    },
+    {
+      "_creationTime": 1797052166943.7847,
+      "_id": "j97agbqh00enwg7r1h1642nsyh8kymdx",
+      "at": 1797052166943,
+      "cause": "tooling-or-env",
+      "docsAnswered": "partly",
+      "docsConsulted": [
+        "node_modules/@convex-dev/static-hosting/README.md"
+      ],
+      "error": "Cannot prompt for input in non-interactive terminals.",
+      "feature": "Production CLI requires an interactive terminal",
+      "phase": "deploy",
+      "resolution": "Reran the same approved deployment in a PTY and answered its production confirmation. The backend deployed successfully to beaming-pika-848. No additional user approval was needed for the same action.",
+      "reviewHistoryInitialized": true,
+      "reviewPacket": {
+        "evidence": [
+          "CLI named beaming-pika-848 and exited 1 at its production confirmation prompt."
+        ],
+        "interpretation": "The terminal mode prevented the CLI from receiving the already-authorized confirmation.",
+        "uncertainty": "No production code change was reported before this exit; the retry has not yet completed.",
+        "whatHappened": "The deployment command exited before pushing backend code because its production confirmation could not read input."
+      },
+      "reviewed": false,
+      "revision": 1,
+      "task": "Execute the approved first production deployment.",
+      "whatTried": "Ran npm run deploy -- --spa with plain pipes after explicit approval.",
+      "whoHitIt": "agent"
+    },
+    {
+      "_creationTime": 1797051460685.8506,
+      "_id": "j972sxp6xssqznzn76cvxrnt9d8kyyz1",
+      "at": 1797051460685,
+      "cause": "other",
+      "docsAnswered": "partly",
+      "docsConsulted": [
+        "node_modules/convex/docs/production/environment-variables.mdx"
+      ],
+      "error": "HTTP signup uses VITE_CONVEX_URL while users:setOwner uses the CLI default deployment; the script does not check they match.",
+      "feature": "Owner provisioning target consistency",
+      "phase": "deploy",
+      "resolution": "Provisioning now requires a known explicit deployment, matches the HTTP URL to it, rejects a deploy-key override, and passes that deployment to the internal role mutation. Four unsafe configurations were rejected before credential reads or network access. Live successful production provisioning remains pending approval and owner credentials.",
+      "reviewHistoryInitialized": true,
+      "reviewPacket": {
+        "evidence": [
+          "scripts/provision-owner.mjs constructed its HTTP client from VITE_CONVEX_URL and invoked convex run without a deployment selector."
+        ],
+        "interpretation": "A mismatched local environment could create an account in one deployment and attempt a role grant in another.",
+        "uncertainty": "No mismatched write or unauthorized owner grant was observed. This is a preparation-time code finding.",
+        "whatHappened": "Code inspection found two independently selected targets in the owner provisioning script."
+      },
+      "reviewed": false,
+      "revision": 1,
+      "task": "Prepare deliberate production owner provisioning.",
+      "whatTried": "Inspected the existing provisioning script for production use.",
+      "whoHitIt": "agent"
+    },
     {
       "_creationTime": 1797050471951.773,
       "_id": "j978v0ceqpj6gyhp6qj603yqjs8kyyke",
@@ -741,6 +856,10 @@
     }
   ],
   "histories": {
+    "j972thwewap7zbrymcs63s35718ky0tz": [],
+    "j97bcpgsvq44rjawyn1rw4pqx58kzhwc": [],
+    "j97agbqh00enwg7r1h1642nsyh8kymdx": [],
+    "j972sxp6xssqznzn76cvxrnt9d8kyyz1": [],
     "j978v0ceqpj6gyhp6qj603yqjs8kyyke": [],
     "j970jm8z07bj91w1vnjc1z3n2d8kywqd": [],
     "j97a4aakf6v24pfdpnvbxncswx8kyrze": [],
@@ -848,12 +967,12 @@
     },
     {
       "cause": "tooling-or-env",
-      "count": 3,
+      "count": 5,
       "reviewed": 0
     },
     {
       "cause": "other",
-      "count": 20,
+      "count": 22,
       "reviewed": 1
     }
   ],
@@ -1187,6 +1306,134 @@
             "interpretation": "The test driver assumed that every CLI success prints a JSON value. This is a driver assumption failure, not an observed component failure.",
             "uncertainty": "Only this null-returning command was observed; no general CLI output contract is inferred.",
             "whatHappened": "The smoke driver stopped after owner provisioning because it tried to JSON-parse empty CLI output."
+          }
+        }
+      ]
+    },
+    {
+      "source": "docs/entries/issue-11-interactive-deploy.json",
+      "entryId": "j97agbqh00enwg7r1h1642nsyh8kymdx",
+      "status": "matched by feature and task",
+      "changes": [
+        {
+          "field": "resolution",
+          "original": "Pending interactive retry.",
+          "current": "Reran the same approved deployment in a PTY and answered its production confirmation. The backend deployed successfully to beaming-pika-848. No additional user approval was needed for the same action."
+        },
+        {
+          "field": "reviewPacket",
+          "original": {
+            "whatHappened": "The deployment command exited before pushing backend code because its production confirmation could not read input.",
+            "evidence": [
+              "CLI named beaming-pika-848 and exited 1 at its production confirmation prompt."
+            ],
+            "interpretation": "The terminal mode prevented the CLI from receiving the already-authorized confirmation.",
+            "uncertainty": "No production code change was reported before this exit; the retry has not yet completed."
+          },
+          "current": {
+            "evidence": [
+              "CLI named beaming-pika-848 and exited 1 at its production confirmation prompt."
+            ],
+            "interpretation": "The terminal mode prevented the CLI from receiving the already-authorized confirmation.",
+            "uncertainty": "No production code change was reported before this exit; the retry has not yet completed.",
+            "whatHappened": "The deployment command exited before pushing backend code because its production confirmation could not read input."
+          }
+        }
+      ]
+    },
+    {
+      "source": "docs/entries/issue-11-landing-copy.json",
+      "entryId": "j972thwewap7zbrymcs63s35718ky0tz",
+      "status": "matched by feature and task",
+      "changes": [
+        {
+          "field": "resolution",
+          "original": "Pending validation of corrected copy; production publication not yet approved.",
+          "current": "Replaced the obsolete milestone sentence with joining/starting instructions and changed Works now to build provenance. App build and Home accessibility/interaction check passed. Published frontend 1e0025a as hosting deployment 2b84df70-9e54-4c60-a80c-4d5f6ffe37a7; the production browser confirmed the new introduction and absence of both old phrases. Production auth and full Q&A acceptance remain pending."
+        },
+        {
+          "field": "reviewPacket",
+          "original": {
+            "whatHappened": "Nikema reported the landing page said only part of the app was working. Source inspection confirmed the old milestone sentence.",
+            "evidence": [
+              "src/App.tsx Home introduction: It is being built on Convex with a coding agent, and only part of it works so far.",
+              "The same Home view already offers Join a talk and Start a talk."
+            ],
+            "interpretation": "The introductory copy was retained from an earlier development milestone.",
+            "uncertainty": "This wording correction does not establish successful production auth or Q&A acceptance; those checks remain pending."
+          },
+          "current": {
+            "evidence": [
+              "src/App.tsx Home introduction: It is being built on Convex with a coding agent, and only part of it works so far.",
+              "The same Home view already offers Join a talk and Start a talk."
+            ],
+            "interpretation": "The introductory copy was retained from an earlier development milestone.",
+            "uncertainty": "This wording correction does not establish successful production auth or Q&A acceptance; those checks remain pending.",
+            "whatHappened": "Nikema reported the landing page said only part of the app was working. Source inspection confirmed the old milestone sentence."
+          }
+        }
+      ]
+    },
+    {
+      "source": "docs/entries/issue-11-owner-target.json",
+      "entryId": "j972sxp6xssqznzn76cvxrnt9d8kyyz1",
+      "status": "matched by feature and task",
+      "changes": [
+        {
+          "field": "resolution",
+          "original": "Pending validation of explicit target guards.",
+          "current": "Provisioning now requires a known explicit deployment, matches the HTTP URL to it, rejects a deploy-key override, and passes that deployment to the internal role mutation. Four unsafe configurations were rejected before credential reads or network access. Live successful production provisioning remains pending approval and owner credentials."
+        },
+        {
+          "field": "reviewPacket",
+          "original": {
+            "whatHappened": "Code inspection found two independently selected targets in the owner provisioning script.",
+            "evidence": [
+              "scripts/provision-owner.mjs constructed its HTTP client from VITE_CONVEX_URL and invoked convex run without a deployment selector."
+            ],
+            "interpretation": "A mismatched local environment could create an account in one deployment and attempt a role grant in another.",
+            "uncertainty": "No mismatched write or unauthorized owner grant was observed. This is a preparation-time code finding."
+          },
+          "current": {
+            "evidence": [
+              "scripts/provision-owner.mjs constructed its HTTP client from VITE_CONVEX_URL and invoked convex run without a deployment selector."
+            ],
+            "interpretation": "A mismatched local environment could create an account in one deployment and attempt a role grant in another.",
+            "uncertainty": "No mismatched write or unauthorized owner grant was observed. This is a preparation-time code finding.",
+            "whatHappened": "Code inspection found two independently selected targets in the owner provisioning script."
+          }
+        }
+      ]
+    },
+    {
+      "source": "docs/entries/issue-11-upload-tls.json",
+      "entryId": "j97bcpgsvq44rjawyn1rw4pqx58kzhwc",
+      "status": "matched by feature and task",
+      "changes": [
+        {
+          "field": "resolution",
+          "original": "Pending upload retry.",
+          "current": "Retried only the approved frontend upload via npm run hosting:prod. Upload c8cc3617-93f8-4435-ad98-0ed5f29b63f7 published successfully; browser checks confirmed production routes, assets and the correct backend URL. The original TLS root cause remains unknown."
+        },
+        {
+          "field": "reviewPacket",
+          "original": {
+            "whatHappened": "Backend deployment succeeded, but the static upload failed before publication.",
+            "evidence": [
+              "Backend CLI confirmed beaming-pika-848 deployed.",
+              "Upload 30a789b5-838c-44b1-ad6b-17dfd2fc971a exited 1 with a TLS bad record MAC error after two file uploads."
+            ],
+            "interpretation": "The reported failure occurred in the upload transport. Its underlying network or TLS cause is unknown.",
+            "uncertainty": "No diagnosis establishes which peer or network layer caused the failure. Cleanup was reported by the CLI, not independently audited."
+          },
+          "current": {
+            "evidence": [
+              "Backend CLI confirmed beaming-pika-848 deployed.",
+              "Upload 30a789b5-838c-44b1-ad6b-17dfd2fc971a exited 1 with a TLS bad record MAC error after two file uploads."
+            ],
+            "interpretation": "The reported failure occurred in the upload transport. Its underlying network or TLS cause is unknown.",
+            "uncertainty": "No diagnosis establishes which peer or network layer caused the failure. Cleanup was reported by the CLI, not independently audited.",
+            "whatHappened": "Backend deployment succeeded, but the static upload failed before publication."
           }
         }
       ]

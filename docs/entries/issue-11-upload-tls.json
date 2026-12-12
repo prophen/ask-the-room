@@ -1,0 +1,23 @@
+{
+  "phase": "deploy",
+  "feature": "First production static upload TLS failure",
+  "whoHitIt": "agent",
+  "task": "Publish the approved production frontend after backend deployment.",
+  "whatTried": "The hosting deploy command uploaded three generated frontend files.",
+  "error": "fetch failed: ERR_SSL_SSL/TLS_ALERT_BAD_RECORD_MAC; uploader reported removing two files from the failed upload.",
+  "docsConsulted": [
+    "node_modules/@convex-dev/static-hosting/README.md"
+  ],
+  "docsAnswered": "partly",
+  "cause": "tooling-or-env",
+  "resolution": "Pending upload retry.",
+  "reviewPacket": {
+    "whatHappened": "Backend deployment succeeded, but the static upload failed before publication.",
+    "evidence": [
+      "Backend CLI confirmed beaming-pika-848 deployed.",
+      "Upload 30a789b5-838c-44b1-ad6b-17dfd2fc971a exited 1 with a TLS bad record MAC error after two file uploads."
+    ],
+    "interpretation": "The reported failure occurred in the upload transport. Its underlying network or TLS cause is unknown.",
+    "uncertainty": "No diagnosis establishes which peer or network layer caused the failure. Cleanup was reported by the CLI, not independently audited."
+  }
+}
