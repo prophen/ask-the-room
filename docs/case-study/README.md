@@ -350,9 +350,6 @@ but not filed, because its evidence is weak.
 
 ## What I learned
 
-*Draft statements drawn from the record. Nikema should confirm, reword or
-strike each one before publication.*
-
 - When the agent had two instructions that disagreed, the version-matched docs
   in `node_modules/convex/docs` were right and the installed skill was stale.
   The managed `AGENTS.md` tells agents to prefer those docs, and in this
@@ -400,11 +397,9 @@ Gaps the draft does not fill. Nothing below has been guessed.
   https://work.nikema.dev/case-studies/chromatic-visual-review. Link it if you
   want to reference it. A site version of this draft is in
   [prophen/case-studies#2](https://github.com/prophen/case-studies/pull/2).
+- **Title and "What I learned"**: confirmed by Nikema on December 12, 2026.
 - **Review state.** 25 real findings are unreviewed, including the ID exception
   (docs-unclear) and explicit table IDs (other), which this draft cites. Their
   wording here follows their packets. If you review
   any of them before publishing, update the counts and the reviewed/unreviewed
   labels.
-- **Title.** The alternative from the plan is "Where the agent got stuck on
-  Convex," which is also the live log's heading. The draft's title makes a
-  stronger claim, and the counts support it.
