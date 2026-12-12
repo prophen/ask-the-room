@@ -1,6 +1,443 @@
 # Build log
 
-Exported 2026-12-11T04:59:52.916Z. Cause classifications are provisional until reviewed by Nikema.
+Exported 2026-12-11T14:21:35.559Z. Cause classifications are provisional until reviewed by Nikema.
+
+## Repeated nested closed-state story layout
+
+- Entry: j9702acbkhahqwmh1ye0rjxakh8kxyzr
+- At: 2026-12-11T14:19:53.191Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: partly
+
+**Task:** Correct the two closed-state snapshots denied by Nikema on Chromatic build 13.
+
+**First attempt:** Closed stories added their own row/record/margin inside a decorator that already supplied a row/record/margin. The previous speaker follow-up changed the margin label but left the nested structure.
+
+### Review packet
+
+**What happened:** Nikema denied two build 13 closed-state snapshots showing the same nested page layout defect.
+
+**Evidence:**
+
+- User-provided IMG_2139.png: Questions Closed at 1280px; IMG_2140.png: Speaker Closed And Reopened at 1280px.
+- src/Audience.stories.tsx Closed and src/Speaker.stories.tsx Intake each insert a row inside the decorator record.
+- origin/feat/issue-6-audience-votes has closed-story fixes cdcfd77 and bd3f063 absent from this branch.
+- Prior local run passed 36 stories; it did not assert page layout nesting.
+
+**Proposed interpretation:** Duplicate page-layout ownership in the story fixtures causes the inset margin and squeezed controls. The stale stacked branch retained the prior audience defect, and the new speaker fixture repeated it.
+
+**What’s uncertain:** These observations establish the fixture defect, not a defect in the live TalkPage. The existing tests were insufficient to catch this visual layout problem.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Both desktop snapshots show a narrow inner record and detached dark margin block. Automated accessibility and interaction tests passed without detecting this layout defect.
+
+**Resolution:** Merged predecessor audience fix; speaker closed story now owns its single page row instead of nesting it inside the decorator. Added global Storybook afterEach assertion rejecting .record .row. All 36 story tests, lint and build pass. Both closed stories rendered at 375 and 1280px: exactly one row, no nested rows or horizontal overflow; inspected desktop captures confirm one continuous margin. Hosted rerun and Nikema visual acceptance still pending.
+
+**Evidence:** src/Speaker.stories.tsx; src/Audience.stories.tsx; .storybook/preview.ts; local Playwright geometry checks at 375/1280px on December 11, 2026.
+
+**Docs consulted:**
+
+- design/README.md
+
+## Share story depends on build hostname
+
+- Entry: j97413qgkha3qhyzdtb4vgysws8kxm83
+- At: 2026-12-11T14:06:22.857Z
+- Phase: tests
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Investigate PR19 failing Chromatic check and make its sharing fixture deterministic.
+
+**First attempt:** The Share story rendered ShareTalk without a fixed origin; the URL input and clipboard payload used window.location.origin.
+
+### Review packet
+
+**What happened:** PR19 has no unresolved review threads. Its Chromatic job completed tests but requires review of Share at both widths. The story renders a URL containing the host serving that build.
+
+**Evidence:**
+
+- Build22 CI log: 56/56, 2 changes need review, Create > Share at1280px and375px, exit1.
+- src/Talks.tsx ShareTalk constructs the visible URL and clipboard text from window.location.origin; src/Talks.stories.tsx provides only code ABC234.
+- Published Storybook hosts differ: build20 uses 6b1b73f36de237ade34ff4b2-mjpsreggwp.chromatic.com; build22 uses 6b1b73f36de237ade34ff4b2-qesofchhch.chromatic.com.
+
+**Proposed interpretation:** The story's displayed URL varies with its host, which can create irrelevant visual differences. A fixed synthetic origin makes the fixture deterministic without changing normal app links.
+
+**What’s uncertain:** The CI log does not expose screenshot pixels. The hostname dependency is established by code, but it is not proven to be the only difference in the two pending snapshots. Human visual acceptance remains required.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Build22 completed all 56 captures but exited1 for Create/Share changes at 1280px and375px. Published build URLs contain different hostnames.
+
+**Resolution:** ShareTalk accepts an optional origin, defaulting to window.location.origin. The Share story supplies https://ask-the-room.example and verifies both displayed URL and clipboard payload. All28 Chromium stories, lint/typecheck, app build and static Storybook build passed. Hosted review remains pending; this does not establish every snapshot difference or visual acceptance.
+
+**Evidence:** src/Talks.tsx; src/Talks.stories.tsx; npm run test:a11y, npm run lint, npm run build, npm run build-storybook.
+
+## Closed audience story layout
+
+- Entry: j973anjm8kzeef1fjd6r75a7018kw8ap
+- At: 2026-12-11T06:38:05.600Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Review the closed audience state in Chromatic.
+
+**First attempt:** Rendered a Closed story with its own row, record and margin inside the shared story decorator's row, record and margin.
+
+### Review packet
+
+**What happened:** Nikema denied the closed audience story. Its form was compressed into a nested column with a separate dark Questions closed block beside it and another large dark margin outside.
+
+**Evidence:**
+
+- User-provided IMG_2138.png shows Questions:Closed, build 12, 1280px.
+- src/Audience.stories.tsx: the shared decorator creates row/record/margin; Closed creates another row/record/margin inside that record.
+- PR19 UI Tests reports one visual and accessibility change denied.
+
+**Proposed interpretation:** The story duplicated the page layout. The nested grid narrowed the form and duplicated the margin. The inspected production audience wrapper is not part of this story composition.
+
+**What’s uncertain:** The user stated the denial without describing every concern. Fixing the demonstrated nesting does not establish their visual acceptance or validate all production layouts.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Nikema denied Questions:Closed at 1280px in Chromatic build 12. The screenshot shows a squeezed form and a second dark margin inside the record.
+
+**Resolution:** Removed the nested Closed row. The shared decorator now applies closed styling and status text when open=false. Headless Chromium at 1280px and 375px confirmed one row, one margin, no nested row, disabled submit, and no overflow; textarea widths were 716px and 335px. 28 story tests, lint and static Storybook build passed. Human visual approval remains outstanding; denial was not changed.
+
+**Evidence:** src/Audience.stories.tsx; Chromium layout checks at 1280/375; npm run test:a11y, npm run lint, npm run build-storybook.
+
+## Home mobile snapshot instability
+
+- Entry: j972pzs78at0nehzv0xt22j9tx8kw5t6
+- At: 2026-12-11T06:17:44.894Z
+- Phase: tests
+- Cause: other
+- Reviewed: false
+- Docs answered: partly
+
+**Task:** Investigate Chromatic’s unstable-test warning on PR18.
+
+**First attempt:** The previous check summary relied on CI logs, which reported successful interactions and baseline changes but did not identify the unstable capture.
+
+### Review packet
+
+**What happened:** Build 17 auto-ignored Home/Default at 375px as unstable. This is separate from the fixed storage-error interaction and Closed-story nesting.
+
+**Evidence:**
+
+- https://www.chromatic.com/test?appId=6b1b73f36de237ade34ff4b2&id=6b1b93c2307019443d2d7411: unstable, 375px, auto-ignored.
+- Build17 linked Playwright trace: first screenshot clip height 1195 at 1.4s; final measurement height 1194 at 1.9s.
+- Local static Home story at 375px after document.fonts.ready: three reloads each returned body/shell height 1194.0625 and scrollHeight 1194.
+- Storybook loads Public Sans and Source Serif 4 from Google Fonts. The hosted trace shows a font request and later stylesheet request; timing alone does not establish causation.
+
+**Proposed interpretation:** The capture dimensions differ by one pixel. Fractional layout rounding or resource timing are possible explanations, not established causes. The prior claim that only baseline review remained was incomplete.
+
+**What’s uncertain:** No repeated local variation was observed. Exact differing pixels and the cause of the hosted change have not been established. Do not treat the warning as fixed.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Resolution:** Unresolved: no speculative CSS change or baseline acceptance. Recheck next hosted build.
+
+**Docs consulted:**
+
+- https://www.chromatic.com/docs/unstable-tests/
+
+## Closed audience story layout
+
+- Entry: j97fhyj0n25xramcwm48hc33eh8kwrqg
+- At: 2026-12-11T06:16:14.998Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Show the closed audience state accurately in Storybook.
+
+**First attempt:** Rendered a row/record/margin layout inside the shared decorator that already provided that layout.
+
+### Review packet
+
+**What happened:** Nikema’s Chromatic screenshot showed a squeezed ask form and two dark margins in Questions/Closed at 1280px.
+
+**Evidence:**
+
+- User-provided screenshot of Chromatic build 17, Questions/Closed, 1280px.
+- src/Audience.stories.tsx meta decorator renders row, record and margin; Closed.render nests another row, record and margin inside it.
+
+**Proposed interpretation:** The fixture duplicated the page layout. This is a Storybook composition error; the real TalkPage uses one layout.
+
+**What’s uncertain:** The separate Home/Default instability is still being investigated and is not established as related.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Resolution:** The shared decorator now owns the single row and margin and derives its closed styling from open=false. Closed uses the normal AskForm instead of nesting a page layout. A story asserts one row, one margin and disabled submission. All 24 Storybook tests, lint and static build pass; desktop visual inspection and 375px DOM checks confirm one margin, a 335px textarea and no horizontal overflow.
+
+**Evidence:** src/Audience.stories.tsx Closed and meta decorator; local static Storybook at 1280px and 375px. Hosted result pending.
+
+## Review status after a packet revision
+
+- Entry: j97431jr099c0b4c977mv2kzdh8kwd4k
+- At: 2026-12-11T05:33:46.021Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Check owner review controls while a packet changes during a save.
+
+**First attempt:** Added a synthetic Storybook test that starts a deferred review save, receives a newer packet, acknowledges it, then completes the earlier save.
+
+### Review packet
+
+**What happened:** An old review save could display Saved as reviewed after a newer packet arrived and was acknowledged, even though that newer packet had no selected response.
+
+**Evidence:**
+
+- src/ReviewControls.stories.tsx RevisionDuringSave: initial Chromium run had 6 passing stories and this one failing.
+- The failing assertion found <p role=status>Saved as reviewed.</p> after the synthetic deferred request completed.
+- ReviewControls set success text after await respond without associating it with a packet revision.
+
+**Proposed interpretation:** The client success message was not tied to the revision that was submitted. A delayed completion could therefore describe an older packet while a newer one was displayed.
+
+**What’s uncertain:** Reproduced with a synthetic deferred callback, not a live owner session. This does not establish an unauthorized backend review; the server checks revisions. Real network timing frequency is unknown.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Revision During Save failed: expected no Saved as reviewed status, but the earlier request displayed it for the newer packet.
+
+**Resolution:** Tied success feedback to the submitted packet revision. The deferred-save/revision/acknowledgment regression now passes, as do all 49 Chromium Storybook interaction/accessibility tests and 25 unit/backend tests. No live owner review was performed; the timing reproduction remains synthetic.
+
+## Scheduled-job test clock
+
+- Entry: j974s6qp79hw73pq9etx3zpa358kxghr
+- At: 2026-12-11T05:28:48.027Z
+- Phase: tests
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Exercise an obsolete job after a replacement deadline.
+
+**First attempt:** Moved fake system time forward, invoked a stale job, then moved time backward to continue the existing test.
+
+### Review packet
+
+**What happened:** A strengthened regression test failed when it tried to reuse a timestamp after rewinding the fake clock.
+
+**Evidence:**
+
+- npm test: 24 passed, one failed at convex/talks.test.ts:355 after vi.setSystemTime(realNow).
+- Failure came from the future-time validation in talks:setClosingTime.
+- Moved the overdue stale-job assertion to the end of the test with time advancing only forward. All 25 unit/backend tests pass, including rejection of an obsolete revision when both old and current deadlines have passed. The exact internal clock behavior remains unestablished.
+
+**Proposed interpretation:** The test mixed forward and backward time travel in a stateful Convex test context. Keeping time monotonic should avoid depending on rewind behavior.
+
+**What’s uncertain:** The exact clock behavior inside convex-test has not been established. This failure does not establish a production scheduling defect.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> The next scheduling call rejected the timestamp as past with Choose a future time within the next year.
+
+**Resolution:** Moved the overdue stale-job assertion to the end of the test with time advancing only forward. All 25 unit/backend tests pass, including rejection of an obsolete revision when both old and current deadlines have passed. The exact internal clock behavior remains unestablished.
+
+**Evidence:** convex/talks.test.ts; src/localClosingTime.test.ts; docs/issue-8-smoke-results.json
+
+## Scheduled closure daylight-saving time
+
+- Entry: j97asfvjpqg24fv2qfj4j2crd98kx5s3
+- At: 2026-12-11T05:27:53.030Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Interpret a speaker’s local closing time without silently changing it.
+
+**First attempt:** Parsed datetime-local with new Date and displayed the resulting instant before saving.
+
+### Review packet
+
+**What happened:** Scoped review reproduced a nonexistent spring-forward time being silently shifted by the initial parser.
+
+**Evidence:**
+
+- src/ClosingTime.tsx initial parser used new Date(draft).getTime().
+- Scoped reviewer reproduced TZ=America/Los_Angeles: 2027-03-14T02:30 becomes 03:30 PDT / 10:30Z.
+- Added local-field round-trip validation rejecting nonexistent dates/times, explained first occurrence for repeated times, and retained the offset preview. A subprocess test in America/Los_Angeles verified spring-gap rejection, invalid-date rejection and first fall-fold occurrence; all 25 unit/backend and 42 browser story tests passed.
+
+**Proposed interpretation:** The UI relied on JavaScript normalization without checking that the parsed local fields match the input. This is an implementation omission, not evidence of a Convex scheduler problem.
+
+**What’s uncertain:** No real speaker encountered the issue. The preview showed the shifted instant; its ability to prevent user mistakes was not tested.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> In America/Los_Angeles, 2027-03-14T02:30 normalizes to 03:30 PDT and would be accepted.
+
+**Resolution:** Added local-field round-trip validation rejecting nonexistent dates/times, explained first occurrence for repeated times, and retained the offset preview. A subprocess test in America/Los_Angeles verified spring-gap rejection, invalid-date rejection and first fall-fold occurrence; all 25 unit/backend and 42 browser story tests passed.
+
+**Evidence:** convex/talks.test.ts; src/localClosingTime.test.ts; docs/issue-8-smoke-results.json
+
+## Hosted storage-error story timing
+
+- Entry: j97dkt0e5da9d95jm4f9r5hb1s8kwmsz
+- At: 2026-12-11T05:14:51.980Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Preserve working Storybook/Chromatic checks while adding voting.
+
+**First attempt:** Inherited StorageUnavailable used getByRole immediately, although AskForm resolves browser identity in a promise chain.
+
+### Review packet
+
+**What happened:** The predecessor PR failed two hosted interaction captures of Storage Unavailable while the local suite passed.
+
+**Evidence:**
+
+- https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209: Failed interaction tests Questions > Storage Unavailable at both widths.
+- src/Audience.stories.tsx uses getByRole(alert) immediately; src/Audience.tsx resolves getIdentity asynchronously.
+- Local npm run test:a11y passed all 28 stories during issue #6.
+- https://github.com/prophen/ask-the-room/actions/runs/48719422152/job/149761871034: Chromatic build 12 completed 28 stories/112 snapshots; only 38 baseline changes need review, no failed interaction tests reported.
+- PR18 branch 0c3fc7f local npm run test:a11y passed 10 audience stories. Serving npm run build-storybook output and opening StorageUnavailable in Playwright at 375px and 1280px reproduced TestingLibraryElementError: Unable to find an accessible element with the role alert; captured DOM still showed Preparing your browser identity. The alert appeared afterward.
+
+**Proposed interpretation:** The built story immediately queries an alert before asynchronous browser identity initialization has rejected and rendered the error state. This timing race is now reproduced locally in the static build at both hosted widths; awaiting the alert addresses it.
+
+**What’s uncertain:** The hosted job log omits the assertion stack. Local static reproduction matches the failing story and widths; it does not prove every hosted failure had the identical cause. Visual baselines still require Nikema’s review.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> PR18 Chromatic build 11 reported failed Storage Unavailable interactions at 375px and 1280px; local suite passed.
+
+**Resolution:** Issue #6 previously validated the async wait in hosted build 12. PR #18 now has the same focused findByRole wait: its unchanged static build reproduced the missing-alert interaction error at 375px and 1280px; rebuilt static stories finish without errors at both widths after the change. All 24 local Storybook tests, lint and static build pass. New hosted confirmation for PR #18 remains pending; no visual baselines accepted.
+
+**Evidence:** PR18 local static Storybook before/after check, 375px and 1280px; npm run test:a11y (24 passing), npm run lint, npm run build-storybook. Original hosted failure: https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209
+
+## Selected vote contrast
+
+- Entry: j97b6xkx2yjjcrc43y0jpph9058kwas3
+- At: 2026-12-11T05:12:10.028Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Show the selected vote using the Margin blue accent.
+
+**First attempt:** Applied blue text and border to the inherited dark action button.
+
+### Review packet
+
+**What happened:** The selected vote story failed the automated contrast check.
+
+**Evidence:**
+
+- npm run test:a11y: 27 passed, Selected failed with 2.34:1 contrast.
+- src/index.css initially set only color and border-color on .vote-control .voted.
+
+**Proposed interpretation:** The new selected style inherited the dark action background, producing insufficient text contrast. This is a CSS implementation error.
+
+**What’s uncertain:** The automated check covers this rendered state in Chromium; it is not a full visual or assistive-technology audit.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> Storybook axe Selected failed color-contrast: #2340d6 on #15181e measured 2.34:1, below 4.5:1.
+
+**Resolution:** Changed selected button to white text on the blue background. The Selected story passed axe in the 28-story Chromium accessibility/interaction rerun. No full assistive-technology audit performed.
+
+**Evidence:** src/Votes.stories.tsx; npm run test:a11y: 28 passed.
+
+## Vote button accessible name
+
+- Entry: j973ervs4ya5ata9b481xcqhh18kxxhc
+- At: 2026-12-11T05:11:08.598Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Make the vote toggle accessible while showing its selected state.
+
+**First attempt:** Changed the visible button text from Upvote to Voted while keeping an aria-label beginning Upvote.
+
+### Review packet
+
+**What happened:** Scoped review found that the selected vote button displayed Voted but was announced as Upvote followed by the question.
+
+**Evidence:**
+
+- src/Audience.tsx VoteButton before correction: aria-label Upvote: question.body; visible text selected between Voted and Upvote.
+- Independent scoped agent review identified the mismatch by reading the implementation.
+
+**Proposed interpretation:** The implementation used two different labels for the same control, which could make speech input harder to use. This is an implementation choice, not evidence of a Convex defect.
+
+**What’s uncertain:** No speech-input user test was performed. The review establishes the label mismatch, not its measured impact on users.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Observed problem:**
+
+> The selected button's visible word Voted was absent from its accessible name.
+
+**Resolution:** Kept visible Upvote text stable and used aria-pressed for selected state. Selected Storybook interaction verifies the accessible name contains Upvote and aria-pressed=true; the 28-story Chromium accessibility/interaction suite passed. No speech-input audit performed.
+
+**Evidence:** src/Votes.stories.tsx; npm run test:a11y: 28 passed.
+
+## Audience identity across tabs
+
+- Entry: j977yb1es4d9ntgd16wnv26k158kwfwj
+- At: 2026-12-11T05:04:30.573Z
+- Phase: ui
+- Cause: other
+- Reviewed: false
+- Docs answered: did-not-look
+
+**Task:** Keep anonymous audience identity consistent across tabs in one browser profile.
+
+**First attempt:** Read/create localStorage identity on mount and retain it in component state.
+
+### Review packet
+
+**What happened:** Scoped code review found that concurrent first-open tabs could retain different generated IDs.
+
+**Evidence:**
+
+- src/audienceIdentity.ts read/create/write sequence had no coordination.
+- src/Audience.tsx retained the initial ID in useState for every submission.
+- Independent reviewer identified the interleaving; no concurrent browser reproduction was performed before the fix.
+
+**Proposed interpretation:** Client initialization and cached identity could diverge from the final shared storage value. This is an application-level race, not an established Convex problem.
+
+**What’s uncertain:** Frequency and actual concurrent first-open behavior have not been measured. Browser IDs are not authenticated identities.
+
+Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
+
+**Resolution:** Initialization uses Web Locks where supported; every submission rereads the current stored identity. A browser story verifies changed storage identity is used rather than the mount-time value. A live Chromium check opened same-context tabs concurrently and observed matching IDs, with a distinct ID in a separate context.
+
+**Evidence:** 24 Storybook tests pass, including RefreshIdentityBeforeSubmit. scripts/smoke-audience.mjs passed twice (193 ms and 188 ms live appearance). This is not proof across all browsers or every race interleaving; browsers without Web Locks use read/create fallback.
 
 ## Speaker draft across session loss
 
@@ -60,10 +497,12 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 - Local npm run chromatic -- --ci skipped the accepted build and exited 0 before any edits.
 - Chromatic configuration reference documents exitZeroOnChanges=false as exiting 1 on detected visual changes, and true as returning 0 without accepting changes.
 - Before any configuration edits, npm run chromatic -- --ci --force-rebuild completed build 3 with exit 0, no changes, ten stories and forty snapshots.
+- Issue #9 checked original run 48713909880: attempt 1 remains failed (525d16a).
+- https://github.com/prophen/ask-the-room/actions/runs/48714776651/job/149746499146: later hosted build 4 at 803fb23 completed 10 stories/40 snapshots with no changes and exit 0; PR2 UI Tests reports 20 tests unchanged.
 
 **Proposed interpretation:** The failed job reflects change detection in build 2 under exitZeroOnChanges=false. The accepted baseline now passes a forced rebuild without code changes. The evidence supports retrying the stale job, not suppressing future change-detection failures.
 
-**What’s uncertain:** The original changes and acceptance event could not be reproduced against the now-accepted baseline. We have not established why the twenty baselines changed or who accepted them. A GitHub Actions retry is still required to validate the hosted job.
+**What’s uncertain:** The original changes and acceptance event could not be reproduced against the accepted baseline. We have not established why the twenty baselines changed or who accepted them. Original run attempt 1 remains failed; the successful hosted build 4 is a later commit/run, not a retry of that exact job. Baseline acceptance alone does not establish accessibility quality.
 
 Owner review controls on /build-log: “Clear and fair,” “Explain more,” or “Leave unresolved,” with an optional public note. Only “Clear and fair” marks reviewed.
 
@@ -71,7 +510,7 @@ Owner review controls on /build-log: “Clear and fair,” “Explain more,” o
 
 > Build 2 completed with '20 changes accepted' but the CLI exited 1; the separate UI Tests check reported success.
 
-**Resolution:** No application or CI configuration fix was needed for the local rerun: forced Chromatic build 3 passed with no changes (ten stories, forty snapshots, exit 0). The earlier baseline has been accepted. Keep exitZeroOnChanges=false and retry the stale GitHub job; hosted retry validation is pending.
+**Resolution:** Observed hosted resolution in later build 4 (803fb23): GitHub Actions chromatic job passed, 10 stories/40 snapshots, no changes; UI Tests reports 20 tests unchanged. Original run 48713909880 remains failed at attempt 1, so this is later-run validation, not a retry claim. exitZeroOnChanges=false is preserved. No new baseline acceptance performed.
 
 **Evidence:** https://www.chromatic.com/build?appId=6b1b73f36de237ade34ff4b2&number=3
 

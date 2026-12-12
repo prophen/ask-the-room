@@ -1,0 +1,18 @@
+{
+  "phase": "ui",
+  "feature": "Vote button accessible name",
+  "whoHitIt": "agent",
+  "task": "Make the vote toggle accessible while showing its selected state.",
+  "whatTried": "Changed the visible button text from Upvote to Voted while keeping an aria-label beginning Upvote.",
+  "error": "The selected button's visible word Voted was absent from its accessible name.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "other",
+  "resolution": "Unresolved; use a stable visible Upvote label and aria-pressed for selection, then validate.",
+  "reviewPacket": {
+    "whatHappened": "Scoped review found that the selected vote button displayed Voted but was announced as Upvote followed by the question.",
+    "evidence": ["src/Audience.tsx VoteButton before correction: aria-label Upvote: question.body; visible text selected between Voted and Upvote.", "Independent scoped agent review identified the mismatch by reading the implementation."],
+    "interpretation": "The implementation used two different labels for the same control, which could make speech input harder to use. This is an implementation choice, not evidence of a Convex defect.",
+    "uncertainty": "No speech-input user test was performed. The review establishes the label mismatch, not its measured impact on users."
+  }
+}

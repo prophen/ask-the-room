@@ -1,0 +1,40 @@
+{
+  "questionIds": [
+    "jd7dr9hv1wgbdfdd79abnjv40n8kwy1j",
+    "jd72ysv0xxvj3wdstqapjpr5b18kwrky"
+  ],
+  "threeDistinctBrowserIdentities": true,
+  "rankingChangedInTwoViews": true,
+  "rollback": {
+    "rejected": true,
+    "before": 3,
+    "after": 3,
+    "samples": [
+      3,
+      4,
+      3
+    ]
+  },
+  "distinct": {
+    "concurrency": 12,
+    "successful": 12,
+    "failures": [],
+    "elapsedMs": 655
+  },
+  "shared": {
+    "concurrency": 12,
+    "successful": 12,
+    "failures": [],
+    "elapsedMs": 749
+  },
+  "finalBurstCount": 12,
+  "clientRetries": 0,
+  "serverRetries": "not exposed by HTTP responses",
+  "pageErrors": [],
+  "noOverflowAt375": true,
+  "storedVoteRows": [
+    3,
+    12
+  ],
+  "duplicateVoterRows": 0
+}

@@ -3,6 +3,7 @@ import { usePaginatedQuery, useQuery } from "convex/react";
 import { api } from "../convex/_generated/api";
 import { causes } from "../convex/components/buildLog/validators";
 
+import { JoinForm, AudienceBoundary } from "./Audience";
 import { StartTalk, TalkPage } from "./Talks";
 import { OwnerSignIn } from "./OwnerSignIn";
 import { ReviewControls } from "./ReviewControls";
@@ -392,9 +393,10 @@ export function Home() {
             Enter the short code on the screen, with no account. Ask in up to
             280 characters and upvote other people’s questions.
           </p>
+          <JoinForm />
         </div>
         <div className="margin">
-          <p className="soft">Not built yet</p>
+          <p className="soft">No account needed</p>
         </div>
       </section>
       <section className="row entry" aria-label="Giving a talk">
@@ -443,7 +445,9 @@ export default function App() {
         ) : path === "/start" ? (
           <StartTalk />
         ) : talkRoute ? (
-          <TalkPage code={talkRoute[1]} speaker={Boolean(talkRoute[2])} />
+          <AudienceBoundary>
+            <TalkPage code={talkRoute[1]} speaker={Boolean(talkRoute[2])} />
+          </AudienceBoundary>
         ) : path === "/" ? (
           <Home />
         ) : (

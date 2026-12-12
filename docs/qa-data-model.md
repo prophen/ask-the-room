@@ -63,3 +63,55 @@ null for invalid/missing codes, and redacts document IDs/ownership fields. Its
 isSpeaker flag is presentation data; future moderation mutations must still
 perform their own server-side ownership checks. The speaker and audience routes
 currently provide creation/sharing and a landing page, not question operations.
+
+## Issue #5 public audience boundary
+
+`questions:ask` accepts a normalized code, browser authorId (16–128 ASCII letters,
+numbers, underscores or hyphens), and a nonblank body of at most 280 UTF-16 code
+units before trimming. It checks talk existence and intake within its write
+transaction and initializes unanswered/zero votes. `questions:list` accepts only
+unanswered/answered and paginates the existing ranking index, returning only ID,
+body, status and vote count. Hidden rows and browser identities are never public.
+
+The browser stores one random UUID at `ask-the-room:audience-id`. Tabs on the same
+origin/profile share it; private windows or other profiles have separate storage.
+Web Locks serialize first initialization where available; submissions reread storage.
+Storage errors block asking with an explanation while questions remain readable.
+Clearing storage changes the ID. These are spoofable demo identities, not accounts.
+A browser without Web Locks has no strict simultaneous-initialization guarantee.
+
+## Issue #6 vote boundary
+
+`questions:toggleVote` validates the browser ID, talk and question association,
+and public status, then reads the question/voter index and inserts/deletes the
+vote with the count update in one transaction. Answered questions are eligible;
+intake closure does not stop voting. Hidden/missing/cross-talk questions fail.
+The mutation rejects invalid persisted counts rather than writing negative or
+unsafe counts. It preserves consistent data; it does not repair arbitrary admin
+edits. Repeated separate toggles intentionally cancel, so callers must not add
+blind automatic retries.
+
+Public pages optionally accept voterId and return hasVoted plus creation time for
+optimistic tie ordering, without returning identities. Per-question indexed reads
+are bounded to the loaded page. Optimistic updates alter loaded cached rows only;
+rendering sorts the combined loaded set, and subscriptions settle final ordering.
+See issue-6-voting.md for the measured small burst, rollback evidence and limits.
+
+## Issue #7 speaker boundary
+
+`lib/speaker.ts` checks the active Auth 2.1 session, app user, and talk ownership.
+`talks:setIntake` accepts an explicit boolean; `questions:setStatus` accepts only
+answered/hidden and verifies question-to-talk membership. Hidden-to-answered is
+rejected so stale commands cannot republish hidden content. The review owner role
+and browser IDs confer no moderation permission. No new schema/index is needed.
+
+## Issue #8 scheduled closure boundary
+
+Optional talks fields `closesAt`, `closureJobId`, and `closureRevision` retain
+compatibility with existing talks. `talks:setClosingTime` authorizes the active
+speaker before validating and atomically canceling/replacing the schedule.
+Manual `setIntake` cancels pending closure even when its boolean matches current
+state. Internal `closeScheduled` checks revision and deadline, closes intake and
+clears the job without canceling itself. Public lookup exposes the optional
+closing timestamp but neither scheduler IDs nor revisions. See issue-8-scheduling.md
+for timezone policy, observed checks and limits.

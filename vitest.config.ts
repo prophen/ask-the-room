@@ -10,7 +10,10 @@ export default mergeConfig(
       projects: [
         {
           extends: true,
-          test: { name: "unit", include: ["convex/**/*.test.ts"] },
+          test: {
+            name: "unit",
+            include: ["convex/**/*.test.ts", "src/**/*.test.ts"],
+          },
         },
         {
           extends: true,

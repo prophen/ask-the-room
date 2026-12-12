@@ -1,0 +1,22 @@
+{
+  "phase": "ui",
+  "feature": "Hosted storage-error story timing",
+  "whoHitIt": "agent",
+  "task": "Preserve working Storybook/Chromatic checks while adding voting.",
+  "whatTried": "Inherited StorageUnavailable used getByRole immediately, although AskForm resolves browser identity in a promise chain.",
+  "error": "PR18 Chromatic build 11 reported failed Storage Unavailable interactions at 375px and 1280px; local suite passed.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "other",
+  "resolution": "Unresolved; wait for the asynchronous alert before asserting its text.",
+  "reviewPacket": {
+    "whatHappened": "The predecessor PR failed two hosted interaction captures of Storage Unavailable while the local suite passed.",
+    "evidence": [
+      "https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209: Failed interaction tests Questions > Storage Unavailable at both widths.",
+      "src/Audience.stories.tsx uses getByRole(alert) immediately; src/Audience.tsx resolves getIdentity asynchronously.",
+      "Local npm run test:a11y passed all 28 stories during issue #6."
+    ],
+    "interpretation": "An immediate lookup can run before the asynchronous error appears. Waiting for the alert addresses that race; the CI log does not include the underlying assertion error, so this is a proposed cause.",
+    "uncertainty": "Hosted rerun has not yet confirmed the cause or resolution. Visual changes also need human review; they are separate from interaction errors."
+  }
+}

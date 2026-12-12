@@ -11,6 +11,9 @@ export const talkFields = {
   speakerId: v.id("users"),
   code: v.string(),
   intakeOpen: v.boolean(),
+  closesAt: v.optional(v.number()),
+  closureRevision: v.optional(v.number()),
+  closureJobId: v.optional(v.id("_scheduled_functions")),
   createdAt: v.number(),
   updatedAt: v.number(),
 };

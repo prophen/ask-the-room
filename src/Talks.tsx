@@ -3,6 +3,8 @@ import { useMutation, useQuery } from "convex/react";
 import { useAuthActions } from "@convex-dev/auth/react";
 import { ConvexError } from "convex/values";
 import { api } from "../convex/_generated/api";
+import { Audience } from "./Audience";
+import { Speaker } from "./Speaker";
 import { SpeakerSignIn } from "./SpeakerSignIn";
 
 export function CreateTalkForm({
@@ -102,7 +104,13 @@ export function StartTalk() {
     </section>
   );
 }
-export function ShareTalk({ code }: { code: string }) {
+export function ShareTalk({
+  code,
+  origin = window.location.origin,
+}: {
+  code: string;
+  origin?: string;
+}) {
   const [feedback, setFeedback] = useState("");
   const audiencePath = `/t/${code}`;
   return (
@@ -115,7 +123,7 @@ export function ShareTalk({ code }: { code: string }) {
       <input
         aria-label="Audience URL"
         readOnly
-        value={new URL(audiencePath, window.location.origin).href}
+        value={new URL(audiencePath, origin).href}
         onFocus={(e) => e.currentTarget.select()}
       />
       <button
@@ -125,7 +133,7 @@ export function ShareTalk({ code }: { code: string }) {
           void (async () => {
             try {
               await navigator.clipboard.writeText(
-                new URL(audiencePath, window.location.origin).href,
+                new URL(audiencePath, origin).href,
               );
               setFeedback("Audience link copied.");
             } catch {
@@ -184,22 +192,20 @@ export function TalkPage({
             </p>
           ) : (
             <>
-              <h2>Your talk is ready to share</h2>
-              <ShareTalk code={talk.code} />
-              <p className="soft">
-                Question intake and moderation are coming in the next build
-                steps.
-              </p>
+              <Speaker
+                code={talk.code}
+                open={talk.intakeOpen}
+                closesAt={talk.closesAt}
+              />
+              <details>
+                <summary>Share this talk</summary>
+                <ShareTalk code={talk.code} />
+              </details>
               <SignOut />
             </>
           )
         ) : (
-          <>
-            <p>You’ve joined the talk.</p>
-            <p>
-              Asking and upvoting questions are coming in the next build steps.
-            </p>
-          </>
+          <Audience code={talk.code} open={talk.intakeOpen} />
         )}
       </div>
       <aside className="margin">

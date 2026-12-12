@@ -1,0 +1,21 @@
+{
+  "phase": "ui",
+  "feature": "Audience identity across tabs",
+  "whoHitIt": "agent",
+  "task": "Keep anonymous audience identity consistent across tabs in one browser profile.",
+  "whatTried": "Read/create localStorage identity on mount and retain it in component state.",
+  "docsConsulted": [],
+  "docsAnswered": "did-not-look",
+  "cause": "other",
+  "resolution": "Pending validation.",
+  "reviewPacket": {
+    "whatHappened": "Scoped code review found that concurrent first-open tabs could retain different generated IDs.",
+    "evidence": [
+      "src/audienceIdentity.ts read/create/write sequence had no coordination.",
+      "src/Audience.tsx retained the initial ID in useState for every submission.",
+      "Independent reviewer identified the interleaving; no concurrent browser reproduction was performed before the fix."
+    ],
+    "interpretation": "Client initialization and cached identity could diverge from the final shared storage value. This is an application-level race, not an established Convex problem.",
+    "uncertainty": "Frequency and actual concurrent first-open behavior have not been measured. Browser IDs are not authenticated identities."
+  }
+}

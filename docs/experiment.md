@@ -179,3 +179,107 @@ retry/exhaustion tests are deterministic isolated tests, not a load test. Existi
 owner authorization/review tests pass; the owner sign-in UI was left unchanged.
 Installed docs read: what-to-use-when.md, functions/mutation-functions.mdx,
 functions/validation.mdx, and auth/convex-auth/methods/username-password.mdx.
+
+## Audience joining and live questions — December 10, 2026
+
+Issue #5 adds normalized code entry, anonymous per-browser identity, a 280-character
+ask form, and paginated reactive unanswered/answered lists. Public queries restrict
+status to unanswered/answered and redact author IDs. Server mutations enforce body
+and browser-ID boundaries, talk existence, and open intake in one transaction.
+Closing intake keeps the draft visible and turns the continuous margin to ink;
+voting is a separate issue and is not disabled by closure.
+
+Validation: 16 backend tests, 24 Storybook accessibility/interaction tests, lint,
+app build, and dev push with component typechecking passed. Target was verified as
+nikema/ask-the-room dev:posh-toucan-669. A headless Chromium check at 375px used two
+tabs in one context and a separate browser context: IDs matched within the first
+context and differed in the second. A submitted question appeared in the second
+context in 193 ms, then 188 ms on a repeat run (submission initiation to visible
+text). Keyboard submission, focus return, cleared successful draft, collapsed
+Answered, normalized home join, not-found state, and no horizontal overflow or
+page errors passed. Synthetic questions remain in dev talk TGT83H.
+
+Independent scoped review passed backend boundaries but found a first-open identity
+race by code analysis. Logged before fixing; initialization now uses Web Locks
+when supported and submissions reread the stored ID. A regression story verifies
+that a changed identity is used; the live check concurrently opened the two tabs.
+The finding was resolved after validation and remains unreviewed. No explain-more
+responses were queued at the start. No owner review decisions were written.
+
+Limits: no physical phone, Safari, Firefox, screen-reader audit, or exhaustive race
+test. Separate Chromium contexts simulate profile separation, not a manually opened
+private window. Browsers without Web Locks use a read/create fallback, so concurrent
+initialization is not guaranteed there. Submission refresh avoids retaining a stale
+mount-time ID. Storage-denied, mutation-failure, closure/draft and loading/empty
+states use synthetic stories; closed/nonexistent/invalid writes and hidden-query
+rejection use isolated backend tests, not live speaker controls. Browser IDs can be
+replaced or forged and provide no authentication. No voting, production change,
+formal human approval, or hosted Chromatic acceptance is claimed.
+
+Installed docs read: what-to-use-when.md, functions/mutation-functions.mdx,
+functions/validation.mdx, database/pagination.mdx. Preserved Auth 2.1, buildLog,
+owner review controls, Margin rules and Storybook/Chromatic setup.
+
+## Transactional audience voting — December 10, 2026
+
+Issue #6 adds indexed atomic vote toggles, personal vote state, and optimistic
+counts/ranking with server reconciliation. Answered questions accept votes and
+intake closure does not disable voting. Hidden, missing and cross-talk questions
+reject writes. Browser IDs remain spoofable demo identity.
+
+Validation: 20 unit/backend tests, 28 Storybook interaction/accessibility tests,
+lint, build, and verified dev push with component typechecking. Three separate
+Chromium contexts changed ranking in two subscribed views. Real Convex client
+rollback after deliberate validation rejection produced 3 → 4 → 3. Twelve-way
+bursts using distinct IDs then one shared ID both succeeded (655/749 ms); final
+count 12 matched 12 unique stored vote rows. Internal retries are not exposed and
+remain unknown. This is not a production load test. Full evidence, scripts and
+limits are in docs/issue-6-voting.md and docs/issue-6-vote-results.json.
+
+Scoped review found a selected-button accessible-label mismatch; local axe found
+contrast failure. Both logged before fixes, corrected and validated, unreviewed.
+Also logged predecessor Chromatic Storage Unavailable interaction failures with
+an uncertain timing interpretation; added an async alert wait, with hosted
+resolution still unconfirmed. No queued explain-more responses at start, owner
+review decisions, production changes, physical-device evidence or human visual
+acceptance. Preserved Auth 2.1, buildLog, owner controls and the Margin design.
+
+## Speaker moderation and intake — December 10, 2026
+
+Issue #7 adds the live ranked speaker view, projector-scale top question,
+answer/hide controls and close/reopen intake. Active-session and specific-talk
+ownership checks run on every mutation. A stale answer cannot republish a hidden
+question. Closure preserves reading/voting and audience drafts.
+
+Validation: 22 backend/unit tests, 36 Storybook interaction/accessibility tests,
+lint, build and verified dev push passed. Scoped review found no blocker.
+Live headless Chromium sign-in/out, direct denied mutations, answer/hide,
+close/reopen and voting while closed passed. No overflow at 375/1280/1920px.
+Full evidence and limits: docs/issue-7-speaker.md and issue-7-smoke-results.json.
+No physical-device, screen-reader or production verification is claimed.
+
+The start queue had no explain-more responses. Inherited Chromatic build 12
+completed without the prior Storage Unavailable interaction failure; its log
+entry is resolved but remains unreviewed and its timing cause provisional.
+Visual baseline acceptance remains Nikema's decision. No owner decisions written.
+
+## Optional scheduled closure — December 10, 2026
+
+Issue #8 adds speaker-authorized closing time, atomic replacement/cancellation,
+and an internal revision-guarded scheduled mutation. Manual close/reopen cancels
+pending closure; votes stay open. Browser timezone/offset and DST behavior are
+explained beside the control. Existing auth, owner controls and design remain.
+
+Validation: 25 unit/backend tests, 42 browser story tests, lint, app/Storybook
+builds and verified dev push passed. Live headless Chromium showed both subscribed
+views close, audience observation 208 ms after the chosen time, preserved draft,
+continued voting, browser save/cancel, and rejected anonymous/other-speaker writes.
+Evidence and limits: docs/issue-8-scheduling.md and issue-8-smoke-results.json.
+No physical-device, screen-reader, production or human visual acceptance claim.
+
+Scoped review found DST normalization; logged before correction and resolved
+following timezone-specific regression tests. A test-clock rewind failure was
+also logged and resolved after a monotonic-time regression passed; its exact
+internal mechanism remains uncertain. Both entries remain unreviewed. No queued
+explain-more responses or owner review writes. Predecessor PR20 still awaits
+Chromatic baseline review; no visual acceptance or bypass was performed.

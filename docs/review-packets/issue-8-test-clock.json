@@ -1,0 +1,13 @@
+{
+  "id": "j974s6qp79hw73pq9etx3zpa358kxghr",
+  "reviewPacket": {
+    "whatHappened": "A strengthened regression test failed when it tried to reuse a timestamp after rewinding the fake clock.",
+    "evidence": [
+      "npm test: 24 passed, one failed at convex/talks.test.ts:355 after vi.setSystemTime(realNow).",
+      "Failure came from the future-time validation in talks:setClosingTime.",
+      "Moved the overdue stale-job assertion to the end of the test with time advancing only forward. All 25 unit/backend tests pass, including rejection of an obsolete revision when both old and current deadlines have passed. The exact internal clock behavior remains unestablished."
+    ],
+    "interpretation": "The test mixed forward and backward time travel in a stateful Convex test context. Keeping time monotonic should avoid depending on rewind behavior.",
+    "uncertainty": "The exact clock behavior inside convex-test has not been established. This failure does not establish a production scheduling defect."
+  }
+}

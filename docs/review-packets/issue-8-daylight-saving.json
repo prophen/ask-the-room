@@ -1,0 +1,13 @@
+{
+  "id": "j97asfvjpqg24fv2qfj4j2crd98kx5s3",
+  "reviewPacket": {
+    "whatHappened": "Scoped review reproduced a nonexistent spring-forward time being silently shifted by the initial parser.",
+    "evidence": [
+      "src/ClosingTime.tsx initial parser used new Date(draft).getTime().",
+      "Scoped reviewer reproduced TZ=America/Los_Angeles: 2027-03-14T02:30 becomes 03:30 PDT / 10:30Z.",
+      "Added local-field round-trip validation rejecting nonexistent dates/times, explained first occurrence for repeated times, and retained the offset preview. A subprocess test in America/Los_Angeles verified spring-gap rejection, invalid-date rejection and first fall-fold occurrence; all 25 unit/backend and 42 browser story tests passed."
+    ],
+    "interpretation": "The UI relied on JavaScript normalization without checking that the parsed local fields match the input. This is an implementation omission, not evidence of a Convex scheduler problem.",
+    "uncertainty": "No real speaker encountered the issue. The preview showed the shifted instant; its ability to prevent user mistakes was not tested."
+  }
+}

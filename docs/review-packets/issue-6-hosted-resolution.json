@@ -1,0 +1,14 @@
+{
+  "id": "j97dkt0e5da9d95jm4f9r5hb1s8kwmsz",
+  "reviewPacket": {
+    "whatHappened": "The predecessor PR failed two hosted interaction captures of Storage Unavailable while the local suite passed.",
+    "evidence": [
+      "https://github.com/prophen/ask-the-room/actions/runs/48718295939/job/149758166209: Failed interaction tests Questions > Storage Unavailable at both widths.",
+      "src/Audience.stories.tsx uses getByRole(alert) immediately; src/Audience.tsx resolves getIdentity asynchronously.",
+      "Local npm run test:a11y passed all 28 stories during issue #6.",
+      "https://github.com/prophen/ask-the-room/actions/runs/48719422152/job/149761871034: Chromatic build 12 completed 28 stories/112 snapshots; only 38 baseline changes need review, no failed interaction tests reported."
+    ],
+    "interpretation": "An immediate lookup can run before the asynchronous error appears. Waiting for the alert addresses that race; the CI log does not include the underlying assertion error, so this is a proposed cause.",
+    "uncertainty": "Build 12 no longer reports the interaction failure after the async wait. This supports the fix but does not establish the exact original assertion failure or prove timing was the sole cause. Visual baselines still require Nikema\u2019s review."
+  }
+}

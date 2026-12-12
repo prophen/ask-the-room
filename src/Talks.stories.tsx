@@ -50,7 +50,9 @@ export const FailureKeepsTitle: Story = {
 };
 export const Share: Story = {
   args: { create: fn(async () => {}) },
-  render: () => <ShareTalk code="ABC234" />,
+  render: () => (
+    <ShareTalk code="ABC234" origin="https://ask-the-room.example" />
+  ),
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole("link", { name: "Audience link" }),
@@ -58,17 +60,24 @@ export const Share: Story = {
     await expect(
       canvas.getByRole("link", { name: "Speaker link" }),
     ).toHaveAttribute("href", "/t/ABC234/speaker");
+    await expect(canvas.getByLabelText("Audience URL")).toHaveValue(
+      "https://ask-the-room.example/t/ABC234",
+    );
+    const writeText = fn(async () => {});
     const original = Object.getOwnPropertyDescriptor(navigator, "clipboard");
     try {
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,
-        value: { writeText: fn(async () => {}) },
+        value: { writeText },
       });
       await userEvent.click(
         canvas.getByRole("button", { name: "Copy audience link" }),
       );
       await expect(canvas.getByRole("status")).toHaveTextContent(
         "Audience link copied.",
+      );
+      await expect(writeText).toHaveBeenCalledWith(
+        "https://ask-the-room.example/t/ABC234",
       );
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,

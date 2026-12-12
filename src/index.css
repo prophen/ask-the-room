@@ -436,6 +436,124 @@ dd ul {
   display: none;
 }
 
+.talk-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.questions {
+  list-style: none;
+  padding: 0;
+}
+.questions li {
+  padding-block: 20px;
+  border-top: 1px solid var(--rule);
+}
+.question-body {
+  font-family: var(--serif);
+  font-size: 25px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.shell:has(.talk-closed)::before {
+  background: var(--ink);
+}
+.shell:has(.talk-closed) header .margin {
+  background: var(--ink);
+  color: white;
+}
+.talk-closed {
+  min-height: calc(100vh - 80px);
+}
+
 .speaker-session > form + .action {
   margin-top: 16px;
+}
+
+.vote-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.vote-control .voted {
+  background: var(--pen);
+  color: #fff;
+  border-color: var(--pen);
+}
+.vote-control [aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: wait;
+}
+.vote-control [role="alert"] {
+  flex-basis: 100%;
+}
+
+/* The first ranked question doubles as the projector display. */
+.speaker-ranked > li:first-child .question-body {
+  font-size: clamp(28px, 3.6vw, 56px);
+  line-height: 1.25;
+}
+.speaker-ranked > li:first-child {
+  padding-block: 24px;
+}
+.speaker-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.speaker-action {
+  max-width: 100%;
+}
+.speaker-action [role="status"] {
+  margin-left: 8px;
+}
+.speaker-questions {
+  margin-block: 24px;
+}
+.speaker-questions h2:focus {
+  outline: 2px solid var(--pen);
+  outline-offset: 4px;
+}
+.speaker-questions [role="status"]:empty {
+  display: none;
+}
+.intake-control {
+  margin-block: 20px;
+}
+.intake-control > p {
+  margin-bottom: 8px;
+}
+.record h1,
+.speaker-questions .question-body {
+  overflow-wrap: anywhere;
+}
+
+.closing-time {
+  margin-block: 24px;
+}
+.closing-time p {
+  margin-block: 8px;
+}
+.closing-time label {
+  display: block;
+  margin-top: 16px;
+}
+.closing-time input {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px;
+  margin-block: 8px;
+  border: 1px solid var(--rule);
+  font: inherit;
+}
+.closing-time .speaker-action {
+  margin-top: 12px;
 }
