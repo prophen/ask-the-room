@@ -71,6 +71,7 @@ so the draft leaves it out.
   screenshots from a T3 incognito preview at 1440×1000, signed out. The only
   interaction was a client-side cause filter and an evidence toggle. They
   contain no owner controls.
+- Nikema approved all four images on December 12, 2026.
 - The earlier `stills/` PNGs were not used, because their timestamps predate the
   final MP4.
 

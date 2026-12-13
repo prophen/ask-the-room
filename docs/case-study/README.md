@@ -398,8 +398,10 @@ Gaps the draft does not fill. Nothing below has been guessed.
   want to reference it. A site version of this draft is in
   [prophen/case-studies#2](https://github.com/prophen/case-studies/pull/2).
 - **Title and "What I learned"**: confirmed by Nikema on December 12, 2026.
+- **Images**: the four images were approved by Nikema on December 12, 2026.
 - **Review state.** 25 real findings are unreviewed, including the ID exception
   (docs-unclear) and explicit table IDs (other), which this draft cites. Their
-  wording here follows their packets. If you review
-  any of them before publishing, update the counts and the reviewed/unreviewed
+  wording here follows their packets. On December 12, 2026 Nikema chose not
+  to review more findings for now, so the draft keeps them labeled unreviewed.
+  If any are reviewed later, update the counts and the reviewed/unreviewed
   labels.
