@@ -49,8 +49,13 @@ The lockfile gives convex 1.51.2, @convex-dev/auth 2.1.0, static-hosting 0.2.2,
 react 19.3.1, vite 8.4.2, convex-test 0.0.76, vitest 5.1.2, storybook 11.0.4 and
 chromatic 18.19.1. create-convex 0.0.50 comes from `docs/experiment.md`.
 
-**Gaps:** the agent for issues #3–#9, #11 and #12, the resolved Convex MCP
-version, and the model behind the video's design pass are not recorded. The
+**Attribution, settled December 12, 2026:** Nikema confirmed that the same
+Codex harness with `gpt-6-astra` at medium effort built #3–#9, #11 and #12, and
+that Claude Opus 5.5 did the video's design pass. The Convex MCP version was
+never logged. `npm view convex time` shows 1.51.1 on 2026-12-02, 1.51.2 on
+2026-12-09T19:53Z and nothing later, so `convex@latest` resolved to 1.51.2 for
+the whole build. At Nikema's direction the draft states 1.51.2 as an inference.
+The
 plan's statement that Convex Auth 2.0 shipped on November 12 was not verified,
 so the draft leaves it out.
 

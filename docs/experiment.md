@@ -387,5 +387,6 @@ are frames from the hash-verified final video export plus signed-out live
 screenshots. At Nikema's request, convex/agent-skills#41 and #42 were filed;
 the third report stays unfiled. No production writes,
 review decisions, deployment or publication. No meaningful new snag was
-observed. Attribution gaps (agent per issue, MCP version, video design model)
-are listed in the draft rather than guessed. Details: `case-study/evidence-check.md`.
+observed. Nikema then confirmed the agent for every issue (gpt-6-astra via
+Codex) and the video design model (Claude Opus 5.5); the MCP version is stated
+as 1.51.2, inferred from npm release dates. Details: `case-study/evidence-check.md`.

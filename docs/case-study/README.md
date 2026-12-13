@@ -17,7 +17,7 @@ implementation mistakes, test-harness assumptions or environment problems.
 | --- | --- |
 | **Role** | Product owner and reviewer. A coding agent did the implementation. I wrote the plan, chose the design, ran the phone and owner-browser checks, approved production actions and reviewed findings. |
 | **Stack** | Convex 1.51.2, Convex Auth 2.1.0 (username and password), `@convex-dev/static-hosting` 0.2.2, React 19.3.1, Vite 8.4.2, `convex-test` 0.0.76, Vitest 5.1.2, Storybook 11.0.4 and Chromatic CLI 18.19.1. Convex agent skills came from [`convex/agent-skills`](https://github.com/convex/agent-skills) at commit `13849038`. |
-| **Agents** | Implementation used the Codex harness in T3 Code with `gpt-6-astra` at medium reasoning effort. The repository records that model for the first slice and issue #10 ([experiment record](../experiment.md), [issue #10](../issue-10-evidence.md)); see [gaps](#before-publishing). Claude Opus 5.5 produced the three design studies. A Claude design pass made the walkthrough video, and the narration uses my ElevenLabs voice clone. Claude Opus 5.5 drafted this write-up from the repository and the live log. |
+| **Agents** | Implementation used the Codex harness in T3 Code with `gpt-6-astra` at medium reasoning effort. The repository records that model for the first slice and issue #10 ([experiment record](../experiment.md), [issue #10](../issue-10-evidence.md)), and I confirmed the same setup built #3–#9, #11 and #12. Claude Opus 5.5 produced the three design studies and did the design pass on the walkthrough video, and the narration uses my ElevenLabs voice clone. Claude Opus 5.5 drafted this write-up from the repository and the live log. |
 | **Timeline** | December 10–12, 2026 (America/Los_Angeles). The first commit was on December 10 at 5:04 PM. Production release `c190ba95` went out on December 12, and the walkthrough PR merged at 10:41 AM that day. |
 | **Scope** | A small Q&A app with a public build log. This is not a production load test, a security audit or a controlled experiment. See [What this is not](#what-this-is-not). |
 
@@ -53,7 +53,7 @@ log was.
 1. **Brief the agent.** I gave it the plan with a one-line prompt, which is
    saved [verbatim](../baseline-prompt.md). Before writing code it ran
    `npx convex ai-files install`, which installs the managed `AGENTS.md` section
-   and Convex skills. The agent also registered the Convex MCP server.
+   and Convex skills. The agent also registered the Convex MCP server as `npx -y convex@latest mcp start`. The resolved version wasn't logged, but `convex` 1.51.2 was the newest release from December 9 onward, so it was almost certainly 1.51.2.
 2. **It builds.** The work was split into GitHub issues #3–#12: schema, talk
    creation, audience, voting, speaker controls, scheduled closure, acceptance,
    reuse and release. Work landed through pull requests with CI checks.
@@ -382,17 +382,16 @@ but not filed, because its evidence is weak.
 
 ## Before publishing
 
-Gaps the draft does not fill. Nothing below has been guessed.
+What was confirmed or left open before publishing. Nothing below has been guessed.
 
-- **Agent attribution per issue.** The repository records `gpt-6-astra`
-  (Codex harness, medium effort) only for the first slice and issue #10. Confirm
-  that the same agent did #3–#9, #11 and #12, or name what did.
-- **The Convex MCP server's version.** It was registered as
-  `npx -y convex@latest mcp start`, and the resolved version wasn't recorded.
-  MCP was first confirmed working in issue #10. In the first slice its tools
-  never appeared.
-- **The video's design pass.** The artifact README says "Claude design pass" but
-  doesn't name the model.
+- **Agent attribution per issue**: confirmed by Nikema on December 12, 2026.
+  The same Codex harness with `gpt-6-astra` at medium effort built #3–#9, #11
+  and #12.
+- **The Convex MCP server's version**: stated as 1.51.2, inferred from npm
+  release dates (1.51.2 published December 9, nothing newer through December
+  12) at Nikema's direction. The resolved version itself wasn't logged.
+- **The video's design pass**: Claude Opus 5.5, confirmed by Nikema on
+  December 12, 2026.
 - **The Chromatic case study** this structure is modeled on is published at
   https://work.nikema.dev/case-studies/chromatic-visual-review. Link it if you
   want to reference it. A site version of this draft is in
